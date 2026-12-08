@@ -140,6 +140,7 @@ O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **132 migrations aplicadas**, 
 - `20261206233207` `add_public_profile_premium_badge`
 - `20261207013006` `add_purple_profile_theme`
 - `20261207013416` `add_sky_and_pink_profile_themes`
+- `20261208234856` `add_black_profile_theme`
 
 ## Procedimento obrigatório para novas alterações
 
