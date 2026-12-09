@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261209-dev-verified-badge-1">
+    <link rel="stylesheet" href="css/style.css?v=20261209-compact-profile-identity-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -53,7 +53,7 @@
         </div>
 
         <div class="identidade-nome-publica">
-            <h3 id="nomePerfilPublico">Carregando perfil... <span id="seloPerfilPublico" class="selo-perfil-publico" hidden></span></h3>
+            <h3 id="nomePerfilPublico">Carregando perfil...</h3>
             <p id="usernamePerfilPublico"></p>
         </div>
 
@@ -65,7 +65,7 @@
             </div>
         </div>
 
-        
+        <p id="seloPerfilPublico" class="selo-perfil-publico" hidden></p>
         <p id="tituloDestaquePerfilPublico" class="item-titulo-conquistado" hidden></p>
 
         <p id="bioPerfilPublico"></p>
@@ -1273,19 +1273,16 @@ async function carregarPerfilPublico() {
         const selo = document.getElementById("seloPerfilPublico");
         selo.classList.remove("selo-dev-nome", "selo-dev-secundario", "selo-premium");
         selo.removeAttribute("title");
-        selo.removeAttribute("aria-label");
 
         if (perfil.tipo_usuario === "dev") {
             const ehDevPrincipal = perfil.id === "356e82f3-2ad0-4932-bc2c-e328bc7066d2";
-            selo.innerHTML = '<i data-lucide="badge-check" class="chat-dev-verificado ' +
-                (ehDevPrincipal ? 'chat-dev-verificado-principal' : 'chat-dev-verificado-equipe') +
-                '"></i>';
-            selo.title = ehDevPrincipal ? "DEV principal verificado" : "DEV verificado";
-            selo.setAttribute("aria-label", selo.title);
+            selo.textContent = ehDevPrincipal
+                ? "⚡ Selo: Coração da Matrix"
+                : "🛡️ Selo: Guardião da Matrix";
+            selo.classList.add(
+                ehDevPrincipal ? "selo-dev-nome" : "selo-dev-secundario"
+            );
             selo.hidden = false;
-            if (window.lucide && typeof window.lucide.createIcons === "function") {
-                window.lucide.createIcons({ nodes: [selo] });
-            }
         } else {
             selo.textContent = "";
             selo.hidden = true;
@@ -1299,7 +1296,6 @@ async function carregarPerfilPublico() {
 
                 if (possuiPremium === true) {
                     selo.textContent = "👑 Selo: Premium";
-                    selo.title = "Selo: Premium";
                     selo.classList.add("selo-premium");
                     selo.hidden = false;
                 }
