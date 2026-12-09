@@ -1020,3 +1020,64 @@ body.pagina-conquistas:not(.modo-escuro) .filtro-titulo.ativo {
 .titulo-raridade[class*="raridade-"] {
     border: 1px solid #ffffff;
 }
+
+
+/* Seletor compacto de raridade da galeria de títulos. */
+.filtros-titulos {
+    position: relative;
+    display: inline-flex;
+    width: auto;
+    overflow: visible;
+    padding: 0;
+}
+.seletor-filtro-titulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 112px;
+}
+.seletor-filtro-titulo svg {
+    width: 14px;
+    height: 14px;
+    transition: transform .2s ease;
+}
+.seletor-filtro-titulo[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+.menu-filtros-titulos {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    z-index: 40;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px;
+    border: 1px solid #e0ad24;
+    border-radius: 12px;
+    background: #1e3a8a;
+    box-shadow: 0 10px 24px rgba(8, 25, 60, .28);
+}
+.menu-filtros-titulos[hidden] {
+    display: none;
+}
+.opcao-filtro-titulo {
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+.opcao-filtro-titulo:hover,
+.opcao-filtro-titulo.ativo {
+    background: #245fc0;
+    color: #ffdf78;
+}
