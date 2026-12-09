@@ -970,11 +970,3 @@ body.pagina-conquistas.modo-escuro .sessao-conquistas {
         animation: none;
     }
 }
-
-
-/* Ícone solar da raridade Lendário. */
-.titulo-raridade.raridade-lendario::before {
-    content: "☀️";
-    display: inline-block;
-    margin-right: 5px;
-}
