@@ -3772,12 +3772,6 @@ html.verificando-sessao:has(body.modo-escuro)::before {
     background: #b91c1c;
 }
 
-.acoes-perfil-publico .botao-conversar-perfil {
-    background: #4169E1 !important;
-    background-color: #4169E1 !important;
-    color: #fff !important;
-}
-
 .acoes-perfil-publico button[hidden] {
     display: none !important;
 }
