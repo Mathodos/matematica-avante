@@ -6,7 +6,10 @@
     const area = document.getElementById("areaSessoesConquistas");
     const botoesSessoes = Array.from(document.querySelectorAll(".botao-sessao"));
     const sessoes = Array.from(document.querySelectorAll(".sessao-conquistas"));
-    const botoesFiltro = Array.from(document.querySelectorAll(".filtro-titulo"));
+    const botoesFiltro = Array.from(document.querySelectorAll(".opcao-filtro-titulo"));
+    const botaoFiltroTitulos = document.getElementById("botaoFiltroTitulos");
+    const textoFiltroTitulos = document.getElementById("textoFiltroTitulos");
+    const menuFiltrosTitulos = document.getElementById("menuFiltrosTitulos");
     const cabecalho = document.querySelector(".cabecalho-conquistas");
 
     let sessaoAtual = 0;
@@ -336,17 +339,45 @@
         }
     }
 
-    botoesFiltro.forEach(function (botao) {
-        botao.addEventListener("click", function () {
-            filtroAtual = botao.dataset.filtro || "todos";
-            botoesFiltro.forEach(function (item) {
-                const ativo = item === botao;
-                item.classList.toggle("ativo", ativo);
-                item.setAttribute("aria-pressed", String(ativo));
-            });
-            renderizarTitulos();
+    if (botaoFiltroTitulos && menuFiltrosTitulos) {
+        botaoFiltroTitulos.addEventListener("click", function () {
+            const aberto = botaoFiltroTitulos.getAttribute("aria-expanded") === "true";
+            menuFiltrosTitulos.hidden = aberto;
+            botaoFiltroTitulos.setAttribute("aria-expanded", String(!aberto));
         });
-    });
+
+        botoesFiltro.forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                filtroAtual = botao.dataset.filtro || "todos";
+                botoesFiltro.forEach(function (item) {
+                    const ativo = item === botao;
+                    item.classList.toggle("ativo", ativo);
+                    item.setAttribute("aria-pressed", String(ativo));
+                });
+                if (textoFiltroTitulos) {
+                    textoFiltroTitulos.textContent = botao.textContent.trim();
+                }
+                menuFiltrosTitulos.hidden = true;
+                botaoFiltroTitulos.setAttribute("aria-expanded", "false");
+                renderizarTitulos();
+            });
+        });
+
+        document.addEventListener("click", function (evento) {
+            if (!evento.target.closest(".filtros-titulos")) {
+                menuFiltrosTitulos.hidden = true;
+                botaoFiltroTitulos.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", function (evento) {
+            if (evento.key === "Escape" && !menuFiltrosTitulos.hidden) {
+                menuFiltrosTitulos.hidden = true;
+                botaoFiltroTitulos.setAttribute("aria-expanded", "false");
+                botaoFiltroTitulos.focus();
+            }
+        });
+    }
 
     async function carregarSalaConquistas() {
         titulos = window.MA_TITULOS_CONQUISTAS || {};
