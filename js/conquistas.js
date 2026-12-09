@@ -7,6 +7,7 @@
     const botoesSessoes = Array.from(document.querySelectorAll(".botao-sessao"));
     const sessoes = Array.from(document.querySelectorAll(".sessao-conquistas"));
     const botoesFiltro = Array.from(document.querySelectorAll(".filtro-titulo"));
+    const cabecalho = document.querySelector(".cabecalho-conquistas");
 
     let sessaoAtual = 0;
     let inicioToqueX = 0;
@@ -89,6 +90,52 @@
 
             if (Math.abs(diferencaX) < 55 || Math.abs(diferencaX) < Math.abs(diferencaY) * 1.25) return;
             atualizarSessao(sessaoAtual + (diferencaX < 0 ? 1 : -1), true);
+        }, { passive: true });
+    }
+
+    // Atualização por gesto iniciado no cabeçalho, sem interferir nos botões.
+    if (cabecalho) {
+        let toqueInicialY = 0;
+        let toqueInicialX = 0;
+        let puxandoParaAtualizar = false;
+        const distanciaAtualizacao = 85;
+
+        cabecalho.addEventListener("touchstart", function (evento) {
+            if (!evento.touches || evento.touches.length !== 1) return;
+            if (evento.target.closest("a, button")) return;
+            toqueInicialY = evento.touches[0].clientY;
+            toqueInicialX = evento.touches[0].clientX;
+            puxandoParaAtualizar = toqueInicialY <= 90;
+            cabecalho.dataset.estadoAtualizacao = puxandoParaAtualizar ? "puxe" : "";
+        }, { passive: true });
+
+        cabecalho.addEventListener("touchmove", function (evento) {
+            if (!puxandoParaAtualizar || !evento.touches || evento.touches.length !== 1) return;
+            const diferencaY = evento.touches[0].clientY - toqueInicialY;
+            const diferencaX = evento.touches[0].clientX - toqueInicialX;
+            if (diferencaY < 0 || Math.abs(diferencaX) > Math.abs(diferencaY)) {
+                puxandoParaAtualizar = false;
+                cabecalho.dataset.estadoAtualizacao = "";
+                return;
+            }
+            cabecalho.dataset.estadoAtualizacao = diferencaY >= distanciaAtualizacao ? "solte" : "puxe";
+        }, { passive: true });
+
+        function finalizarGestoAtualizacao() {
+            if (!puxandoParaAtualizar) return;
+            const deveAtualizar = cabecalho.dataset.estadoAtualizacao === "solte";
+            puxandoParaAtualizar = false;
+            cabecalho.dataset.estadoAtualizacao = "";
+            if (deveAtualizar) {
+                cabecalho.dataset.estadoAtualizacao = "atualizando";
+                window.location.reload();
+            }
+        }
+
+        cabecalho.addEventListener("touchend", finalizarGestoAtualizacao, { passive: true });
+        cabecalho.addEventListener("touchcancel", function () {
+            puxandoParaAtualizar = false;
+            cabecalho.dataset.estadoAtualizacao = "";
         }, { passive: true });
     }
 
