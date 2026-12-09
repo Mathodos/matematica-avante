@@ -10866,3 +10866,23 @@ body.modo-escuro.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPu
     border-color: rgba(250, 204, 21, .35);
     background: rgba(250, 204, 21, .1);
 }
+
+/* Perfil público: aproxima nome, usuário, tipo de conta e nível. */
+body.pagina-perfil-publico .identidade-nome-publica {
+    margin-bottom: 4px;
+}
+
+body.pagina-perfil-publico .identidade-nome-publica #usernamePerfilPublico {
+    margin-top: 3px;
+}
+
+body.pagina-perfil-publico .identidade-dados-publicos {
+    gap: 3px 8px;
+    margin-bottom: 4px;
+}
+
+body.pagina-perfil-publico .tipo-conta-perfil-publico,
+body.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPublico {
+    padding: 3px 9px;
+}
+
