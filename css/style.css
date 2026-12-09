@@ -10923,18 +10923,18 @@ body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico:n
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     margin-left: 2px;
     color: #eab308;
     vertical-align: middle;
     transform: translateY(-1px);
-    flex: 0 0 15px;
+    flex: 0 0 16px;
 }
 
 body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico svg {
     display: block;
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     stroke-width: 2.4;
 }
