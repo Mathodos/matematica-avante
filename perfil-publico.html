@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261209-public-dev-verified-badges-3">
+    <link rel="stylesheet" href="css/style.css?v=20261209-public-premium-gem-badge-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -56,6 +56,7 @@
             <div class="identidade-nome-linha">
                 <h3 id="nomePerfilPublico">Carregando perfil...</h3>
                 <span id="seloDevPerfilPublico" class="chat-dev-verificado" hidden></span>
+                    <span id="seloPremiumPerfilPublico" class="selo-premium-perfil-publico" hidden></span>
             </div>
             <p id="usernamePerfilPublico"></p>
         </div>
@@ -68,7 +69,6 @@
             </div>
         </div>
 
-        <p id="seloPerfilPublico" class="selo-perfil-publico" hidden></p>
         <p id="tituloDestaquePerfilPublico" class="item-titulo-conquistado" hidden></p>
 
         <p id="bioPerfilPublico"></p>
@@ -1273,13 +1273,13 @@ async function carregarPerfilPublico() {
             console.warn("Não foi possível carregar o nível público:", erro);
         }
 
-        const selo = document.getElementById("seloPerfilPublico");
         const seloDev = document.getElementById("seloDevPerfilPublico");
-        selo.classList.remove("selo-dev-nome", "selo-dev-secundario", "selo-premium");
-        selo.removeAttribute("title");
+        const seloPremium = document.getElementById("seloPremiumPerfilPublico");
         seloDev.classList.remove("chat-dev-verificado-principal", "chat-dev-verificado-equipe");
         seloDev.replaceChildren();
         seloDev.hidden = true;
+        seloPremium.replaceChildren();
+        seloPremium.hidden = true;
 
         if (perfil.tipo_usuario === "dev") {
             const ehDevPrincipal = perfil.id === "356e82f3-2ad0-4932-bc2c-e328bc7066d2";
@@ -1299,16 +1299,11 @@ async function carregarPerfilPublico() {
             );
             seloDev.appendChild(verificado);
             seloDev.hidden = false;
-            selo.textContent = "";
-            selo.hidden = true;
 
             if (window.lucide && typeof window.lucide.createIcons === "function") {
                 window.lucide.createIcons({ nodes: [seloDev] });
             }
         } else {
-            selo.textContent = "";
-            selo.hidden = true;
-
             try {
                 const { data: possuiPremium, error: erroPremium } = await supabaseClient.rpc(
                     "get_public_profile_premium",
@@ -1317,9 +1312,17 @@ async function carregarPerfilPublico() {
                 if (erroPremium) throw erroPremium;
 
                 if (possuiPremium === true) {
-                    selo.textContent = "👑 Selo: Premium";
-                    selo.classList.add("selo-premium");
-                    selo.hidden = false;
+                    const diamante = document.createElement("i");
+                    diamante.setAttribute("data-lucide", "gem");
+                    diamante.setAttribute("role", "img");
+                    diamante.setAttribute("aria-label", "Conta Premium");
+                    diamante.title = "Premium";
+                    seloPremium.appendChild(diamante);
+                    seloPremium.hidden = false;
+
+                    if (window.lucide && typeof window.lucide.createIcons === "function") {
+                        window.lucide.createIcons({ nodes: [seloPremium] });
+                    }
                 }
             } catch (erroPremium) {
                 console.warn("Não foi possível carregar o selo Premium do perfil:", erroPremium);
