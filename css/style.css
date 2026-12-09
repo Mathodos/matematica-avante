@@ -10916,3 +10916,17 @@ body.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPublico {
     padding: 3px 9px;
 }
 
+
+
+/* Selo Premium no perfil público: diamante ao lado do nome. */
+body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico:not([hidden]) {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    margin-left: 5px;
+    color: #eab308;
+    vertical-align: middle;
+    transform: translateY(-1px);
+    stroke-width: 2.4;
+    flex: 0 0 17px;
+}
