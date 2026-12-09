@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261209-compact-profile-identity-1">
+    <link rel="stylesheet" href="css/style.css?v=20261209-public-dev-verified-badges-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -53,7 +53,10 @@
         </div>
 
         <div class="identidade-nome-publica">
-            <h3 id="nomePerfilPublico">Carregando perfil...</h3>
+            <div class="identidade-nome-linha">
+                <h3 id="nomePerfilPublico">Carregando perfil...</h3>
+                <span id="seloDevPerfilPublico" class="chat-dev-verificado" hidden></span>
+            </div>
             <p id="usernamePerfilPublico"></p>
         </div>
 
@@ -1271,18 +1274,37 @@ async function carregarPerfilPublico() {
         }
 
         const selo = document.getElementById("seloPerfilPublico");
+        const seloDev = document.getElementById("seloDevPerfilPublico");
         selo.classList.remove("selo-dev-nome", "selo-dev-secundario", "selo-premium");
         selo.removeAttribute("title");
+        seloDev.classList.remove("chat-dev-verificado-principal", "chat-dev-verificado-equipe");
+        seloDev.replaceChildren();
+        seloDev.hidden = true;
 
         if (perfil.tipo_usuario === "dev") {
             const ehDevPrincipal = perfil.id === "356e82f3-2ad0-4932-bc2c-e328bc7066d2";
-            selo.textContent = ehDevPrincipal
-                ? "⚡ Selo: Coração da Matrix"
-                : "🛡️ Selo: Guardião da Matrix";
-            selo.classList.add(
-                ehDevPrincipal ? "selo-dev-nome" : "selo-dev-secundario"
+            const verificado = document.createElement("i");
+            verificado.setAttribute("data-lucide", "badge-check");
+            verificado.className = ehDevPrincipal
+                ? "chat-dev-verificado chat-dev-verificado-principal"
+                : "chat-dev-verificado chat-dev-verificado-equipe";
+            verificado.setAttribute("role", "img");
+            verificado.setAttribute(
+                "aria-label",
+                ehDevPrincipal ? "Conta DEV principal verificada" : "Conta DEV verificada"
             );
-            selo.hidden = false;
+            verificado.title = ehDevPrincipal ? "DEV principal" : "DEV";
+            seloDev.classList.add(
+                ehDevPrincipal ? "chat-dev-verificado-principal" : "chat-dev-verificado-equipe"
+            );
+            seloDev.appendChild(verificado);
+            seloDev.hidden = false;
+            selo.textContent = "";
+            selo.hidden = true;
+
+            if (window.lucide && typeof window.lucide.createIcons === "function") {
+                window.lucide.createIcons({ nodes: [seloDev] });
+            }
         } else {
             selo.textContent = "";
             selo.hidden = true;
