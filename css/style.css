@@ -10889,6 +10889,23 @@ body.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPublico {
 
 
 /* Selos DEV no perfil público: ícone compacto ao lado do nome. */
+body.pagina-perfil-publico .identidade-nome-publica {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0;
+    row-gap: 0;
+}
+body.pagina-perfil-publico .identidade-nome-publica #nomePerfilPublico {
+    flex: 0 1 auto;
+}
+body.pagina-perfil-publico .identidade-nome-publica #usernamePerfilPublico {
+    flex: 0 0 100%;
+    width: 100%;
+    order: 2;
+}
+
 body.pagina-perfil-publico .identidade-nome-publica #seloPerfilPublico {
     display: inline-flex;
     align-items: center;
