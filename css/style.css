@@ -10635,7 +10635,7 @@ body.pagina-perfil .conteudo-modal-perfil .acoes-modal-perfil button:hover {
 }
 
 body.modo-escuro.pagina-perfil .conteudo-modal-perfil {
-    background: var(--perfil-surface-dark);
+    background: color-mix(in srgb, var(--perfil-surface-dark) 58%, #000000);
     color: #ffffff;
 }
 
@@ -10649,7 +10649,7 @@ body.modo-escuro.pagina-perfil .conteudo-modal-perfil label {
 
 body.modo-escuro.pagina-perfil .conteudo-modal-perfil input,
 body.modo-escuro.pagina-perfil .conteudo-modal-perfil textarea {
-    background: var(--perfil-surface-deep);
+    background: color-mix(in srgb, var(--perfil-surface-deep) 42%, #000000);
     border-color: var(--perfil-accent-border);
     color: #ffffff;
 }
