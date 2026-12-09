@@ -128,6 +128,7 @@ const itensPadraoMenu = [
     { href: "perfil.html", texto: "Perfil", icone: "user-round" },
     { href: "rankings.html", texto: "Rankings", icone: "trophy" },
     { href: "desafios.html", texto: "Desafios", icone: "swords" },
+    { href: "conquistas.html", texto: "Conquistas", icone: "award" },
     { href: "chat.html", texto: "Chat", icone: "messages-square" },
     { href: "materias.html", texto: "Matérias", icone: "book-open" },
     { href: "atividades.html", texto: "Atividades", icone: "clipboard-list" },
@@ -3095,6 +3096,7 @@ const TITULOS_CONQUISTAS = {
 };
 
 window.MA_TITULOS_CONQUISTAS = TITULOS_CONQUISTAS;
+window.MA_DESCRICOES_TITULOS_CONQUISTAS = DESCRICOES_TITULOS_CONQUISTAS;
 
 /* ================================================
    NOTIFICAÇÕES DE NOVOS TÍTULOS

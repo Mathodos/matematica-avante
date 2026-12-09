@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acompanhe suas conquistas, títulos e recompensas no Matemática Avante.">
+    <title>Sala de Conquistas - Matemática Avante</title>
+    <link rel="stylesheet" href="css/conquistas.css?v=20261209-sala-1">
+    <script src="https://unpkg.com/lucide@1.88.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body class="pagina-conquistas">
+    <header class="cabecalho-conquistas">
+        <a href="inicio.html" class="conquistas-voltar" aria-label="Voltar ao início">
+            <i data-lucide="arrow-left"></i>
+        </a>
+        <div class="conquistas-marca">
+            <span>MATEMÁTICA AVANTE</span>
+            <strong>Sala de Conquistas</strong>
+        </div>
+        <button id="botaoMenu" type="button" class="conquistas-menu" aria-label="Abrir menu">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <nav class="navegacao-sessoes" aria-label="Sessões da Sala de Conquistas">
+        <div class="navegacao-sessoes-trilho">
+            <button type="button" class="botao-sessao ativo" data-sessao="0" aria-current="page">Início</button>
+            <button type="button" class="botao-sessao" data-sessao="1">Conquistas</button>
+            <button type="button" class="botao-sessao" data-sessao="2">Títulos</button>
+            <button type="button" class="botao-sessao" data-sessao="3">Recompensas</button>
+            <button type="button" class="botao-sessao" data-sessao="4">Coleção</button>
+        </div>
+    </nav>
+
+    <main class="area-sessoes-conquistas" id="areaSessoesConquistas">
+        <div class="trilho-sessoes-conquistas" id="trilhoSessoesConquistas">
+            <section class="sessao-conquistas sessao-inicio" aria-label="Início da Sala de Conquistas">
+                <div class="conteudo-sessao">
+                    <div class="hero-conquistas">
+                        <span class="sobretitulo-conquistas">SUA TRAJETÓRIA, SUAS CONQUISTAS</span>
+                        <h1>Sua jornada merece ser reconhecida.</h1>
+                        <p>Cada etapa concluída representa dedicação, conhecimento e evolução.</p>
+                        <div class="progresso-geral-conquistas">
+                            <div class="progresso-geral-cabecalho">
+                                <span>Progresso dos títulos</span>
+                                <strong id="textoProgressoTitulos">Carregando...</strong>
+                            </div>
+                            <div class="barra-progresso-conquistas" role="progressbar" aria-label="Progresso dos títulos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barraProgressoTitulos">
+                                <span id="preenchimentoProgressoTitulos"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resumo-conquistas">
+                        <article class="resumo-conquista-card">
+                            <span class="resumo-icone"><i data-lucide="trophy"></i></span>
+                            <strong id="totalTitulosDesbloqueados">—</strong>
+                            <span>Títulos desbloqueados</span>
+                        </article>
+                        <article class="resumo-conquista-card">
+                            <span class="resumo-icone"><i data-lucide="lock-keyhole"></i></span>
+                            <strong id="totalTitulosBloqueados">—</strong>
+                            <span>Títulos a conquistar</span>
+                        </article>
+                    </div>
+
+                    <section class="bloco-conquistas-inicio">
+                        <div class="titulo-bloco-conquistas">
+                            <div>
+                                <span class="sobretitulo-conquistas">REGISTROS RECENTES</span>
+                                <h2>Conquistas recentes</h2>
+                            </div>
+                            <button type="button" class="atalho-sessao" data-ir-sessao="1">Ver todas</button>
+                        </div>
+                        <div id="conquistasRecentes" class="lista-recentes-conquistas">
+                            <p class="estado-carregamento">Carregando suas conquistas...</p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="sessao-conquistas" aria-label="Conquistas desbloqueadas" aria-hidden="true">
+                <div class="conteudo-sessao">
+                    <div class="cabecalho-sessao-conquistas">
+                        <span class="sobretitulo-conquistas">SUA HISTÓRIA</span>
+                        <h1>Conquistas</h1>
+                        <p>Um registro das metas que você já alcançou.</p>
+                    </div>
+                    <div class="linha-resumo-sessao">
+                        <span id="resumoConquistas">Carregando conquistas...</span>
+                    </div>
+                    <div id="listaConquistasDesbloqueadas" class="grade-conquistas">
+                        <p class="estado-carregamento">Carregando suas conquistas...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sessao-conquistas" aria-label="Galeria de títulos" aria-hidden="true">
+                <div class="conteudo-sessao">
+                    <div class="cabecalho-sessao-conquistas">
+                        <span class="sobretitulo-conquistas">RECONHECIMENTO</span>
+                        <h1>Galeria de títulos</h1>
+                        <p>Conheça os títulos disponíveis e descubra o que falta para conquistar cada um.</p>
+                    </div>
+                    <div class="filtros-titulos" role="group" aria-label="Filtrar títulos por raridade">
+                        <button type="button" class="filtro-titulo ativo" data-filtro="todos">Todos</button>
+                        <button type="button" class="filtro-titulo" data-filtro="comum">Comum</button>
+                        <button type="button" class="filtro-titulo" data-filtro="raro">Raro</button>
+                        <button type="button" class="filtro-titulo" data-filtro="epico">Épico</button>
+                        <button type="button" class="filtro-titulo" data-filtro="lendario">Lendário</button>
+                        <button type="button" class="filtro-titulo" data-filtro="mitico">Mítico</button>
+                        <button type="button" class="filtro-titulo" data-filtro="divino">Divino</button>
+                    </div>
+                    <div id="galeriaTitulos" class="grade-titulos">
+                        <p class="estado-carregamento">Carregando catálogo de títulos...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sessao-conquistas" aria-label="Recompensas" aria-hidden="true">
+                <div class="conteudo-sessao">
+                    <div class="cabecalho-sessao-conquistas">
+                        <span class="sobretitulo-conquistas">RECONHECIMENTO PELO SEU ESFORÇO</span>
+                        <h1>Recompensas</h1>
+                        <p>As recompensas recebidas por suas conquistas ficarão reunidas nesta sessão.</p>
+                    </div>
+                    <div class="painel-em-preparacao">
+                        <span class="painel-em-preparacao-icone"><i data-lucide="gift"></i></span>
+                        <h2>Novas recompensas estão sendo preparadas</h2>
+                        <p>O histórico de XP, moedas Avante, molduras, insígnias e efeitos será exibido aqui quando o sistema de recompensas estiver integrado.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sessao-conquistas" aria-label="Coleção de itens" aria-hidden="true">
+                <div class="conteudo-sessao">
+                    <div class="cabecalho-sessao-conquistas">
+                        <span class="sobretitulo-conquistas">SEUS ITENS ESPECIAIS</span>
+                        <h1>Coleção</h1>
+                        <p>Um espaço para reunir e acompanhar os itens especiais conquistados.</p>
+                    </div>
+                    <div class="painel-em-preparacao">
+                        <span class="painel-em-preparacao-icone"><i data-lucide="medal"></i></span>
+                        <h2>Sua coleção terá um espaço próprio</h2>
+                        <p>Molduras, insígnias e efeitos visuais serão organizados aqui. Os itens existentes no perfil serão integrados sem duplicar os registros atuais.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="fundoMenu"></div>
+    <nav id="menuLateral" aria-label="Menu principal">
+        <h2>Menu</h2>
+    </nav>
+
+    <script src="js/script.js?v=20261209-sala-1"></script>
+    <script src="js/notificacoes-push.js"></script>
+    <script src="js/conquistas.js?v=20261209-sala-1"></script>
+</body>
+</html>

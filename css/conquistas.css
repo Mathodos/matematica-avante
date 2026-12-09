@@ -1,0 +1,729 @@
+/* Sala de Conquistas - Matemática Avante */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body.pagina-conquistas {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body.pagina-conquistas {
+    --conq-fundo: #f3f6fb;
+    --conq-superficie: #ffffff;
+    --conq-superficie-secundaria: #f7f9fc;
+    --conq-texto: #17263b;
+    --conq-texto-secundario: #64748b;
+    --conq-borda: #dce4ef;
+    --conq-azul: #17365c;
+    --conq-azul-claro: #e8eff8;
+    --conq-dourado: #d9ad48;
+    --conq-dourado-claro: #f8e8b8;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--conq-fundo);
+    color: var(--conq-texto);
+    font-family: inherit;
+}
+
+body.pagina-conquistas.modo-escuro {
+    --conq-fundo: #0b1524;
+    --conq-superficie: #14243a;
+    --conq-superficie-secundaria: #1a2d45;
+    --conq-texto: #f5f7fb;
+    --conq-texto-secundario: #b5c2d2;
+    --conq-borda: #2c4059;
+    --conq-azul: #203d60;
+    --conq-azul-claro: #263e5a;
+    --conq-dourado: #e7c36d;
+    --conq-dourado-claro: #493d26;
+}
+
+.cabecalho-conquistas {
+    position: relative;
+    z-index: 20;
+    flex: 0 0 auto;
+    min-height: 66px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 12px;
+    padding: 9px clamp(14px, 3vw, 28px);
+    background: var(--conq-superficie);
+    border-bottom: 1px solid var(--conq-borda);
+}
+
+.conquistas-voltar,
+.conquistas-menu {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 11px;
+    background: var(--conq-superficie-secundaria);
+    color: var(--conq-texto);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.conquistas-voltar svg,
+.conquistas-menu svg {
+    width: 21px;
+    height: 21px;
+}
+
+.conquistas-marca {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+}
+
+.conquistas-marca span {
+    color: var(--conq-texto-secundario);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.conquistas-marca strong {
+    color: var(--conq-texto);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.navegacao-sessoes {
+    position: relative;
+    z-index: 19;
+    flex: 0 0 auto;
+    width: 100%;
+    background: var(--conq-superficie);
+    border-bottom: 1px solid var(--conq-borda);
+}
+
+.navegacao-sessoes-trilho {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 49px;
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+    margin: 0 auto;
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.navegacao-sessoes-trilho::-webkit-scrollbar {
+    display: none;
+}
+
+.botao-sessao {
+    position: relative;
+    flex: 1 0 auto;
+    min-width: 82px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--conq-texto-secundario);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease;
+}
+
+.botao-sessao::after {
+    position: absolute;
+    right: 12px;
+    bottom: 0;
+    left: 12px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: transparent;
+    content: "";
+}
+
+.botao-sessao:hover {
+    color: var(--conq-texto);
+    background: var(--conq-superficie-secundaria);
+}
+
+.botao-sessao.ativo {
+    color: var(--conq-texto);
+}
+
+.botao-sessao.ativo::after {
+    background: var(--conq-dourado);
+}
+
+.area-sessoes-conquistas {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.trilho-sessoes-conquistas {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transform: translateX(0);
+    transition: transform .42s cubic-bezier(.22, .75, .25, 1);
+    will-change: transform;
+}
+
+.sessao-conquistas {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--conq-borda) transparent;
+}
+
+.sessao-conquistas[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+.conteudo-sessao {
+    width: min(100% - 32px, 1040px);
+    min-height: 100%;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 38px) 0 42px;
+}
+
+.hero-conquistas {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(25px, 5vw, 48px);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 90% 12%, rgba(231,195,109,.22), transparent 28%),
+        linear-gradient(125deg, #102846 0%, #1b3c62 58%, #24466b 100%);
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(14, 35, 61, .16);
+}
+
+.sobretitulo-conquistas {
+    display: block;
+    color: var(--conq-texto-secundario);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.45px;
+    line-height: 1.5;
+}
+
+.hero-conquistas .sobretitulo-conquistas {
+    color: #e9cc83;
+}
+
+.hero-conquistas h1 {
+    max-width: 620px;
+    margin: 12px 0 9px;
+    color: #ffffff;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: 850;
+    line-height: 1.12;
+}
+
+.hero-conquistas > p {
+    max-width: 580px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.progresso-geral-conquistas {
+    max-width: 530px;
+    margin-top: 29px;
+}
+
+.progresso-geral-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: rgba(255,255,255,.85);
+    font-size: 11px;
+}
+
+.progresso-geral-cabecalho strong {
+    color: #f5d98e;
+    font-variant-numeric: tabular-nums;
+}
+
+.barra-progresso-conquistas {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.19);
+}
+
+.barra-progresso-conquistas span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #d8ad4e, #f6df9f);
+    transition: width .45s ease;
+}
+
+.resumo-conquistas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.resumo-conquista-card {
+    min-height: 112px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    column-gap: 13px;
+    padding: 18px;
+    border: 1px solid var(--conq-borda);
+    border-radius: 16px;
+    background: var(--conq-superficie);
+}
+
+.resumo-icone {
+    grid-row: 1 / 3;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--conq-dourado-claro);
+    color: #9a7022;
+}
+
+.resumo-icone svg {
+    width: 21px;
+    height: 21px;
+}
+
+.resumo-conquista-card strong {
+    color: var(--conq-texto);
+    font-size: 25px;
+    font-weight: 850;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.resumo-conquista-card > span:last-child {
+    margin-top: 4px;
+    color: var(--conq-texto-secundario);
+    font-size: 11px;
+}
+
+.bloco-conquistas-inicio {
+    margin-top: 30px;
+}
+
+.titulo-bloco-conquistas {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.titulo-bloco-conquistas h2 {
+    margin: 5px 0 0;
+    color: var(--conq-texto);
+    font-size: 21px;
+}
+
+.atalho-sessao {
+    padding: 8px 0 5px 10px;
+    border: 0;
+    background: transparent;
+    color: #a77b28;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.lista-recentes-conquistas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.card-recente-conquista,
+.card-conquista,
+.card-titulo-conquista {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--conq-borda);
+    border-radius: 15px;
+    background: var(--conq-superficie);
+}
+
+.card-recente-conquista {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.icone-card-conquista {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--conq-superficie-secundaria);
+    color: #b38a3c;
+    font-size: 18px;
+}
+
+.card-recente-conquista strong,
+.card-conquista strong,
+.card-titulo-conquista strong {
+    display: block;
+    color: var(--conq-texto);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.card-recente-conquista p,
+.card-conquista p,
+.card-titulo-conquista p {
+    margin: 5px 0 0;
+    color: var(--conq-texto-secundario);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.cabecalho-sessao-conquistas {
+    margin-bottom: 22px;
+}
+
+.cabecalho-sessao-conquistas h1 {
+    margin: 7px 0;
+    color: var(--conq-texto);
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+}
+
+.cabecalho-sessao-conquistas p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--conq-texto-secundario);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.linha-resumo-sessao {
+    margin-bottom: 14px;
+    color: var(--conq-texto-secundario);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.grade-conquistas,
+.grade-titulos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.card-conquista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-conquista-topo,
+.card-titulo-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.card-conquista-data {
+    color: var(--conq-texto-secundario);
+    font-size: 10px;
+}
+
+.filtros-titulos {
+    display: flex;
+    gap: 7px;
+    margin: 0 0 17px;
+    padding: 2px 0 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.filtros-titulos::-webkit-scrollbar {
+    display: none;
+}
+
+.filtro-titulo {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border: 1px solid var(--conq-borda);
+    border-radius: 20px;
+    background: var(--conq-superficie);
+    color: var(--conq-texto-secundario);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.filtro-titulo.ativo {
+    border-color: #c79d45;
+    background: var(--conq-dourado-claro);
+    color: var(--conq-texto);
+}
+
+.card-titulo-conquista {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 154px;
+    overflow: hidden;
+}
+
+.card-titulo-conquista.bloqueado {
+    background: var(--conq-superficie-secundaria);
+}
+
+.card-titulo-conquista.bloqueado .titulo-nome {
+    opacity: .68;
+}
+
+.titulo-raridade {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 4px 8px;
+    border: 1px solid currentColor;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .4px;
+}
+
+.raridade-comum { color: #8993a2; }
+.raridade-raro { color: #3287e8; }
+.raridade-epico { color: #e56ca9; }
+.raridade-lendario { color: #c28d17; }
+.raridade-mitico { color: #dc4b55; }
+.raridade-divino {
+    color: #e1a72c;
+    animation: brilho-divino 3s linear infinite;
+}
+
+@keyframes brilho-divino {
+    0% { color: #ff5252; }
+    25% { color: #ffc247; }
+    50% { color: #45d483; }
+    75% { color: #4d9eff; }
+    100% { color: #ff5252; }
+}
+
+.estado-titulo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: auto;
+    color: var(--conq-texto-secundario);
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.estado-titulo.desbloqueado {
+    color: #2f9b69;
+}
+
+.painel-em-preparacao {
+    max-width: 650px;
+    margin: 8vh auto 0;
+    padding: clamp(25px, 5vw, 42px);
+    border: 1px solid var(--conq-borda);
+    border-radius: 20px;
+    background: var(--conq-superficie);
+    text-align: center;
+}
+
+.painel-em-preparacao-icone {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 16px;
+    border-radius: 18px;
+    background: var(--conq-dourado-claro);
+    color: #a77b28;
+}
+
+.painel-em-preparacao-icone svg {
+    width: 28px;
+    height: 28px;
+}
+
+.painel-em-preparacao h2 {
+    margin: 0 0 9px;
+    color: var(--conq-texto);
+    font-size: 20px;
+}
+
+.painel-em-preparacao p {
+    max-width: 510px;
+    margin: 0 auto;
+    color: var(--conq-texto-secundario);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.estado-carregamento,
+.estado-vazio {
+    grid-column: 1 / -1;
+    padding: 20px;
+    border: 1px dashed var(--conq-borda);
+    border-radius: 13px;
+    color: var(--conq-texto-secundario);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .lista-recentes-conquistas,
+    .grade-conquistas,
+    .grade-titulos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .conteudo-sessao {
+        width: min(100% - 24px, 680px);
+    }
+}
+
+@media (max-width: 480px) {
+    .cabecalho-conquistas {
+        min-height: 60px;
+        padding: 8px 12px;
+    }
+
+    .conquistas-voltar,
+    .conquistas-menu {
+        width: 36px;
+        height: 36px;
+    }
+
+    .conquistas-marca span {
+        font-size: 8px;
+    }
+
+    .conquistas-marca strong {
+        font-size: 15px;
+    }
+
+    .navegacao-sessoes-trilho {
+        min-height: 46px;
+        padding: 0 7px;
+    }
+
+    .botao-sessao {
+        min-width: 75px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .hero-conquistas {
+        padding: 25px 21px;
+        border-radius: 17px;
+    }
+
+    .hero-conquistas h1 {
+        font-size: 29px;
+    }
+
+    .hero-conquistas > p {
+        font-size: 12px;
+    }
+
+    .resumo-conquistas {
+        gap: 9px;
+    }
+
+    .resumo-conquista-card {
+        min-height: 100px;
+        grid-template-columns: 34px minmax(0, 1fr);
+        column-gap: 9px;
+        padding: 12px;
+    }
+
+    .resumo-icone {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+    }
+
+    .resumo-icone svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .resumo-conquista-card strong {
+        font-size: 21px;
+    }
+
+    .resumo-conquista-card > span:last-child {
+        font-size: 10px;
+    }
+
+    .lista-recentes-conquistas,
+    .grade-conquistas,
+    .grade-titulos {
+        grid-template-columns: 1fr;
+    }
+
+    .card-titulo-conquista {
+        min-height: 130px;
+    }
+
+    .painel-em-preparacao {
+        margin-top: 5vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trilho-sessoes-conquistas,
+    .barra-progresso-conquistas span {
+        transition: none;
+    }
+
+    .raridade-divino {
+        animation: none;
+    }
+}
