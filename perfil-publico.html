@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261209-account-type-padding-specificity">
+    <link rel="stylesheet" href="css/style.css?v=20261209-photo-long-press-view">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -256,6 +256,73 @@ if (fotoPerfilProtegida) {
 
     fotoPerfilProtegida.addEventListener("dragstart", function(evento) {
         evento.preventDefault();
+    });
+
+    // Abre a foto ampliada após pressionar e segurar, mantendo-a aberta ao soltar.
+    let temporizadorAmpliacaoFoto = null;
+    let inicioPressaoFoto = null;
+    let fotoAmpliadaAberta = false;
+
+    function fecharFotoAmpliada() {
+        const sobreposicao = document.getElementById("sobreposicaoFotoPerfilPublico");
+        if (!sobreposicao) return;
+        sobreposicao.remove();
+        document.body.classList.remove("foto-perfil-ampliada-aberta");
+        fotoAmpliadaAberta = false;
+    }
+
+    function abrirFotoAmpliada() {
+        if (fotoAmpliadaAberta || fotoPerfilProtegida.hidden || !fotoPerfilProtegida.src) return;
+
+        const sobreposicao = document.createElement("div");
+        sobreposicao.id = "sobreposicaoFotoPerfilPublico";
+        sobreposicao.className = "sobreposicao-foto-perfil-publico";
+        sobreposicao.setAttribute("role", "dialog");
+        sobreposicao.setAttribute("aria-modal", "true");
+        sobreposicao.setAttribute("aria-label", "Foto de perfil ampliada");
+
+        const imagemAmpliada = fotoPerfilProtegida.cloneNode(false);
+        imagemAmpliada.removeAttribute("id");
+        imagemAmpliada.removeAttribute("hidden");
+        imagemAmpliada.removeAttribute("loading");
+        imagemAmpliada.className = "imagem-ampliada-perfil-publico";
+        imagemAmpliada.setAttribute("draggable", "false");
+        imagemAmpliada.addEventListener("contextmenu", evento => evento.preventDefault());
+        imagemAmpliada.addEventListener("click", evento => evento.stopPropagation());
+
+        sobreposicao.appendChild(imagemAmpliada);
+        sobreposicao.addEventListener("click", fecharFotoAmpliada);
+        document.body.appendChild(sobreposicao);
+        document.body.classList.add("foto-perfil-ampliada-aberta");
+        fotoAmpliadaAberta = true;
+    }
+
+    fotoPerfilProtegida.addEventListener("pointerdown", function(evento) {
+        if (evento.button !== undefined && evento.button !== 0) return;
+        inicioPressaoFoto = { x: evento.clientX, y: evento.clientY };
+        clearTimeout(temporizadorAmpliacaoFoto);
+        temporizadorAmpliacaoFoto = setTimeout(abrirFotoAmpliada, 450);
+    });
+
+    fotoPerfilProtegida.addEventListener("pointermove", function(evento) {
+        if (!inicioPressaoFoto) return;
+        const distanciaX = Math.abs(evento.clientX - inicioPressaoFoto.x);
+        const distanciaY = Math.abs(evento.clientY - inicioPressaoFoto.y);
+        if (distanciaX > 12 || distanciaY > 12) {
+            clearTimeout(temporizadorAmpliacaoFoto);
+            inicioPressaoFoto = null;
+        }
+    });
+
+    ["pointerup", "pointercancel", "pointerleave"].forEach(tipoEvento => {
+        fotoPerfilProtegida.addEventListener(tipoEvento, function() {
+            clearTimeout(temporizadorAmpliacaoFoto);
+            inicioPressaoFoto = null;
+        });
+    });
+
+    document.addEventListener("keydown", function(evento) {
+        if (evento.key === "Escape") fecharFotoAmpliada();
     });
 }
 
