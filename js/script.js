@@ -3476,6 +3476,11 @@ const painelListaTitulos = document.getElementById("painelListaTitulosDestaque")
 const opcoesListaTitulos = document.getElementById("opcoesListaTitulosDestaque");
 const botaoFecharListaTitulos = document.getElementById("fecharListaTitulosDestaque");
 
+// Mantém o painel fora do contêiner rolável do editor de perfil.
+if (painelListaTitulos && painelListaTitulos.parentElement !== document.body) {
+    document.body.appendChild(painelListaTitulos);
+}
+
 function atualizarSeletorVisualTituloDestaque() {
     if (!campoEditarTituloDestaque || !textoTituloSelecionado || !opcoesListaTitulos) return;
 
