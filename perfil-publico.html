@@ -241,6 +241,24 @@ let tipoUsuarioAtual = null;
 let podeAssinarPlanosPublicos = false;
 let planoSelecionadoParaContratacao = null;
 
+// Reduz as opções nativas de cópia, compartilhamento e abertura da foto pública.
+const fotoPerfilProtegida = document.getElementById("fotoPerfilPublico");
+if (fotoPerfilProtegida) {
+    fotoPerfilProtegida.draggable = false;
+    fotoPerfilProtegida.setAttribute("draggable", "false");
+    fotoPerfilProtegida.style.userSelect = "none";
+    fotoPerfilProtegida.style.setProperty("-webkit-user-select", "none");
+    fotoPerfilProtegida.style.setProperty("-webkit-touch-callout", "none");
+
+    fotoPerfilProtegida.addEventListener("contextmenu", function(evento) {
+        evento.preventDefault();
+    });
+
+    fotoPerfilProtegida.addEventListener("dragstart", function(evento) {
+        evento.preventDefault();
+    });
+}
+
 async function configurarBotaoAmizade(idPerfil) {
     const botaoAdicionar = document.getElementById("botaoAdicionarAmizade");
     const botaoEncerrar = document.getElementById("botaoEncerrarAmizade");
