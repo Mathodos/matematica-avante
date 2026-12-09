@@ -10888,35 +10888,34 @@ body.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPublico {
 
 
 
-/* Selos DEV no perfil público: ícone compacto ao lado do nome. */
-body.pagina-perfil-publico .identidade-nome-publica {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    column-gap: 0;
-    row-gap: 0;
-}
-body.pagina-perfil-publico .identidade-nome-publica #nomePerfilPublico {
-    flex: 0 1 auto;
-}
-body.pagina-perfil-publico .identidade-nome-publica #usernamePerfilPublico {
-    flex: 0 0 100%;
-    width: 100%;
-    order: 2;
-}
-
+/* Selo de verificação DEV ao lado do nome no perfil público. */
 body.pagina-perfil-publico .identidade-nome-publica #seloPerfilPublico {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-left: 5px;
     vertical-align: middle;
-    font-size: .78em;
     line-height: 1;
-    font-weight: 800;
-    white-space: nowrap;
 }
 body.pagina-perfil-publico .identidade-nome-publica #seloPerfilPublico[hidden] {
     display: none;
 }
+body.pagina-perfil-publico .identidade-nome-publica .chat-dev-verificado {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-left: 5px;
+    vertical-align: -2px;
+    stroke-width: 2.6;
+    flex: 0 0 15px;
+}
+body.pagina-perfil-publico .identidade-nome-publica .chat-dev-verificado-principal {
+    color: #eab308;
+}
+body.pagina-perfil-publico .identidade-nome-publica .chat-dev-verificado-equipe {
+    color: #1596a8;
+}
+body.modo-escuro.pagina-perfil-publico .identidade-nome-publica .chat-dev-verificado-equipe {
+    color: #ddfbff;
+}
+
