@@ -10562,3 +10562,38 @@ body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] header 
     border-color: #FFCA45;
     color: #5C3900;
 }
+
+
+/* Editor de perfil em tela cheia. */
+.modal-editar-perfil {
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+    overflow: hidden;
+}
+
+.conteudo-modal-perfil {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 28px clamp(18px, 5vw, 48px);
+}
+
+@supports (height: 100dvh) {
+    .modal-editar-perfil,
+    .conteudo-modal-perfil {
+        height: 100dvh;
+    }
+}
+
+@media (max-width: 500px) {
+    .conteudo-modal-perfil {
+        padding: 22px 18px;
+    }
+}
