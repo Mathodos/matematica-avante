@@ -10812,6 +10812,7 @@ body.pagina-perfil-publico .identidade-nome-linha .chat-dev-verificado {
     height: 17px;
     margin-left: 5px;
     vertical-align: middle;
+    transform: translateY(-2px);
     stroke-width: 2.6;
     flex: 0 0 17px;
 }
