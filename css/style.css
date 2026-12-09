@@ -10938,3 +10938,13 @@ body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico s
     height: 16px;
     stroke-width: 2.4;
 }
+
+/* Tema preto: destaca o botão de adicionar amizade do fundo do card. */
+body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade {
+    background: #404040;
+    color: #fff;
+}
+
+body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade:hover {
+    background: #525252;
+}
