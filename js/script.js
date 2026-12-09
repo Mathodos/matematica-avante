@@ -120,6 +120,12 @@ const botaoMenu = document.getElementById("botaoMenu");
 
 const menuLateral = document.getElementById("menuLateral");
 
+if (menuLateral) {
+    menuLateral.style.overflowY = "auto";
+    menuLateral.style.maxHeight = "100dvh";
+    menuLateral.style.boxSizing = "border-box";
+}
+
 // Padroniza a ordem e os destinos do menu lateral em todas as páginas.
 const fundoMenu = document.getElementById("fundoMenu");
 
