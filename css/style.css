@@ -10911,7 +10911,10 @@ body.pagina-perfil-publico .identidade-dados-publicos {
     margin-bottom: 4px;
 }
 
-body.pagina-perfil-publico .tipo-conta-perfil-publico,
+body.pagina-perfil-publico .tipo-conta-perfil-publico {
+    padding: 4px 14px;
+}
+
 body.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPublico {
     padding: 4px 10px;
 }
