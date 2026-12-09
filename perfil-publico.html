@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261208-black-theme-1">
+    <link rel="stylesheet" href="css/style.css?v=20261209-public-profile-identity-titles-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -52,15 +52,17 @@
             <span class="feixe-luz-trevas" aria-hidden="true"></span>
         </div>
 
-        <h3 id="nomePerfilPublico">Carregando perfil...</h3>
+        <div class="identidade-nome-publica">
+            <h3 id="nomePerfilPublico">Carregando perfil...</h3>
+            <p id="usernamePerfilPublico"></p>
+        </div>
 
-        <p id="usernamePerfilPublico"></p>
-
-        <p id="tipoPerfilPublico"></p>
-
-        <div class="nivel-trofeus-perfil-publico">
-            <p id="nivelPerfilPublico" class="nivel-perfil-publico" hidden></p>
-            <p id="trofeusPerfilPublico" class="trofeus-perfil-publico" hidden></p>
+        <div class="identidade-dados-publicos">
+            <p id="tipoPerfilPublico" class="tipo-conta-perfil-publico"></p>
+            <div class="nivel-trofeus-perfil-publico">
+                <p id="nivelPerfilPublico" class="nivel-perfil-publico" hidden></p>
+                <p id="trofeusPerfilPublico" class="trofeus-perfil-publico" hidden></p>
+            </div>
         </div>
 
         <p id="seloPerfilPublico" class="selo-perfil-publico" hidden></p>
@@ -1317,7 +1319,7 @@ async function carregarPerfilPublico() {
         elementoTitulo.removeAttribute("title");
 
         if (tituloSelecionado) {
-            elementoTitulo.textContent = "Título: " + tituloSelecionado.nome;
+            elementoTitulo.textContent = tituloSelecionado.nome;
             elementoTitulo.classList.add("raridade-" + tituloSelecionado.raridade);
             elementoTitulo.title = "Classificação: " + tituloSelecionado.classificacao;
             elementoTitulo.hidden = false;
