@@ -16,7 +16,7 @@
         }
     </style>
     <title>Perfil público - Matemática Avante</title>
-    <link rel="stylesheet" href="css/style.css?v=20261209-dev-seal-icons-2">
+    <link rel="stylesheet" href="css/style.css?v=20261209-dev-verified-badge-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -53,7 +53,7 @@
         </div>
 
         <div class="identidade-nome-publica">
-            <h3 id="nomePerfilPublico">Carregando perfil...</h3><span id="seloPerfilPublico" class="selo-perfil-publico" hidden></span>
+            <h3 id="nomePerfilPublico">Carregando perfil... <span id="seloPerfilPublico" class="selo-perfil-publico" hidden></span></h3>
             <p id="usernamePerfilPublico"></p>
         </div>
 
@@ -1277,13 +1277,15 @@ async function carregarPerfilPublico() {
 
         if (perfil.tipo_usuario === "dev") {
             const ehDevPrincipal = perfil.id === "356e82f3-2ad0-4932-bc2c-e328bc7066d2";
-            selo.textContent = ehDevPrincipal ? "⚡" : "🛡️";
-            selo.title = ehDevPrincipal ? "Selo: Coração da Matrix" : "Selo: Guardião da Matrix";
+            selo.innerHTML = '<i data-lucide="badge-check" class="chat-dev-verificado ' +
+                (ehDevPrincipal ? 'chat-dev-verificado-principal' : 'chat-dev-verificado-equipe') +
+                '"></i>';
+            selo.title = ehDevPrincipal ? "DEV principal verificado" : "DEV verificado";
             selo.setAttribute("aria-label", selo.title);
-            selo.classList.add(
-                ehDevPrincipal ? "selo-dev-nome" : "selo-dev-secundario"
-            );
             selo.hidden = false;
+            if (window.lucide && typeof window.lucide.createIcons === "function") {
+                window.lucide.createIcons({ nodes: [selo] });
+            }
         } else {
             selo.textContent = "";
             selo.hidden = true;
