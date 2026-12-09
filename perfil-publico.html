@@ -1312,12 +1312,12 @@ async function carregarPerfilPublico() {
                 if (erroPremium) throw erroPremium;
 
                 if (possuiPremium === true) {
-                    const diamante = document.createElement("i");
-                    diamante.setAttribute("data-lucide", "gem");
-                    diamante.setAttribute("role", "img");
-                    diamante.setAttribute("aria-label", "Conta Premium");
-                    diamante.title = "Premium";
-                    seloPremium.appendChild(diamante);
+                    const coroa = document.createElement("i");
+                    coroa.setAttribute("data-lucide", "crown");
+                    coroa.setAttribute("role", "img");
+                    coroa.setAttribute("aria-label", "Conta Premium");
+                    coroa.title = "Premium";
+                    seloPremium.appendChild(coroa);
                     seloPremium.hidden = false;
 
                     if (window.lucide && typeof window.lucide.createIcons === "function") {
