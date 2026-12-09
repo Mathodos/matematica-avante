@@ -10597,3 +10597,70 @@ body.pagina-perfil-publico:not(.modo-escuro)[data-accent-color="yellow"] header 
         padding: 22px 18px;
     }
 }
+
+/* Editor de perfil: aplicar a paleta escolhida pelo usuário. */
+body.pagina-perfil .conteudo-modal-perfil {
+    background: var(--perfil-accent-soft);
+    color: #1f2937;
+}
+
+body.pagina-perfil .conteudo-modal-perfil h2 {
+    color: var(--perfil-accent-strong);
+}
+
+body.pagina-perfil .conteudo-modal-perfil label {
+    color: #1f2937;
+}
+
+body.pagina-perfil .conteudo-modal-perfil input,
+body.pagina-perfil .conteudo-modal-perfil textarea {
+    background: #ffffff;
+    border-color: var(--perfil-accent-border);
+    color: #1f2937;
+}
+
+body.pagina-perfil .conteudo-modal-perfil input:focus,
+body.pagina-perfil .conteudo-modal-perfil textarea:focus {
+    border-color: var(--perfil-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--perfil-accent) 18%, transparent);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .acoes-modal-perfil button {
+    background: var(--perfil-accent);
+    color: var(--perfil-button-text, #ffffff);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .acoes-modal-perfil button:hover {
+    background: var(--perfil-accent-hover);
+}
+
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil {
+    background: var(--perfil-surface-dark);
+    color: #ffffff;
+}
+
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil h2 {
+    color: var(--perfil-accent-muted);
+}
+
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil label {
+    color: #ffffff;
+}
+
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil input,
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil textarea {
+    background: var(--perfil-surface-deep);
+    border-color: var(--perfil-accent-border);
+    color: #ffffff;
+}
+
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil input:focus,
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil textarea:focus {
+    border-color: var(--perfil-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--perfil-accent) 22%, transparent);
+}
+
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil small {
+    color: var(--perfil-accent-muted);
+}
+
