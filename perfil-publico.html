@@ -292,14 +292,19 @@ if (fotoPerfilProtegida) {
 
         sobreposicao.appendChild(imagemAmpliada);
 
-        // Ignora o clique sintetizado ao soltar o dedo que iniciou a ampliação.
-        let ignorarPrimeiroClique = true;
+        // Só fecha com um novo toque iniciado fora da foto, após a ampliação abrir.
+        let pressionouForaDaFoto = false;
+        sobreposicao.addEventListener("pointerdown", function(evento) {
+            pressionouForaDaFoto = evento.target === sobreposicao;
+        });
         sobreposicao.addEventListener("click", function(evento) {
             if (evento.target !== sobreposicao) return;
-            if (ignorarPrimeiroClique) {
-                ignorarPrimeiroClique = false;
-                return;
-            }
+
+            // O clique sintetizado ao terminar o gesto de pressão não deve fechar a foto.
+            // Um toque posterior no fundo terá seu próprio pointerdown e fechará normalmente.
+            if (evento.detail > 0 && !pressionouForaDaFoto) return;
+
+            pressionouForaDaFoto = false;
             fecharFotoAmpliada();
         });
 
