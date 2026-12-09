@@ -529,7 +529,7 @@ header svg {
 
 .alternativas button:hover {
     background: #294ec5;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .alternativas button.resposta-correta {
