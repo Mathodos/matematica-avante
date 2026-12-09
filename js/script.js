@@ -3469,6 +3469,78 @@ function mostrarMensagemEditarPerfil(
 }
 
 
+// Seletor visual de título em destaque.
+const botaoAbrirListaTitulos = document.getElementById("abrirListaTitulosDestaque");
+const textoTituloSelecionado = document.getElementById("textoTituloDestaqueSelecionado");
+const painelListaTitulos = document.getElementById("painelListaTitulosDestaque");
+const opcoesListaTitulos = document.getElementById("opcoesListaTitulosDestaque");
+const botaoFecharListaTitulos = document.getElementById("fecharListaTitulosDestaque");
+
+function atualizarSeletorVisualTituloDestaque() {
+    if (!campoEditarTituloDestaque || !textoTituloSelecionado || !opcoesListaTitulos) return;
+
+    const opcaoSelecionada = campoEditarTituloDestaque.selectedOptions[0];
+    textoTituloSelecionado.textContent = opcaoSelecionada
+        ? opcaoSelecionada.textContent
+        : "Não exibir título";
+
+    opcoesListaTitulos.replaceChildren();
+
+    Array.from(campoEditarTituloDestaque.options).forEach(function(opcao) {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "opcao-titulo-destaque";
+        item.textContent = opcao.textContent;
+        item.setAttribute("aria-pressed", String(opcao.value === campoEditarTituloDestaque.value));
+
+        if (opcao.value === campoEditarTituloDestaque.value) {
+            item.classList.add("selecionado");
+        }
+
+        item.addEventListener("click", function() {
+            campoEditarTituloDestaque.value = opcao.value;
+            atualizarSeletorVisualTituloDestaque();
+            fecharSeletorVisualTituloDestaque();
+        });
+
+        opcoesListaTitulos.appendChild(item);
+    });
+}
+
+function abrirSeletorVisualTituloDestaque() {
+    if (!painelListaTitulos) return;
+    atualizarSeletorVisualTituloDestaque();
+    painelListaTitulos.hidden = false;
+    botaoAbrirListaTitulos?.setAttribute("aria-expanded", "true");
+    document.body.classList.add("lista-titulos-aberta");
+    botaoFecharListaTitulos?.focus();
+}
+
+function fecharSeletorVisualTituloDestaque() {
+    if (!painelListaTitulos) return;
+    painelListaTitulos.hidden = true;
+    botaoAbrirListaTitulos?.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("lista-titulos-aberta");
+}
+
+if (botaoAbrirListaTitulos) {
+    botaoAbrirListaTitulos.addEventListener("click", abrirSeletorVisualTituloDestaque);
+}
+if (botaoFecharListaTitulos) {
+    botaoFecharListaTitulos.addEventListener("click", fecharSeletorVisualTituloDestaque);
+}
+if (painelListaTitulos) {
+    painelListaTitulos.addEventListener("click", function(evento) {
+        if (evento.target === painelListaTitulos) fecharSeletorVisualTituloDestaque();
+    });
+}
+document.addEventListener("keydown", function(evento) {
+    if (evento.key === "Escape" && painelListaTitulos && !painelListaTitulos.hidden) {
+        fecharSeletorVisualTituloDestaque();
+        botaoAbrirListaTitulos?.focus();
+    }
+});
+
 // Abrir modal e carregar dados do banco
 
 async function abrirModalEditarPerfil() {
@@ -3561,6 +3633,7 @@ async function abrirModalEditarPerfil() {
             });
 
             campoEditarTituloDestaque.value = data.featured_title || "";
+            atualizarSeletorVisualTituloDestaque();
         }
 
         mostrarMensagemEditarPerfil("");
