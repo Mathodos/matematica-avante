@@ -10918,7 +10918,7 @@ body.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPublico {
 
 
 
-/* Selo Premium no perfil público: diamante ao lado do nome. */
+/* Selo Premium no perfil público: coroa ao lado do nome. */
 body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico:not([hidden]) {
     display: inline-flex;
     align-items: center;
@@ -10934,7 +10934,7 @@ body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico:n
 
 body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico svg {
     display: block;
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     stroke-width: 2.4;
 }
