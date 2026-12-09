@@ -10613,14 +10613,16 @@ body.pagina-perfil .conteudo-modal-perfil label {
 }
 
 body.pagina-perfil .conteudo-modal-perfil input,
-body.pagina-perfil .conteudo-modal-perfil textarea {
+body.pagina-perfil .conteudo-modal-perfil textarea,
+body.pagina-perfil .conteudo-modal-perfil select {
     background: #ffffff;
     border-color: var(--perfil-accent-border);
     color: #1f2937;
 }
 
 body.pagina-perfil .conteudo-modal-perfil input:focus,
-body.pagina-perfil .conteudo-modal-perfil textarea:focus {
+body.pagina-perfil .conteudo-modal-perfil textarea:focus,
+body.pagina-perfil .conteudo-modal-perfil select:focus {
     border-color: var(--perfil-accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--perfil-accent) 18%, transparent);
 }
@@ -10648,14 +10650,16 @@ body.modo-escuro.pagina-perfil .conteudo-modal-perfil label {
 }
 
 body.modo-escuro.pagina-perfil .conteudo-modal-perfil input,
-body.modo-escuro.pagina-perfil .conteudo-modal-perfil textarea {
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil textarea,
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil select {
     background: color-mix(in srgb, var(--perfil-surface-deep) 42%, #000000);
     border-color: var(--perfil-accent-border);
     color: #ffffff;
 }
 
 body.modo-escuro.pagina-perfil .conteudo-modal-perfil input:focus,
-body.modo-escuro.pagina-perfil .conteudo-modal-perfil textarea:focus {
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil textarea:focus,
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil select:focus {
     border-color: var(--perfil-accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--perfil-accent) 22%, transparent);
 }
