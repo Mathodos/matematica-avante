@@ -1014,3 +1014,9 @@ body.pagina-conquistas:not(.modo-escuro) .filtro-titulo {
 body.pagina-conquistas:not(.modo-escuro) .filtro-titulo.ativo {
     color: #17263b;
 }
+
+
+/* Borda branca fina nas etiquetas de raridade dos cards. */
+.titulo-raridade[class*="raridade-"] {
+    border: 1px solid #ffffff;
+}
