@@ -10668,3 +10668,122 @@ body.modo-escuro.pagina-perfil .conteudo-modal-perfil small {
     color: var(--perfil-accent-muted);
 }
 
+
+
+/* Lista de títulos em painel centralizado com rolagem própria. */
+.botao-seletor-titulo-destaque {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    margin: 8px 0 4px;
+    padding: 11px 14px;
+    border: 1px solid var(--perfil-accent-border);
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1f2937;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+.botao-seletor-titulo-destaque svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+}
+body.modo-escuro.pagina-perfil .botao-seletor-titulo-destaque {
+    background: color-mix(in srgb, var(--perfil-surface-deep) 42%, #000000);
+    color: #ffffff;
+}
+.sobreposicao-lista-titulos {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 12, 28, .58);
+}
+.sobreposicao-lista-titulos[hidden] {
+    display: none;
+}
+.painel-lista-titulos {
+    display: flex;
+    flex-direction: column;
+    width: min(440px, 100%);
+    max-height: min(72vh, 580px);
+    max-height: min(72dvh, 580px);
+    overflow: hidden;
+    border: 1px solid var(--perfil-accent-border);
+    border-radius: 18px;
+    background: var(--perfil-accent-soft);
+    color: #1f2937;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .32);
+}
+.cabecalho-lista-titulos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 0 0 auto;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--perfil-accent-border);
+}
+.cabecalho-lista-titulos h3 {
+    color: var(--perfil-accent-strong);
+    font-size: 18px;
+}
+.cabecalho-lista-titulos button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--perfil-accent);
+    color: var(--perfil-button-text, #ffffff);
+    cursor: pointer;
+}
+.cabecalho-lista-titulos svg {
+    width: 18px;
+    height: 18px;
+}
+.opcoes-lista-titulos {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+.opcao-titulo-destaque {
+    display: block;
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.opcao-titulo-destaque:hover,
+.opcao-titulo-destaque.selecionado {
+    border-color: var(--perfil-accent-border);
+    background: var(--perfil-accent);
+    color: var(--perfil-button-text, #ffffff);
+}
+body.modo-escuro.pagina-perfil .painel-lista-titulos {
+    background: color-mix(in srgb, var(--perfil-surface-dark) 58%, #000000);
+    color: #ffffff;
+}
+body.modo-escuro.pagina-perfil .cabecalho-lista-titulos h3 {
+    color: var(--perfil-accent-muted);
+}
+body.lista-titulos-aberta {
+    overflow: hidden;
+}
