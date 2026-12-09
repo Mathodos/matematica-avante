@@ -212,7 +212,7 @@ if (menuLateral) {
             while (caminhoDestino.length > 1 && caminhoDestino.endsWith("/")) {
                 caminhoDestino = caminhoDestino.slice(0, -1);
             }
-            if (caminhoDestino === caminhoAtualMenu) link.remove();
+            if (caminhoDestino === caminhoAtualMenu && paginaAtual !== "conquistas.html") link.remove();
         } catch (erro) {
             console.warn("Não foi possível verificar um link do menu lateral:", erro);
         }
