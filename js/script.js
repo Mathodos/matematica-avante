@@ -3096,7 +3096,6 @@ const TITULOS_CONQUISTAS = {
 };
 
 window.MA_TITULOS_CONQUISTAS = TITULOS_CONQUISTAS;
-window.MA_DESCRICOES_TITULOS_CONQUISTAS = DESCRICOES_TITULOS_CONQUISTAS;
 
 /* ================================================
    NOTIFICAÇÕES DE NOVOS TÍTULOS
@@ -3129,6 +3128,8 @@ const DESCRICOES_TITULOS_CONQUISTAS = {
     the_fallen: "Perder 50 desafios consecutivos contra outros usuários.",
     soberano_numeros: "Alcançar o nível 100."
 };
+
+window.MA_DESCRICOES_TITULOS_CONQUISTAS = DESCRICOES_TITULOS_CONQUISTAS;
 
 let maTitulosNotificadosUsuario = null;
 let maVerificacaoTitulosEmAndamento = false;
