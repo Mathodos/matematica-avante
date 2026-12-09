@@ -696,9 +696,49 @@ Sair
                 Título em destaque
             </label>
 
-            <select id="editarTituloDestaque">
+            <select id="editarTituloDestaque" hidden>
                 <option value="">Não exibir título</option>
             </select>
+
+            <button
+                type="button"
+                id="abrirListaTitulosDestaque"
+                class="botao-seletor-titulo-destaque"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="painelListaTitulosDestaque"
+            >
+                <span id="textoTituloDestaqueSelecionado">Carregando títulos...</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+
+            <div
+                id="painelListaTitulosDestaque"
+                class="sobreposicao-lista-titulos"
+                hidden
+            >
+                <div
+                    class="painel-lista-titulos"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="tituloListaTitulosDestaque"
+                >
+                    <div class="cabecalho-lista-titulos">
+                        <h3 id="tituloListaTitulosDestaque">Escolher título</h3>
+                        <button
+                            type="button"
+                            id="fecharListaTitulosDestaque"
+                            aria-label="Fechar lista de títulos"
+                        >
+                            <i data-lucide="x" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div
+                        id="opcoesListaTitulosDestaque"
+                        class="opcoes-lista-titulos"
+                    ></div>
+                </div>
+            </div>
 
             <small>
                 Escolha uma conquista que você já desbloqueou. Você pode trocar ou ocultar o título quando quiser.
