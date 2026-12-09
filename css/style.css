@@ -10886,36 +10886,3 @@ body.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPublico {
     padding: 3px 9px;
 }
 
-
-
-/* Selo de verificação DEV ao lado do nome no perfil público. */
-body.pagina-perfil-publico .identidade-nome-publica #seloPerfilPublico {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 5px;
-    vertical-align: middle;
-    line-height: 1;
-}
-body.pagina-perfil-publico .identidade-nome-publica #seloPerfilPublico[hidden] {
-    display: none;
-}
-body.pagina-perfil-publico .identidade-nome-publica .chat-dev-verificado {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    margin-left: 5px;
-    vertical-align: -2px;
-    stroke-width: 2.6;
-    flex: 0 0 15px;
-}
-body.pagina-perfil-publico .identidade-nome-publica .chat-dev-verificado-principal {
-    color: #eab308;
-}
-body.pagina-perfil-publico .identidade-nome-publica .chat-dev-verificado-equipe {
-    color: #1596a8;
-}
-body.modo-escuro.pagina-perfil-publico .identidade-nome-publica .chat-dev-verificado-equipe {
-    color: #ddfbff;
-}
-
