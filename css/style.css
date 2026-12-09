@@ -10795,6 +10795,35 @@ body.pagina-perfil-publico .identidade-nome-publica {
     margin: 0 auto 14px;
     text-align: center;
 }
+body.pagina-perfil-publico .identidade-nome-linha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    width: 100%;
+}
+body.pagina-perfil-publico .identidade-nome-linha #nomePerfilPublico {
+    margin: 0;
+}
+body.pagina-perfil-publico .identidade-nome-linha .chat-dev-verificado {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    margin-left: 5px;
+    vertical-align: middle;
+    stroke-width: 2.6;
+    flex: 0 0 17px;
+}
+body.pagina-perfil-publico .identidade-nome-linha .chat-dev-verificado-principal {
+    color: #eab308;
+}
+body.pagina-perfil-publico .identidade-nome-linha .chat-dev-verificado-equipe {
+    color: #1596a8;
+}
+body.modo-escuro.pagina-perfil-publico .identidade-nome-linha .chat-dev-verificado-equipe {
+    color: #ddfbff;
+}
 
 body.pagina-perfil-publico .identidade-nome-publica #nomePerfilPublico {
     margin: 0;
