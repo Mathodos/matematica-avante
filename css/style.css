@@ -10951,3 +10951,59 @@ body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-
 body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade:hover {
     background: var(--perfil-accent-hover);
 }
+
+
+/* Perfil público: visualização ampliada da foto ao pressionar e segurar. */
+body.pagina-perfil-publico.foto-perfil-ampliada-aberta {
+    overflow: hidden;
+}
+
+body.pagina-perfil-publico .avatar-area #fotoPerfilPublico:not([hidden]) {
+    cursor: zoom-in;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.sobreposicao-foto-perfil-publico {
+    position: fixed;
+    inset: 0;
+    z-index: 30000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, .84);
+    animation: entrada-foto-ampliada .22s ease-out both;
+    cursor: zoom-out;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sobreposicao-foto-perfil-publico .imagem-ampliada-perfil-publico {
+    display: block;
+    width: min(82vw, 440px);
+    height: min(82vw, 440px);
+    max-width: calc(100vw - 48px);
+    max-height: calc(100dvh - 48px);
+    flex: none;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid rgba(255, 255, 255, .92);
+    border-radius: 50%;
+    box-shadow: 0 18px 65px rgba(0, 0, 0, .55);
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+@keyframes entrada-foto-ampliada {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sobreposicao-foto-perfil-publico {
+        animation: none;
+    }
+}
