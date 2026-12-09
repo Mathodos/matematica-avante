@@ -911,3 +911,62 @@ body.pagina-conquistas.modo-escuro .sessao-conquistas {
 .sessao-inicio .progresso-geral-cabecalho strong {
     color: #ffdf78;
 }
+
+
+/* Raridades preenchidas: a cor identifica a classificação em todos os cards. */
+.titulo-raridade {
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    color: #ffffff;
+    background: #64748b;
+}
+
+.titulo-raridade.raridade-comum {
+    color: #334155;
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.titulo-raridade.raridade-raro {
+    color: #ffffff;
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.titulo-raridade.raridade-epico {
+    color: #ffffff;
+    background: #db2777;
+    border-color: #db2777;
+}
+
+.titulo-raridade.raridade-lendario {
+    color: #ffffff;
+    background: #a16207;
+    border-color: #a16207;
+}
+
+.titulo-raridade.raridade-mitico {
+    color: #ffffff;
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+.titulo-raridade.raridade-divino {
+    color: #ffffff;
+    border-color: transparent;
+    background: linear-gradient(90deg, #e53935, #f9a825, #43a047, #1e88e5, #8e24aa, #e53935);
+    background-size: 300% 100%;
+    animation: fundo-divino-raridade 3s linear infinite;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+}
+
+@keyframes fundo-divino-raridade {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .titulo-raridade.raridade-divino {
+        animation: none;
+    }
+}
