@@ -890,3 +890,24 @@ body.pagina-conquistas.modo-escuro .sessao-conquistas {
 .cabecalho-conquistas[data-estado-atualizacao="atualizando"]::after {
     content: "Atualizando...";
 }
+
+
+/* Barra de progresso independente, logo abaixo do mini cabeçalho. */
+.sessao-inicio .conteudo-sessao {
+    padding-top: 14px;
+}
+.sessao-inicio .progresso-geral-conquistas {
+    max-width: none;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.sessao-inicio .progresso-geral-cabecalho {
+    color: var(--conq-texto);
+}
+.sessao-inicio .progresso-geral-cabecalho strong {
+    color: #ffdf78;
+}
