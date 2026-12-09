@@ -291,7 +291,18 @@ if (fotoPerfilProtegida) {
         imagemAmpliada.addEventListener("click", evento => evento.stopPropagation());
 
         sobreposicao.appendChild(imagemAmpliada);
-        sobreposicao.addEventListener("click", fecharFotoAmpliada);
+
+        // Ignora o clique sintetizado ao soltar o dedo que iniciou a ampliação.
+        let ignorarPrimeiroClique = true;
+        sobreposicao.addEventListener("click", function(evento) {
+            if (evento.target !== sobreposicao) return;
+            if (ignorarPrimeiroClique) {
+                ignorarPrimeiroClique = false;
+                return;
+            }
+            fecharFotoAmpliada();
+        });
+
         document.body.appendChild(sobreposicao);
         document.body.classList.add("foto-perfil-ampliada-aberta");
         fotoAmpliadaAberta = true;
