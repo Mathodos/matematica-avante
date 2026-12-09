@@ -15,7 +15,53 @@
     let titulos = {};
     let descricoes = {};
     let conquistasUsuario = [];
+    let moldurasDesbloqueadas = [];
     let filtroAtual = "todos";
+
+    const catalogoMolduras = {
+        bronze: {
+            nome: "Bronze",
+            raridade: "comum",
+            classificacao: "Moldura · Comum",
+            descricao: "Você concluiu 5 fases do Nível 1."
+        },
+        silver: {
+            nome: "Prata",
+            raridade: "comum",
+            classificacao: "Moldura · Comum",
+            descricao: "Você concluiu todas as fases do Nível 2."
+        },
+        gold: {
+            nome: "Ouro",
+            raridade: "raro",
+            classificacao: "Moldura · Rara",
+            descricao: "Você concluiu todas as fases do Nível 3."
+        },
+        crystal: {
+            nome: "Cristalina Docente",
+            raridade: "epico",
+            classificacao: "Moldura · Épica",
+            descricao: "Você conquistou o tipo de conta Professor."
+        },
+        darkness: {
+            nome: "Aura das Trevas",
+            raridade: "mitico",
+            classificacao: "Moldura · Mítica",
+            descricao: "Você venceu 50 desafios consecutivos."
+        },
+        blood: {
+            nome: "Aura Sanguínea",
+            raridade: "mitico",
+            classificacao: "Moldura · Mítica",
+            descricao: "Você perdeu 50 desafios consecutivos contra outros usuários e conquistou o título The Fallen."
+        },
+        celestial: {
+            nome: "Aura Celestial",
+            raridade: "divino",
+            classificacao: "Moldura · Divina",
+            descricao: "Você alcançou o nível 50 e desbloqueou uma moldura Divina."
+        }
+    };
 
     function escaparTexto(valor) {
         return String(valor == null ? "" : valor);
@@ -178,8 +224,8 @@
     }
 
     function renderizarResumo() {
-        const total = Object.keys(titulos).length;
-        const desbloqueados = conquistasUsuario.length;
+        const total = Object.keys(titulos).length + Object.keys(catalogoMolduras).length;
+        const desbloqueados = conquistasUsuario.length + moldurasDesbloqueadas.length;
         const bloqueados = Math.max(0, total - desbloqueados);
         const percentual = total ? Math.round((desbloqueados / total) * 100) : 0;
 
@@ -196,7 +242,7 @@
         if (preenchimento) preenchimento.style.width = percentual + "%";
 
         const resumo = document.getElementById("resumoConquistas");
-        if (resumo) resumo.textContent = desbloqueados + " de " + total + " títulos registrados como conquistas.";
+        if (resumo) resumo.textContent = desbloqueados + " de " + total + " conquistas desbloqueadas, incluindo títulos e molduras.";
 
         const recentes = document.getElementById("conquistasRecentes");
         if (recentes) {
@@ -227,8 +273,8 @@
         if (!lista) return;
         lista.replaceChildren();
 
-        if (!conquistasUsuario.length) {
-            lista.appendChild(criarElemento("p", "estado-vazio", "Nenhuma conquista desbloqueada foi encontrada para esta conta."));
+        if (!conquistasUsuario.length && !moldurasDesbloqueadas.length) {
+            lista.appendChild(criarElemento("p", "estado-vazio", "Nenhuma conquista ou moldura desbloqueada foi encontrada para esta conta."));
             return;
         }
 
@@ -246,6 +292,24 @@
                 topo,
                 criarElemento("strong", "", titulo.nome),
                 criarElemento("p", "", descricoes[registro.achievement_key] || "Conquista desbloqueada.")
+            );
+            lista.appendChild(card);
+        });
+
+        moldurasDesbloqueadas.forEach(function (chave) {
+            const moldura = catalogoMolduras[chave];
+            if (!moldura) return;
+
+            const card = criarElemento("article", "card-conquista");
+            const topo = criarElemento("div", "card-conquista-topo");
+            topo.append(
+                criarElemento("span", "titulo-raridade " + obterClasseRaridade(moldura.raridade), moldura.classificacao),
+                criarElemento("span", "card-conquista-data", "Moldura desbloqueada")
+            );
+            card.append(
+                topo,
+                criarElemento("strong", "", moldura.nome),
+                criarElemento("p", "", moldura.descricao)
             );
             lista.appendChild(card);
         });
@@ -301,18 +365,28 @@
                 return;
             }
 
-            const resultado = await supabaseClient
-                .from("user_achievements")
-                .select("achievement_key, unlocked_at")
-                .eq("user_id", usuario.id)
-                .order("unlocked_at", { ascending: false });
+            const [resultadoTitulos, resultadoMolduras] = await Promise.all([
+                supabaseClient
+                    .from("user_achievements")
+                    .select("achievement_key, unlocked_at")
+                    .eq("user_id", usuario.id)
+                    .order("unlocked_at", { ascending: false }),
+                supabaseClient.rpc("ma_get_my_profile_frame_unlocks")
+            ]);
 
-            if (resultado.error) throw resultado.error;
+            if (resultadoTitulos.error) throw resultadoTitulos.error;
+            if (resultadoMolduras.error) throw resultadoMolduras.error;
 
             const chavesValidas = new Set(Object.keys(titulos));
-            conquistasUsuario = (resultado.data || []).filter(function (item) {
+            conquistasUsuario = (resultadoTitulos.data || []).filter(function (item) {
                 return chavesValidas.has(item.achievement_key);
             });
+            moldurasDesbloqueadas = Array.from(new Set(
+                (Array.isArray(resultadoMolduras.data) ? resultadoMolduras.data : [])
+                    .filter(function (chave) {
+                        return Object.prototype.hasOwnProperty.call(catalogoMolduras, chave);
+                    })
+            ));
 
             renderizarResumo();
             renderizarConquistas();
