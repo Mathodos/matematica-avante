@@ -971,3 +971,46 @@ body.pagina-conquistas.modo-escuro .sessao-conquistas {
         animation: none;
     }
 }
+
+
+/* Modo claro: corrigir contraste dos textos fora dos cards.
+   Os textos internos dos cards permanecem exatamente como estão. */
+body.pagina-conquistas:not(.modo-escuro) {
+    --conq-texto: #17263b;
+    --conq-texto-secundario: #52647a;
+}
+
+body.pagina-conquistas:not(.modo-escuro) .titulo-bloco-conquistas h2,
+body.pagina-conquistas:not(.modo-escuro) .cabecalho-sessao-conquistas h1,
+body.pagina-conquistas:not(.modo-escuro) .painel-em-preparacao h2 {
+    color: #17263b;
+}
+
+body.pagina-conquistas:not(.modo-escuro) .cabecalho-sessao-conquistas p,
+body.pagina-conquistas:not(.modo-escuro) .linha-resumo-sessao,
+body.pagina-conquistas:not(.modo-escuro) .sobretitulo-conquistas,
+body.pagina-conquistas:not(.modo-escuro) .painel-em-preparacao p,
+body.pagina-conquistas:not(.modo-escuro) .estado-carregamento,
+body.pagina-conquistas:not(.modo-escuro) .estado-vazio {
+    color: #52647a;
+}
+
+body.pagina-conquistas:not(.modo-escuro) .atalho-sessao {
+    color: #805b12;
+}
+
+body.pagina-conquistas:not(.modo-escuro) .sessao-inicio .progresso-geral-cabecalho {
+    color: #17263b;
+}
+
+body.pagina-conquistas:not(.modo-escuro) .sessao-inicio .progresso-geral-cabecalho strong {
+    color: #805b12;
+}
+
+body.pagina-conquistas:not(.modo-escuro) .filtro-titulo {
+    color: #52647a;
+}
+
+body.pagina-conquistas:not(.modo-escuro) .filtro-titulo.ativo {
+    color: #17263b;
+}
