@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Acompanhe suas conquistas, títulos e recompensas no Matemática Avante.">
     <title>Sala de Conquistas - Matemática Avante</title>
-    <link rel="stylesheet" href="css/conquistas.css?v=20261209-common-gray-white-1">
+    <link rel="stylesheet" href="css/conquistas.css?v=20261209-title-filter-dropdown-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -96,14 +96,20 @@
                         <h1>Galeria de títulos</h1>
                         <p>Conheça os títulos disponíveis e descubra o que falta para conquistar cada um.</p>
                     </div>
-                    <div class="filtros-titulos" role="group" aria-label="Filtrar títulos por raridade">
-                        <button type="button" class="filtro-titulo ativo" data-filtro="todos">Todos</button>
-                        <button type="button" class="filtro-titulo" data-filtro="comum">Comum</button>
-                        <button type="button" class="filtro-titulo" data-filtro="raro">Raro</button>
-                        <button type="button" class="filtro-titulo" data-filtro="epico">Épico</button>
-                        <button type="button" class="filtro-titulo" data-filtro="lendario">Lendário</button>
-                        <button type="button" class="filtro-titulo" data-filtro="mitico">Mítico</button>
-                        <button type="button" class="filtro-titulo" data-filtro="divino">Divino</button>
+                    <div class="filtros-titulos">
+                        <button type="button" class="filtro-titulo seletor-filtro-titulo" id="botaoFiltroTitulos" aria-haspopup="true" aria-expanded="false" aria-controls="menuFiltrosTitulos">
+                            <span id="textoFiltroTitulos">Todos</span>
+                            <i data-lucide="chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="menu-filtros-titulos" id="menuFiltrosTitulos" role="group" aria-label="Escolher raridade" hidden>
+                            <button type="button" class="opcao-filtro-titulo ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+                            <button type="button" class="opcao-filtro-titulo" data-filtro="comum" aria-pressed="false">Comum</button>
+                            <button type="button" class="opcao-filtro-titulo" data-filtro="raro" aria-pressed="false">Raro</button>
+                            <button type="button" class="opcao-filtro-titulo" data-filtro="epico" aria-pressed="false">Épico</button>
+                            <button type="button" class="opcao-filtro-titulo" data-filtro="lendario" aria-pressed="false">Lendário</button>
+                            <button type="button" class="opcao-filtro-titulo" data-filtro="mitico" aria-pressed="false">Mítico</button>
+                            <button type="button" class="opcao-filtro-titulo" data-filtro="divino" aria-pressed="false">Divino</button>
+                        </div>
                     </div>
                     <div id="galeriaTitulos" class="grade-titulos">
                         <p class="estado-carregamento">Carregando catálogo de títulos...</p>
@@ -145,6 +151,6 @@
 
     <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
     <script src="js/notificacoes-push.js"></script>
-    <script src="js/conquistas.js?v=20261209-frames-as-achievements-1"></script>
+    <script src="js/conquistas.js?v=20261209-title-filter-dropdown-1"></script>
 </body>
 </html>
