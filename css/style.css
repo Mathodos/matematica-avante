@@ -10920,13 +10920,21 @@ body.pagina-perfil-publico .identidade-dados-publicos #nivelPerfilPublico {
 
 /* Selo Premium no perfil público: diamante ao lado do nome. */
 body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico:not([hidden]) {
-    display: inline-block;
-    width: 17px;
-    height: 17px;
-    margin-left: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
     color: #eab308;
     vertical-align: middle;
     transform: translateY(-1px);
+    flex: 0 0 14px;
+}
+
+body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico svg {
+    display: block;
+    width: 14px;
+    height: 14px;
     stroke-width: 2.4;
-    flex: 0 0 17px;
 }
