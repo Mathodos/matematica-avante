@@ -1081,6 +1081,9 @@ const uploadFoto = document.getElementById("uploadFoto");
 const fotoPerfil = document.getElementById("fotoPerfil");
 const botaoAlterarAvatar = document.getElementById("botaoAlterarAvatar");
 const modalOpcoesAvatar = document.getElementById("modalOpcoesAvatar");
+
+// Mantém o modal fora de contêineres que possam interferir no posicionamento fixo.
+document.body.appendChild(modalOpcoesAvatar);
 const botaoEscolherImagemAvatar = document.getElementById("botaoEscolherImagemAvatar");
 const botaoRemoverFotoAvatar = document.getElementById("botaoRemoverFotoAvatar");
 const botaoCancelarOpcoesAvatar = document.getElementById("botaoCancelarOpcoesAvatar");
