@@ -11184,3 +11184,41 @@ body.pagina-perfil .amostra-cor-tema.amarelo-pastel {
     background: #F4D461;
     border-color: #D2B84D;
 }
+
+/* Correção final do tema Amarelo: cabeçalho e botões iguais nos dois modos. */
+body.pagina-perfil[data-accent-color="yellow-pastel"] header,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header {
+    background: #F7E495 !important;
+    color: #55420D !important;
+    border-bottom: 1px solid #E5CF75;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"] header a,
+body.pagina-perfil[data-accent-color="yellow-pastel"] header button,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header a,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header button {
+    color: #55420D !important;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"] .configuracoes button:not(.nivel-premium),
+body.pagina-perfil[data-accent-color="yellow-pastel"] header #voltarPagina,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header #voltarPagina,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .botao-assinar-plano-professor,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .grupo-botoes-amizade-perfil button,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .acoes-modal-contratacao-professor button:first-child {
+    background: #FAEEBA !important;
+    border-color: #E5D994 !important;
+    color: #55420D !important;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"] .configuracoes button:not(.nivel-premium):hover,
+body.pagina-perfil[data-accent-color="yellow-pastel"] header #voltarPagina:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header #voltarPagina:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .botao-assinar-plano-professor:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .grupo-botoes-amizade-perfil button:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .acoes-modal-contratacao-professor button:first-child:hover {
+    background: #F1E2A6 !important;
+    border-color: #DCCB82 !important;
+    color: #49390B !important;
+}
+
