@@ -11003,3 +11003,78 @@ body.pagina-perfil-publico .avatar-area #fotoPerfilPublico:not([hidden]) {
         animation: none;
     }
 }
+
+
+/* Opções de alteração do avatar. */
+.modal-opcoes-avatar[hidden] { display: none !important; }
+.modal-opcoes-avatar {
+    position: fixed;
+    inset: 0;
+    z-index: 12000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .62);
+}
+.conteudo-modal-opcoes-avatar {
+    width: min(100%, 360px);
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--card-bg, #fff);
+    color: var(--text-color, #222);
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .28);
+}
+.conteudo-modal-opcoes-avatar h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+.conteudo-modal-opcoes-avatar p {
+    margin: 0 0 18px;
+    opacity: .78;
+}
+.acoes-modal-opcoes-avatar {
+    display: grid;
+    gap: 10px;
+}
+.acoes-modal-opcoes-avatar button,
+.cancelar-modal-opcoes-avatar {
+    min-height: 46px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 0;
+    border-radius: 11px;
+    padding: 11px 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.acoes-modal-opcoes-avatar button:first-child {
+    background: #2563eb;
+    color: #fff;
+}
+.acoes-modal-opcoes-avatar .acao-remover-avatar {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+.cancelar-modal-opcoes-avatar {
+    margin-top: 10px;
+    background: transparent;
+    color: inherit;
+}
+.acoes-modal-opcoes-avatar button:disabled,
+.cancelar-modal-opcoes-avatar:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+body.modo-escuro .conteudo-modal-opcoes-avatar {
+    background: #202938;
+    color: #f3f4f6;
+}
+body.modo-escuro .acoes-modal-opcoes-avatar .acao-remover-avatar {
+    background: #4b252b;
+    color: #fecaca;
+}
