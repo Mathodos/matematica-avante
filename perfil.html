@@ -270,6 +270,24 @@ Perfil
 
 <input type="file" id="uploadFoto" accept="image/jpeg,image/png,image/webp" hidden>
 
+<div id="modalOpcoesAvatar" class="modal-opcoes-avatar" hidden>
+    <section class="conteudo-modal-opcoes-avatar" role="dialog" aria-modal="true" aria-labelledby="tituloOpcoesAvatar">
+        <h2 id="tituloOpcoesAvatar">Alterar avatar</h2>
+        <p>O que você deseja fazer?</p>
+        <div class="acoes-modal-opcoes-avatar">
+            <button id="botaoEscolherImagemAvatar" type="button">
+                <i data-lucide="image-plus" aria-hidden="true"></i>
+                Escolher imagem
+            </button>
+            <button id="botaoRemoverFotoAvatar" type="button" class="acao-remover-avatar">
+                <i data-lucide="trash-2" aria-hidden="true"></i>
+                Remover foto
+            </button>
+        </div>
+        <button id="botaoCancelarOpcoesAvatar" type="button" class="cancelar-modal-opcoes-avatar">Cancelar</button>
+    </section>
+</div>
+
 
 
 
@@ -1062,6 +1080,10 @@ lucide.createIcons();
 const uploadFoto = document.getElementById("uploadFoto");
 const fotoPerfil = document.getElementById("fotoPerfil");
 const botaoAlterarAvatar = document.getElementById("botaoAlterarAvatar");
+const modalOpcoesAvatar = document.getElementById("modalOpcoesAvatar");
+const botaoEscolherImagemAvatar = document.getElementById("botaoEscolherImagemAvatar");
+const botaoRemoverFotoAvatar = document.getElementById("botaoRemoverFotoAvatar");
+const botaoCancelarOpcoesAvatar = document.getElementById("botaoCancelarOpcoesAvatar");
 const botaoVerPerfilPublico = document.getElementById("botaoVerPerfilPublico");
 const botaoPainelDev = document.getElementById("botaoPainelDev");
 const botaoSair = document.getElementById("botaoSair");
@@ -1750,20 +1772,103 @@ if (botaoSalvarRecorteAvatar) {
     });
 }
 
-if (botaoAlterarAvatar && uploadFoto) {
+function fecharOpcoesAvatar() {
+    if (modalOpcoesAvatar) modalOpcoesAvatar.hidden = true;
+}
+
+if (botaoAlterarAvatar && modalOpcoesAvatar) {
     botaoAlterarAvatar.addEventListener("click", function() {
+        modalOpcoesAvatar.hidden = false;
+        if (window.lucide) window.lucide.createIcons();
+    });
+}
+
+if (botaoEscolherImagemAvatar && uploadFoto) {
+    botaoEscolherImagemAvatar.addEventListener("click", function() {
+        fecharOpcoesAvatar();
         uploadFoto.click();
     });
 }
 
+if (botaoCancelarOpcoesAvatar) {
+    botaoCancelarOpcoesAvatar.addEventListener("click", fecharOpcoesAvatar);
+}
 
-
-if (botaoAlterarAvatar && uploadFoto) {
-
-    botaoAlterarAvatar.addEventListener("click", function() {
-        uploadFoto.click();
+if (modalOpcoesAvatar) {
+    modalOpcoesAvatar.addEventListener("click", function(evento) {
+        if (evento.target === modalOpcoesAvatar) fecharOpcoesAvatar();
     });
+}
 
+if (botaoRemoverFotoAvatar) {
+    botaoRemoverFotoAvatar.addEventListener("click", async function() {
+        const confirmar = window.confirm("Tem certeza de que deseja remover sua foto de perfil?");
+        if (!confirmar) return;
+
+        this.disabled = true;
+        if (botaoEscolherImagemAvatar) botaoEscolherImagemAvatar.disabled = true;
+        botaoCancelarOpcoesAvatar.disabled = true;
+
+        try {
+            const { data: { user }, error: erroUsuario } = await supabaseClient.auth.getUser();
+            if (erroUsuario || !user) throw new Error("Sua sessão expirou. Entre novamente.");
+
+            const { data: perfilAtual, error: erroLeitura } = await supabaseClient
+                .from("profiles")
+                .select("avatar_path, username")
+                .eq("id", user.id)
+                .single();
+
+            if (erroLeitura || !perfilAtual) {
+                throw erroLeitura || new Error("Não foi possível localizar seu perfil.");
+            }
+
+            const caminhoAnterior = perfilAtual.avatar_path;
+
+            const { error: erroAtualizacao } = await supabaseClient
+                .from("profiles")
+                .update({ avatar_path: null })
+                .eq("id", user.id);
+
+            if (erroAtualizacao) throw erroAtualizacao;
+
+            localStorage.removeItem("avatarPath:" + user.id);
+            localStorage.removeItem("fotoPerfil");
+            if (perfilAtual.username) {
+                localStorage.removeItem("avatarPathPublico:" + perfilAtual.username.toLowerCase());
+            }
+
+            if (fotoPerfil) {
+                fotoPerfil.removeAttribute("src");
+                fotoPerfil.hidden = true;
+            }
+
+            if (caminhoAnterior) {
+                const { error: erroRemocao } = await supabaseClient
+                    .storage
+                    .from("avatars")
+                    .remove([caminhoAnterior]);
+
+                if (erroRemocao) {
+                    console.warn("A foto foi desvinculada do perfil, mas o arquivo antigo não pôde ser excluído:", erroRemocao);
+                    alert("Sua foto foi removida do perfil, mas o arquivo antigo não pôde ser excluído do armazenamento.");
+                } else {
+                    alert("Foto de perfil removida.");
+                }
+            } else {
+                alert("Você não possui uma foto de perfil.");
+            }
+
+            fecharOpcoesAvatar();
+        } catch (erro) {
+            console.error("Erro ao remover foto de perfil:", erro);
+            alert(erro.message || "Não foi possível remover sua foto de perfil.");
+        } finally {
+            this.disabled = false;
+            if (botaoEscolherImagemAvatar) botaoEscolherImagemAvatar.disabled = false;
+            if (botaoCancelarOpcoesAvatar) botaoCancelarOpcoesAvatar.disabled = false;
+        }
+    });
 }
 
 
