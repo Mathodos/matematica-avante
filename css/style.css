@@ -10936,13 +10936,15 @@ body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico s
     stroke-width: 2.4;
 }
 
-/* Tema preto: mantém o botão de amizade com a mesma paleta dos botões do perfil. */
-body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade {
+/* Tema preto: mantém os botões de amizade e conversa destacados do card. */
+body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoConversarPerfil {
     background: var(--perfil-accent-strong);
     color: #fff;
 }
 
-body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade:hover {
+body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoAdicionarAmizade:hover,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="black"] .grupo-botoes-amizade-perfil #botaoConversarPerfil:hover {
     background: var(--perfil-accent-hover);
 }
 
