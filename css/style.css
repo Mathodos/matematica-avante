@@ -11232,3 +11232,75 @@ body.pagina-perfil .conteudo-modal-perfil {
 body.modo-escuro.pagina-perfil .conteudo-modal-perfil {
     background: var(--perfil-page-dark) !important;
 }
+
+
+/* Editor de perfil: campos temáticos com cor saturada e contraste reforçado. */
+body.pagina-perfil {
+    --perfil-field-background: color-mix(in srgb, var(--perfil-accent) 58%, var(--perfil-surface-dark) 42%);
+    --perfil-field-text: #1f2937;
+}
+
+/* Tons mais escuros pedem texto claro para manter contraste. */
+body.pagina-perfil[data-accent-color="blue"],
+body.pagina-perfil[data-accent-color="red"],
+body.pagina-perfil[data-accent-color="graphite"],
+body.pagina-perfil[data-accent-color="black"] {
+    --perfil-field-text: #ffffff;
+}
+
+/* O Amarelo usa o tom principal misturado ao dourado escuro do próprio tema. */
+body.pagina-perfil[data-accent-color="yellow-pastel"] {
+    --perfil-field-background: color-mix(in srgb, var(--perfil-accent) 58%, var(--perfil-accent-strong) 42%);
+    --perfil-field-text: #55420D;
+}
+
+body.pagina-perfil .conteudo-modal-perfil label {
+    color: var(--perfil-accent-strong) !important;
+    font-weight: 700;
+}
+
+body.pagina-perfil .conteudo-modal-perfil input,
+body.pagina-perfil .conteudo-modal-perfil textarea,
+body.pagina-perfil .conteudo-modal-perfil select,
+body.pagina-perfil .botao-seletor-titulo-destaque {
+    background: var(--perfil-field-background) !important;
+    border: 1px solid var(--perfil-accent-strong) !important;
+    color: var(--perfil-field-text) !important;
+    font-weight: 600;
+}
+
+body.pagina-perfil .conteudo-modal-perfil input::placeholder,
+body.pagina-perfil .conteudo-modal-perfil textarea::placeholder {
+    color: color-mix(in srgb, var(--perfil-field-text) 72%, transparent) !important;
+    opacity: 1;
+}
+
+body.pagina-perfil .conteudo-modal-perfil input:focus,
+body.pagina-perfil .conteudo-modal-perfil textarea:focus,
+body.pagina-perfil .conteudo-modal-perfil select:focus,
+body.pagina-perfil .botao-seletor-titulo-destaque:focus-visible {
+    border-color: var(--perfil-accent-strong) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--perfil-accent-strong) 28%, transparent) !important;
+    outline: none;
+}
+
+body.pagina-perfil .conteudo-modal-perfil small {
+    color: var(--perfil-accent-strong) !important;
+    font-weight: 600;
+}
+
+body.pagina-perfil .opcao-titulo-destaque:hover,
+body.pagina-perfil .opcao-titulo-destaque.selecionado {
+    background: var(--perfil-field-background) !important;
+    border-color: var(--perfil-accent-strong) !important;
+    color: var(--perfil-field-text) !important;
+}
+
+/* Mantém a mesma identidade dos campos nos dois modos de exibição. */
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil input,
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil textarea,
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil select,
+body.modo-escuro.pagina-perfil .botao-seletor-titulo-destaque {
+    background: var(--perfil-field-background) !important;
+    color: var(--perfil-field-text) !important;
+}
