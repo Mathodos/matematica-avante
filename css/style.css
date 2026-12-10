@@ -11155,3 +11155,35 @@ body.pagina-perfil .amostra-cor-tema.amarelo-pastel {
     background: #F4D461;
     border-color: #D2B84D;
 }
+
+/* Tema Amarelo: contraste legível também no modo escuro, sem alterar a paleta. */
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .card-perfil,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] .card-perfil {
+    color: #55420D;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .card-perfil :is(p, span:not(.selo-perfil-publico):not(.nivel-perfil-publico):not(.item-titulo-conquistado), small, label, li),
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] .card-perfil :is(p:not(.selo-perfil-publico):not(.nivel-perfil-publico):not(.item-titulo-conquistado), span:not(.selo-perfil-publico):not(.nivel-perfil-publico):not(.item-titulo-conquistado), small, label, li) {
+    color: #55420D;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .card-perfil :is(h2, h3, h4),
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] .card-perfil :is(h2, h3, h4) {
+    color: #765A0C;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .configuracoes button:not(.nivel-premium),
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] header #voltarPagina,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] header #voltarPagina,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] .botao-assinar-plano-professor,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] .grupo-botoes-amizade-perfil button,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] .acoes-modal-contratacao-professor button:first-child {
+    color: #55420D;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] header,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] header,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] header :is(a, button),
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] header :is(a, button) {
+    color: #55420D;
+}
