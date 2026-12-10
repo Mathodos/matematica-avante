@@ -3929,14 +3929,6 @@ if (formEditarPerfil) {
                     elementoUsernamePerfil.hidden = !username;
                 }
 
-                const elementoBioPerfil =
-                    document.getElementById("bioPerfil");
-
-                if (elementoBioPerfil) {
-                    elementoBioPerfil.textContent = bio;
-                    elementoBioPerfil.hidden = !bio;
-                }
-
                 const tituloEscolhido = campoEditarTituloDestaque
                     ? campoEditarTituloDestaque.value
                     : "";
