@@ -8952,6 +8952,19 @@ body.pagina-perfil-publico[data-accent-color="pink"] {
     --perfil-accent-muted: #FFE3F1;
 }
 
+/* Sakura: rosa suave inspirado nas flores de cerejeira. */
+body.pagina-perfil[data-accent-color="sakura"],
+body.pagina-perfil-publico[data-accent-color="sakura"] {
+    --perfil-accent-strong: #C94F7C;
+    --perfil-accent: #F4A7C5;
+    --perfil-accent-hover: #B9436E;
+    --perfil-accent-soft: #FFF1F5;
+    --perfil-accent-border: #F2B8CC;
+    --perfil-surface-dark: #7D3451;
+    --perfil-surface-deep: #5C243B;
+    --perfil-accent-muted: #FFE1EA;
+}
+
 body.pagina-perfil header,
 body.pagina-perfil-publico header {
     background: var(--perfil-accent-strong);
@@ -9206,6 +9219,7 @@ body.pagina-perfil .amostra-cor-tema.preto { background: #171717; border: 1px so
 body.pagina-perfil .amostra-cor-tema.roxo { background: #8b5cf6; }
 body.pagina-perfil .amostra-cor-tema.azul-celeste { background: #38bdf8; }
 body.pagina-perfil .amostra-cor-tema.rosa { background: #FF64B1; }
+body.pagina-perfil .amostra-cor-tema.sakura { background: #F4A7C5; }
 
 body.pagina-perfil .mensagem-tema-perfil {
     min-height: 20px;
@@ -9292,6 +9306,10 @@ body.pagina-perfil-publico[data-accent-color="sky"] {
 body.pagina-perfil[data-accent-color="pink"],
 body.pagina-perfil-publico[data-accent-color="pink"] {
     --perfil-page-dark: #D6036F;
+}
+body.pagina-perfil[data-accent-color="sakura"],
+body.pagina-perfil-publico[data-accent-color="sakura"] {
+    --perfil-page-dark: #4A1D30;
 }
 body.modo-escuro.pagina-perfil,
 body.modo-escuro.pagina-perfil-publico {
