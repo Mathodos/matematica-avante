@@ -8916,18 +8916,6 @@ body.pagina-perfil-publico[data-accent-color="black"] {
     --perfil-accent-muted: #E5E5E5;
 }
 
-body.pagina-perfil[data-accent-color="purple"],
-body.pagina-perfil-publico[data-accent-color="purple"] {
-    --perfil-accent-strong: #6d28d9;
-    --perfil-accent: #8b5cf6;
-    --perfil-accent-hover: #7c3aed;
-    --perfil-accent-soft: #f5f0ff;
-    --perfil-accent-border: #d8b4fe;
-    --perfil-surface-dark: #4c1d95;
-    --perfil-surface-deep: #3b0764;
-    --perfil-accent-muted: #ede9fe;
-}
-
 body.pagina-perfil[data-accent-color="sky"],
 body.pagina-perfil-publico[data-accent-color="sky"] {
     --perfil-accent-strong: #0078B8;
@@ -9216,7 +9204,6 @@ body.pagina-perfil .amostra-cor-tema.amarelo { background: #FFD600; }
 body.pagina-perfil .amostra-cor-tema.laranja { background: #F97007; }
 body.pagina-perfil .amostra-cor-tema.grafite { background: #64748b; }
 body.pagina-perfil .amostra-cor-tema.preto { background: #171717; border: 1px solid #737373; }
-body.pagina-perfil .amostra-cor-tema.roxo { background: #8b5cf6; }
 body.pagina-perfil .amostra-cor-tema.azul-celeste { background: #38bdf8; }
 body.pagina-perfil .amostra-cor-tema.rosa { background: #FF64B1; }
 body.pagina-perfil .amostra-cor-tema.sakura { background: #F78CB0; }
@@ -9291,11 +9278,6 @@ body.pagina-perfil-publico[data-accent-color="graphite"] {
 body.pagina-perfil[data-accent-color="black"],
 body.pagina-perfil-publico[data-accent-color="black"] {
     --perfil-page-dark: #090909;
-}
-
-body.pagina-perfil[data-accent-color="purple"],
-body.pagina-perfil-publico[data-accent-color="purple"] {
-    --perfil-page-dark: #2e1065;
 }
 
 body.pagina-perfil[data-accent-color="sky"],
