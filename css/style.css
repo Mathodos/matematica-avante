@@ -11094,6 +11094,29 @@ body.pagina-perfil-publico[data-accent-color="yellow-pastel"] {
     --perfil-page-dark: #F4D461;
 }
 
+/* Botões do tema Amarelo mantêm o mesmo creme nos dois modos. */
+body.pagina-perfil[data-accent-color="yellow-pastel"] .configuracoes button:not(.nivel-premium),
+body.pagina-perfil[data-accent-color="yellow-pastel"] header #voltarPagina,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header #voltarPagina,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .botao-assinar-plano-professor,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .grupo-botoes-amizade-perfil button,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .acoes-modal-contratacao-professor button:first-child {
+    background: #FAEEBA;
+    border-color: #E5D994;
+    color: #55420D;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"] .configuracoes button:not(.nivel-premium):hover,
+body.pagina-perfil[data-accent-color="yellow-pastel"] header #voltarPagina:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header #voltarPagina:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .botao-assinar-plano-professor:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .grupo-botoes-amizade-perfil button:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .acoes-modal-contratacao-professor button:first-child:hover {
+    background: #F1E2A6;
+    border-color: #DCCB82;
+    color: #49390B;
+}
+
 /* Aparência especial do Amarelo aplicada exclusivamente no modo escuro. */
 body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"],
 body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] {
