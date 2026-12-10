@@ -11078,3 +11078,79 @@ body.modo-escuro .acoes-modal-opcoes-avatar .acao-remover-avatar {
     background: #4b252b;
     color: #fecaca;
 }
+
+
+/* Amarelo: versão pastel e cremosa, separada do tema Dourado. */
+body.pagina-perfil[data-accent-color="yellow-pastel"],
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] {
+    --perfil-accent-strong: #A17A20;
+    --perfil-accent: #FFF3C4;
+    --perfil-accent-hover: #F4E2A1;
+    --perfil-accent-soft: #FFFAE9;
+    --perfil-accent-border: #EEDDA8;
+    --perfil-surface-dark: #DCC477;
+    --perfil-surface-deep: #B99D52;
+    --perfil-accent-muted: #FFF1C2;
+    --perfil-button-text: #5A4510;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"],
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] {
+    --perfil-page-dark: #6D5928;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"] header,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header {
+    background: #FFF3C4 !important;
+    color: #5A4510;
+    border-bottom: 1px solid #EEDDA8;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"] header a,
+body.pagina-perfil[data-accent-color="yellow-pastel"] header button,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header a,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header button,
+body.pagina-perfil[data-accent-color="yellow-pastel"] .cabecalho-recorte-avatar button {
+    color: #5A4510;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"] .configuracoes button:not(.nivel-premium),
+body.pagina-perfil[data-accent-color="yellow-pastel"] header #voltarPagina,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header #voltarPagina,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .botao-assinar-plano-professor,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .grupo-botoes-amizade-perfil button,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .acoes-modal-contratacao-professor button:first-child {
+    background: #F5E4A9;
+    border-color: #E7D18A;
+    color: #5A4510;
+}
+
+body.pagina-perfil[data-accent-color="yellow-pastel"] .configuracoes button:not(.nivel-premium):hover,
+body.pagina-perfil[data-accent-color="yellow-pastel"] header #voltarPagina:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] header #voltarPagina:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .botao-assinar-plano-professor:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .grupo-botoes-amizade-perfil button:hover,
+body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .acoes-modal-contratacao-professor button:first-child:hover {
+    background: #EBD58F;
+    border-color: #D8BF70;
+    color: #4B390D;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .card-perfil,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] .card-perfil {
+    background: #B99D52;
+    color: #2F260F;
+    border-color: #EEDDA8;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .card-perfil h2,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .progresso span,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .evolucao span,
+body.modo-escuro.pagina-perfil-publico[data-accent-color="yellow-pastel"] .card-perfil h2 {
+    color: #5A4510;
+}
+
+body.pagina-perfil .amostra-cor-tema.amarelo-pastel {
+    background: #FFF3C4;
+    border-color: #D8C47F;
+}
