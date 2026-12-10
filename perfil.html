@@ -1828,12 +1828,17 @@ if (botaoRemoverFotoAvatar) {
 
             const caminhoAnterior = perfilAtual.avatar_path;
 
-            const { error: erroAtualizacao } = await supabaseClient
+            const { data: perfilAtualizado, error: erroAtualizacao } = await supabaseClient
                 .from("profiles")
                 .update({ avatar_path: null })
-                .eq("id", user.id);
+                .eq("id", user.id)
+                .select("id")
+                .maybeSingle();
 
             if (erroAtualizacao) throw erroAtualizacao;
+            if (!perfilAtualizado) {
+                throw new Error("Não foi possível atualizar seu perfil. Recarregue a página e tente novamente.");
+            }
 
             localStorage.removeItem("avatarPath:" + user.id);
             localStorage.removeItem("fotoPerfil");
