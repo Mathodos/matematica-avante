@@ -11304,3 +11304,20 @@ body.modo-escuro.pagina-perfil .botao-seletor-titulo-destaque {
     background: var(--perfil-field-background) !important;
     color: var(--perfil-field-text) !important;
 }
+
+/* Prévia do seletor: reproduz a cor real dos botões de cada tema. */
+
+body.pagina-perfil .amostra-cor-tema.azul { background: #1e3a8a; }
+body.pagina-perfil .amostra-cor-tema.vermelho { background: #e6003d; }
+body.pagina-perfil .amostra-cor-tema.verde { background: #009b40; }
+body.pagina-perfil .amostra-cor-tema.amarelo { background: #8A4F00; }
+body.pagina-perfil .amostra-cor-tema.laranja { background: #F97007; }
+body.pagina-perfil .amostra-cor-tema.grafite { background: #334155; }
+body.pagina-perfil .amostra-cor-tema.preto { background: #171717; border-color: #737373; }
+body.pagina-perfil .amostra-cor-tema.azul-celeste { background: #0078B8; }
+body.pagina-perfil .amostra-cor-tema.rosa { background: #FF64B1; }
+body.pagina-perfil .amostra-cor-tema.sakura { background: #F78CB0; }
+body.pagina-perfil .amostra-cor-tema.amarelo-pastel {
+    background: #FAEEBA;
+    border-color: #E5D994;
+}
