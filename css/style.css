@@ -11222,3 +11222,13 @@ body.pagina-perfil-publico[data-accent-color="yellow-pastel"] .acoes-modal-contr
     color: #49390B !important;
 }
 
+
+
+/* O editor de perfil acompanha exatamente o fundo da página. */
+body.pagina-perfil .conteudo-modal-perfil {
+    background: #f4f8ff !important;
+}
+
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil {
+    background: var(--perfil-page-dark) !important;
+}
