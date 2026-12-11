@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-06
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **132 migrations aplicadas**, da primeira versão `20261121185527` até `20261207013416` (`add_sky_and_pink_profile_themes`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211004549` (`secure_blocked_conversation_read_only_rpc`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -157,3 +157,11 @@ O projeto Supabase `yeinyqmpofdlpskvqqlz` informa **132 migrations aplicadas**, 
 ## Recuperação do histórico anterior
 
 Para reconstruir os SQLs anteriores, recuperar as definições originais de fontes confiáveis (commits, backups ou exportação controlada do banco) e revisar dependências e ordem de execução. Um dump do estado atual pode servir como baseline para um ambiente novo, mas não substitui automaticamente a sequência histórica de migrations nem deve ser aplicado sobre a produção existente.
+
+
+## Atualizações em 2026-12-11
+
+- `20261211004320` `chat_user_blocking_privacy`
+- `20261211004549` `secure_blocked_conversation_read_only_rpc`
+
+O bloqueio é unilateral e reversível. As mensagens antigas permanecem acessíveis em modo de leitura; o usuário bloqueado recebe uma identidade anonimizada (`user`) na conversa, sem acesso ao perfil público do bloqueador.
