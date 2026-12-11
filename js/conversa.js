@@ -628,6 +628,16 @@
             );
             if (error) throw error;
             perfil = Array.isArray(data) ? data[0] : data;
+
+            // Compatibilidade com links antigos de conversa que ainda usam ?usuario=.
+            if (!perfil) {
+                const { data: contatoData, error: contatoError } = await supabaseClient.rpc(
+                    "get_chat_contact_profile_by_username",
+                    { p_username: username }
+                );
+                if (contatoError) throw contatoError;
+                perfil = Array.isArray(contatoData) ? contatoData[0] : contatoData;
+            }
         }
 
         if (!perfil || perfil.id === usuarioAtual.id) throw new Error("Perfil não encontrado ou conversa indisponível.");
