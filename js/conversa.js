@@ -23,6 +23,7 @@
     const botaoOpcoesConversa = document.getElementById("botaoOpcoesConversa");
     const menuOpcoesConversa = document.getElementById("menuOpcoesConversa");
     const botaoBloquearContato = document.getElementById("botaoBloquearContato");
+    const botaoLimparChat = document.getElementById("botaoLimparChat");
     let canalMensagens = null;
     const mensagensRenderizadas = new Set();
     const mensagensOcultasPendentes = new Set();
@@ -113,6 +114,38 @@
             menuOpcoesConversa.hidden = true;
             if (botaoOpcoesConversa) botaoOpcoesConversa.setAttribute("aria-expanded", "false");
             executarAcaoBloqueio();
+        });
+    }
+    if (botaoLimparChat) {
+        botaoLimparChat.addEventListener("click", async function() {
+            menuOpcoesConversa.hidden = true;
+            if (botaoOpcoesConversa) botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+
+            if (!contatoId) {
+                window.alert("Não foi possível identificar esta conversa.");
+                return;
+            }
+
+            if (!window.confirm("Limpar toda a conversa para você? As mensagens continuarão visíveis para a outra pessoa.")) {
+                return;
+            }
+
+            botaoLimparChat.disabled = true;
+            try {
+                const { error } = await supabaseClient.rpc(
+                    "hide_all_chat_messages_for_me",
+                    { p_contact_id: contatoId }
+                );
+                if (error) throw error;
+
+                await carregarMensagens();
+                window.alert("Toda a conversa foi limpa para você.");
+            } catch (erro) {
+                console.error("Erro ao limpar conversa:", erro);
+                window.alert(erro.message || "Não foi possível limpar a conversa.");
+            } finally {
+                botaoLimparChat.disabled = false;
+            }
         });
     }
 
