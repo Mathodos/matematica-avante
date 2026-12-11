@@ -354,7 +354,12 @@
     }
 
     function abrirConversa(contato) {
-        window.location.href = "conversa.html?usuario=" + encodeURIComponent(contato.username);
+        const idContato = contato.contact_id || contato.id;
+        if (idContato) {
+            window.location.href = "conversa.html?contato=" + encodeURIComponent(idContato);
+        } else if (contato.username) {
+            window.location.href = "conversa.html?usuario=" + encodeURIComponent(contato.username);
+        }
     }
 
     function formatarPreviaChat(body, remetenteId) {
@@ -380,7 +385,7 @@
         icone.setAttribute("data-lucide", "user-round");
         avatar.appendChild(icone);
 
-        if (contato.avatar_path && supabaseClient) {
+        if (contato.username && contato.avatar_path && supabaseClient) {
             const url = supabaseClient.storage.from("avatars").getPublicUrl(contato.avatar_path).data.publicUrl;
             const foto = document.createElement("img");
             foto.src = url;
@@ -389,36 +394,39 @@
             foto.decoding = "async";
             avatar.replaceChildren(foto);
         }
-        if (window.atualizarIndicadorPresenca) {
+        if (contato.username && window.atualizarIndicadorPresenca) {
             window.atualizarIndicadorPresenca(avatar, contato.contact_id);
         }
 
         const dados = document.createElement("span");
         dados.className = "chat-conversa-dados";
         const nome = document.createElement("strong");
-        nome.textContent = contato.display_name || "Usuário";
-        adicionarVerificadoDev(nome, { id: contato.contact_id, tipo_usuario: contato.tipo_usuario });
+        nome.textContent = contato.username ? (contato.display_name || "Usuário") : "user";
+        if (contato.username) adicionarVerificadoDev(nome, { id: contato.contact_id, tipo_usuario: contato.tipo_usuario });
         const username = document.createElement("small");
-        username.textContent = "@" + contato.username;
+        username.textContent = contato.username ? "@" + contato.username : "";
+        username.hidden = !contato.username;
         const ultimaMensagem = document.createElement("small");
         ultimaMensagem.className = "chat-conversa-previa";
         ultimaMensagem.textContent = previa || "Conversa iniciada";
         dados.append(nome, username, ultimaMensagem);
 
-        const indicador = criarIndicadorConversa(contato.contact_id, naoLida);
+        const indicador = criarIndicadorConversa(contato.contact_id, naoLida, !contato.username);
         item.append(avatar, dados, indicador);
         return item;
     }
 
-    function criarIndicadorConversa(contatoId, naoLida) {
+    function criarIndicadorConversa(contatoId, naoLida, contatoBloqueado) {
         const indicadores = document.createElement("span");
         indicadores.className = "chat-conversa-indicadores";
 
-        const status = document.createElement("span");
-        status.className = "chat-conversa-status";
-        status.dataset.presenceUserId = contatoId;
-        atualizarStatusConversa(status);
-        indicadores.appendChild(status);
+        if (!contatoBloqueado) {
+            const status = document.createElement("span");
+            status.className = "chat-conversa-status";
+            status.dataset.presenceUserId = contatoId;
+            atualizarStatusConversa(status);
+            indicadores.appendChild(status);
+        }
 
         if (naoLida) {
             const bolinha = document.createElement("span");
@@ -616,7 +624,12 @@
                         contato,
                         previa: conversa.last_message,
                         naoLida: Boolean(conversa.has_unread)
-                    } : null;
+                    } : (contato.contact_id ? {
+                        conversaId: conversa.conversation_id,
+                        contato,
+                        previa: conversa.last_message,
+                        naoLida: Boolean(conversa.has_unread)
+                    } : null);
                 })
                 .filter(Boolean);
 
@@ -702,23 +715,27 @@
             };
             avatar.replaceChildren(foto);
         }
-        if (tipo === "friend" && window.atualizarIndicadorPresenca) {
+        if (tipo === "friend" && contato.username && window.atualizarIndicadorPresenca) {
             window.atualizarIndicadorPresenca(avatar, contato.contact_id);
         }
 
         const dados = document.createElement("div");
         dados.className = "chat-contato-dados";
         const nome = document.createElement("strong");
-        nome.textContent = contato.display_name || "Usuário";
-        adicionarVerificadoDev(nome, { id: contato.contact_id, tipo_usuario: contato.tipo_usuario });
+        nome.textContent = contato.username ? (contato.display_name || "Usuário") : "user";
+        if (contato.username) adicionarVerificadoDev(nome, { id: contato.contact_id, tipo_usuario: contato.tipo_usuario });
         const username = document.createElement("span");
-        username.textContent = "@" + contato.username;
+        username.textContent = contato.username ? "@" + contato.username : "";
+        username.hidden = !contato.username;
         dados.append(nome, username);
 
-        const perfil = document.createElement("a");
-        perfil.className = "chat-contato-perfil";
-        perfil.href = "perfil-publico.html?usuario=" + encodeURIComponent(contato.username);
-        perfil.textContent = "Perfil";
+        let perfil = null;
+        if (contato.username) {
+            perfil = document.createElement("a");
+            perfil.className = "chat-contato-perfil";
+            perfil.href = "perfil-publico.html?usuario=" + encodeURIComponent(contato.username);
+            perfil.textContent = "Perfil";
+        }
 
         item.append(avatar, dados);
 
@@ -743,12 +760,14 @@
             recusar.addEventListener("click", () => responderSolicitacaoChat(contato.request_id, false));
 
             acoes.append(aceitar, recusar);
-            item.append(perfil, acoes);
+            if (perfil) item.append(perfil);
+            item.append(acoes);
         } else if (tipo === "sent") {
             const status = document.createElement("span");
             status.className = "chat-status-solicitacao";
             status.textContent = "Pendente";
-            item.append(status, perfil);
+            item.append(status);
+            if (perfil) item.append(perfil);
         } else {
             const conversar = document.createElement("button");
             conversar.type = "button";
@@ -757,7 +776,8 @@
             conversar.title = "Enviar mensagem";
             conversar.innerHTML = '<i data-lucide="send"></i>';
             conversar.addEventListener("click", () => abrirConversa(contato));
-            item.append(perfil, conversar);
+            if (perfil) item.append(perfil);
+            item.append(conversar);
         }
 
         return item;
