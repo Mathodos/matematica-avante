@@ -10800,7 +10800,7 @@ body.pagina-perfil-publico .identidade-nome-linha {
 body.pagina-perfil-publico .identidade-nome-linha #nomePerfilPublico {
     margin: 0;
 }
-body.pagina-perfil-publico .identidade-nome-linha .chat-dev-verificado {
+body.pagina-perfil-publico .identidade-nome-linha .chat-dev-verificado:not([hidden]) {
     display: inline-block;
     width: 17px;
     height: 17px;
