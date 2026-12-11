@@ -1,6 +1,8 @@
 (function () {
     const parametros = new URLSearchParams(window.location.search);
     const username = (parametros.get("usuario") || "").trim().replace(/^@/, "").toLowerCase();
+    const contatoIdParam = (parametros.get("contato") || "").trim();
+    const contatoPorId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(contatoIdParam);
     const avatarContato = document.getElementById("avatarContato");
     const nomeContato = document.getElementById("nomeContato");
     const usernameContato = document.getElementById("usernameContato");
@@ -15,6 +17,11 @@
     let conversaId = null;
     let contatoId = null;
     let somenteLeitura = false;
+    let contatoBloqueouUsuario = false;
+    let bloqueadoPorMim = false;
+    const botaoOpcoesConversa = document.getElementById("botaoOpcoesConversa");
+    const menuOpcoesConversa = document.getElementById("menuOpcoesConversa");
+    const botaoBloquearContato = document.getElementById("botaoBloquearContato");
     let canalMensagens = null;
     const mensagensRenderizadas = new Set();
     const mensagensOcultasPendentes = new Set();
@@ -27,6 +34,74 @@
         estado.hidden = false;
         lista.hidden = true;
         formulario.hidden = true;
+    }
+
+    function atualizarMenuBloqueio() {
+        if (!botaoBloquearContato) return;
+        const texto = botaoBloquearContato.querySelector("span");
+        if (texto) texto.textContent = bloqueadoPorMim ? "Desbloquear usuário" : "Bloquear usuário";
+        botaoBloquearContato.setAttribute("aria-label", bloqueadoPorMim ? "Desbloquear usuário" : "Bloquear usuário");
+        const icone = botaoBloquearContato.querySelector("i");
+        if (icone) icone.setAttribute("data-lucide", bloqueadoPorMim ? "user-round-check" : "ban");
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function executarAcaoBloqueio() {
+        if (!contatoId || !botaoBloquearContato) return;
+        const desbloquear = bloqueadoPorMim;
+        const confirmacao = desbloquear
+            ? "Desbloquear este usuário? A conversa poderá voltar a funcionar conforme as regras de amizade."
+            : "Bloquear este usuário? O histórico será preservado, mas nenhum dos dois poderá enviar novas mensagens enquanto o bloqueio estiver ativo.";
+        if (!window.confirm(confirmacao)) return;
+
+        botaoBloquearContato.disabled = true;
+        try {
+            const { error } = await supabaseClient.rpc(
+                desbloquear ? "unblock_chat_user" : "block_chat_user",
+                { p_contact_id: contatoId }
+            );
+            if (error) throw error;
+
+            if (canalMensagens) {
+                await canalMensagens.send({
+                    type: "broadcast",
+                    event: "chat_block_changed",
+                    payload: { target_user_id: contatoId }
+                });
+            }
+            window.location.reload();
+        } catch (erro) {
+            console.error("Erro ao alterar bloqueio da conversa:", erro);
+            window.alert(erro.message || "Não foi possível alterar o bloqueio.");
+            botaoBloquearContato.disabled = false;
+        }
+    }
+
+    if (botaoOpcoesConversa && menuOpcoesConversa) {
+        botaoOpcoesConversa.addEventListener("click", function(event) {
+            event.stopPropagation();
+            menuOpcoesConversa.hidden = !menuOpcoesConversa.hidden;
+            botaoOpcoesConversa.setAttribute("aria-expanded", String(!menuOpcoesConversa.hidden));
+        });
+        document.addEventListener("click", function(event) {
+            if (!menuOpcoesConversa.contains(event.target) && !botaoOpcoesConversa.contains(event.target)) {
+                menuOpcoesConversa.hidden = true;
+                botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+            }
+        });
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                menuOpcoesConversa.hidden = true;
+                botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+    if (botaoBloquearContato) {
+        botaoBloquearContato.addEventListener("click", function() {
+            menuOpcoesConversa.hidden = true;
+            if (botaoOpcoesConversa) botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+            executarAcaoBloqueio();
+        });
     }
 
     function formatarHorario(data) {
@@ -516,7 +591,7 @@
     }
 
     async function iniciarConversa() {
-        if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        if (!contatoPorId && !/^[a-z0-9_]{3,20}$/.test(username)) {
             mostrarEstado("O endereço desta conversa é inválido.", true);
             return;
         }
@@ -538,26 +613,45 @@
 
         usuarioAtualEhDev = perfilAtual.tipo_usuario === "dev";
 
-        const { data: perfilData, error: perfilErro } = await supabaseClient.rpc(
-            "get_public_profile",
-            { p_username: username }
-        );
+        let perfil;
+        if (contatoPorId) {
+            const { data, error } = await supabaseClient.rpc(
+                "get_chat_contact_profile",
+                { p_contact_id: contatoIdParam }
+            );
+            if (error) throw error;
+            perfil = Array.isArray(data) ? data[0] : data;
+        } else {
+            const { data, error } = await supabaseClient.rpc(
+                "get_public_profile",
+                { p_username: username }
+            );
+            if (error) throw error;
+            perfil = Array.isArray(data) ? data[0] : data;
+        }
 
-        if (perfilErro) throw perfilErro;
-
-        const perfil = Array.isArray(perfilData) ? perfilData[0] : perfilData;
-        if (!perfil || perfil.id === usuarioAtual.id) throw new Error("Perfil não encontrado.");
+        if (!perfil || perfil.id === usuarioAtual.id) throw new Error("Perfil não encontrado ou conversa indisponível.");
 
         contatoId = perfil.id;
+        contatoBloqueouUsuario = Boolean(perfil.is_blocked);
+
         const { data: idConversa, error: conversaErro } = await supabaseClient.rpc(
             "get_friend_conversation_id",
             { p_contact_id: contatoId }
         );
-
         if (conversaErro) throw conversaErro;
         if (!idConversa) throw new Error("A conversa não está disponível.");
-
         conversaId = idConversa;
+
+        const { data: statusBloqueio, error: erroStatusBloqueio } = await supabaseClient.rpc(
+            "get_chat_block_status",
+            { p_contact_id: contatoId }
+        );
+        if (erroStatusBloqueio) throw erroStatusBloqueio;
+        const bloqueio = Array.isArray(statusBloqueio) ? statusBloqueio[0] : statusBloqueio;
+        bloqueadoPorMim = Boolean(bloqueio?.blocked_by_me);
+        contatoBloqueouUsuario = contatoBloqueouUsuario || Boolean(bloqueio?.blocked_me);
+        atualizarMenuBloqueio();
 
         const { data: leituraRestrita, error: erroLeituraRestrita } = await supabaseClient.rpc(
             "get_chat_conversation_read_only",
@@ -569,41 +663,56 @@
         if (somenteLeitura) {
             campo.disabled = true;
             botaoEnviar.disabled = true;
-            campo.placeholder = "Somente leitura durante o prazo de recuperação";
-            campo.setAttribute("aria-label", "Conversa em modo de leitura durante o prazo de recuperação");
-        }
-        nomeContato.textContent = perfil.display_name || "Usuário";
-        if (perfil.tipo_usuario === "dev") {
-            const verificado = document.createElement("i");
-            verificado.setAttribute("data-lucide", "badge-check");
-            verificado.className = perfil.id === DEV_PRINCIPAL_ID
-                ? "chat-dev-verificado chat-dev-verificado-principal"
-                : "chat-dev-verificado chat-dev-verificado-equipe";
-            verificado.setAttribute("role", "img");
-            verificado.setAttribute("aria-label", perfil.id === DEV_PRINCIPAL_ID
-                ? "Conta DEV principal verificada"
-                : "Conta DEV verificada");
-            verificado.title = perfil.id === DEV_PRINCIPAL_ID ? "DEV principal" : "DEV";
-            nomeContato.appendChild(verificado);
-        }
-        nomeContato.href = "perfil-publico.html?usuario=" + encodeURIComponent(perfil.username);
-        usernameContato.textContent = "@" + perfil.username;
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-            window.lucide.createIcons();
+            campo.placeholder = contatoBloqueouUsuario || bloqueadoPorMim
+                ? "Conversa bloqueada"
+                : "Somente leitura durante o prazo de recuperação";
+            campo.setAttribute("aria-label", "Conversa em modo de leitura");
         }
 
-        if (perfil.avatar_path) {
-            const fotoUrl = supabaseClient.storage.from("avatars").getPublicUrl(perfil.avatar_path).data.publicUrl;
-            const foto = document.createElement("img");
-            foto.src = fotoUrl;
-            foto.alt = "";
-            foto.loading = "eager";
-            foto.decoding = "async";
-            foto.fetchPriority = "high";
-            avatarContato.replaceChildren(foto);
+        nomeContato.textContent = contatoBloqueouUsuario ? "user" : (perfil.display_name || "Usuário");
+        nomeContato.classList.toggle("sem-perfil", contatoBloqueouUsuario);
+        if (contatoBloqueouUsuario) {
+            nomeContato.removeAttribute("href");
+            nomeContato.setAttribute("aria-label", "Usuário indisponível");
+            usernameContato.textContent = "";
+            usernameContato.hidden = true;
+            const iconePadrao = document.createElement("i");
+            iconePadrao.setAttribute("data-lucide", "user-round");
+            avatarContato.replaceChildren(iconePadrao);
+        } else {
+            if (perfil.tipo_usuario === "dev") {
+                const verificado = document.createElement("i");
+                verificado.setAttribute("data-lucide", "badge-check");
+                verificado.className = perfil.id === DEV_PRINCIPAL_ID
+                    ? "chat-dev-verificado chat-dev-verificado-principal"
+                    : "chat-dev-verificado chat-dev-verificado-equipe";
+                verificado.setAttribute("role", "img");
+                verificado.setAttribute("aria-label", perfil.id === DEV_PRINCIPAL_ID
+                    ? "Conta DEV principal verificada"
+                    : "Conta DEV verificada");
+                verificado.title = perfil.id === DEV_PRINCIPAL_ID ? "DEV principal" : "DEV";
+                nomeContato.appendChild(verificado);
+            }
+            nomeContato.href = "perfil-publico.html?usuario=" + encodeURIComponent(perfil.username);
+            usernameContato.textContent = "@" + perfil.username;
+            usernameContato.hidden = false;
+
+            if (perfil.avatar_path) {
+                const fotoUrl = supabaseClient.storage.from("avatars").getPublicUrl(perfil.avatar_path).data.publicUrl;
+                const foto = document.createElement("img");
+                foto.src = fotoUrl;
+                foto.alt = "";
+                foto.loading = "eager";
+                foto.decoding = "async";
+                foto.fetchPriority = "high";
+                avatarContato.replaceChildren(foto);
+            }
+            if (window.atualizarIndicadorPresenca) {
+                window.atualizarIndicadorPresenca(avatarContato, contatoId);
+            }
         }
-        if (window.atualizarIndicadorPresenca) {
-            window.atualizarIndicadorPresenca(avatarContato, contatoId);
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+            window.lucide.createIcons();
         }
 
         carregandoHistorico = true;
@@ -617,6 +726,14 @@
             }, payload => {
                 const dados = payload.payload || payload;
                 if (dados.message_id) removerMensagemDaTela(dados.message_id);
+            })
+            .on("broadcast", {
+                event: "chat_block_changed"
+            }, payload => {
+                const dados = payload.payload || payload;
+                if (dados.target_user_id === usuarioAtual?.id) {
+                    window.location.reload();
+                }
             })
             .on("postgres_changes", {
                 event: "INSERT",
