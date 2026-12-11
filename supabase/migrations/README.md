@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-11
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211005344` (`allow_private_chat_block_change_broadcasts`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211010809` (`end_friendship_when_blocking`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -169,5 +169,8 @@ Para reconstruir os SQLs anteriores, recuperar as definições originais de font
 - `20261211005144` `respect_pending_deletion_in_chat_contact_context`
 - `20261211005244` `support_legacy_blocked_conversation_links`
 - `20261211005344` `allow_private_chat_block_change_broadcasts`
+- `20261211010809` `end_friendship_when_blocking`
+
+A nova regra encerra amizades aceitas e cancela solicitações pendentes no momento do bloqueio. Enquanto houver bloqueio, novas solicitações e aceitações são recusadas. Desbloquear não restaura a amizade; um novo pedido precisa ser enviado e aceito. Para amizades encerradas pelo bloqueio, a retenção do histórico segue a janela existente de 15 dias.
 
 O bloqueio é unilateral e reversível. As mensagens antigas permanecem acessíveis em modo de leitura; o usuário bloqueado recebe uma identidade anonimizada (`user`) na conversa, sem acesso ao perfil público do bloqueador.
