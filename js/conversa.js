@@ -42,7 +42,7 @@
         const semAcaoDisponivel = contatoEhDev && !bloqueadoPorMim;
         botaoBloquearContato.hidden = semAcaoDisponivel;
         if (botaoOpcoesConversa) {
-            botaoOpcoesConversa.hidden = semAcaoDisponivel;
+            botaoOpcoesConversa.hidden = false;
             botaoOpcoesConversa.setAttribute("aria-expanded", "false");
         }
         if (menuOpcoesConversa) menuOpcoesConversa.hidden = true;
