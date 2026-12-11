@@ -185,3 +185,4 @@ A correção de envio de mensagens permite enviar em conversas cuja retenção a
 - `20261211031422` `clear_entire_chat_for_current_user`
 
 A limpeza de conversa insere registros em `message_hidden` para o usuário autenticado, sem excluir mensagens da tabela `messages`. Ela inclui mensagens especiais e conversas ainda legíveis durante a retenção, respeitando `chat_pair_can_read`; o outro participante mantém seu histórico.
+- `20261211133000` `fix_clear_chat_message_id_ambiguity`
