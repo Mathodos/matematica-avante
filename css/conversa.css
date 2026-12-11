@@ -279,3 +279,22 @@
 .modo-escuro .chat-dev-verificado-equipe {
     color: #ddfbff;
 }
+
+/* Menu de bloqueio da conversa */
+.conversa-opcoes-wrapper { position:relative; flex:0 0 auto; }
+.conversa-opcoes-botao { width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:50%; background:transparent; color:#1e3a8a; cursor:pointer; }
+.conversa-opcoes-botao:hover { background:#e8efff; }
+.conversa-opcoes-botao svg { width:22px; height:22px; }
+.conversa-menu-cabecalho { position:absolute; top:calc(100% + 8px); right:0; z-index:1100; width:max-content; min-width:190px; padding:6px; border:1px solid #e1e8f2; border-radius:12px; background:#fff; box-shadow:0 10px 28px rgba(15,23,42,.18); }
+.conversa-menu-cabecalho[hidden] { display:none; }
+.conversa-menu-cabecalho button { width:100%; display:flex; align-items:center; gap:10px; padding:11px 12px; border:0; border-radius:8px; background:transparent; color:#b42318; font:inherit; font-size:13px; font-weight:700; text-align:left; cursor:pointer; }
+.conversa-menu-cabecalho button:hover { background:#fff1f0; }
+.conversa-menu-cabecalho button:disabled { opacity:.55; cursor:wait; }
+.conversa-menu-cabecalho button svg { width:17px; height:17px; flex:0 0 17px; }
+.conversa-identidade-dados .conversa-nome-link.sem-perfil { cursor:default; }
+.conversa-identidade-dados .conversa-nome-link.sem-perfil:hover { text-decoration:none; }
+.modo-escuro .conversa-opcoes-botao { color:#fff; }
+.modo-escuro .conversa-opcoes-botao:hover { background:#1d3b6d; }
+.modo-escuro .conversa-menu-cabecalho { border-color:#365985; background:#13294b; }
+.modo-escuro .conversa-menu-cabecalho button { color:#fca5a5; }
+.modo-escuro .conversa-menu-cabecalho button:hover { background:#3b2435; }
