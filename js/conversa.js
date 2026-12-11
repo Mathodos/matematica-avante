@@ -19,6 +19,7 @@
     let somenteLeitura = false;
     let contatoBloqueouUsuario = false;
     let bloqueadoPorMim = false;
+    let contatoEhDev = false;
     const botaoOpcoesConversa = document.getElementById("botaoOpcoesConversa");
     const menuOpcoesConversa = document.getElementById("menuOpcoesConversa");
     const botaoBloquearContato = document.getElementById("botaoBloquearContato");
@@ -38,6 +39,13 @@
 
     function atualizarMenuBloqueio() {
         if (!botaoBloquearContato) return;
+        const semAcaoDisponivel = contatoEhDev && !bloqueadoPorMim;
+        botaoBloquearContato.hidden = semAcaoDisponivel;
+        if (botaoOpcoesConversa) {
+            botaoOpcoesConversa.hidden = semAcaoDisponivel;
+            botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+        }
+        if (menuOpcoesConversa) menuOpcoesConversa.hidden = true;
         const texto = botaoBloquearContato.querySelector("span");
         if (texto) texto.textContent = bloqueadoPorMim ? "Desbloquear usuário" : "Bloquear usuário";
         botaoBloquearContato.setAttribute("aria-label", bloqueadoPorMim ? "Desbloquear usuário" : "Bloquear usuário");
@@ -49,6 +57,10 @@
     async function executarAcaoBloqueio() {
         if (!contatoId || !botaoBloquearContato) return;
         const desbloquear = bloqueadoPorMim;
+        if (!desbloquear && contatoEhDev) {
+            window.alert("Contas DEV não podem ser bloqueadas.");
+            return;
+        }
         const confirmacao = desbloquear
             ? "Desbloquear este usuário? A conversa poderá voltar a funcionar conforme as regras de amizade."
             : "Bloquear este usuário? O histórico será preservado, mas nenhum dos dois poderá enviar novas mensagens enquanto o bloqueio estiver ativo.";
@@ -643,6 +655,7 @@
         if (!perfil || perfil.id === usuarioAtual.id) throw new Error("Perfil não encontrado ou conversa indisponível.");
 
         contatoId = perfil.id;
+        contatoEhDev = perfil.tipo_usuario === "dev";
         contatoBloqueouUsuario = Boolean(perfil.is_blocked);
 
         const { data: idConversa, error: conversaErro } = await supabaseClient.rpc(
