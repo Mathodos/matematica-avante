@@ -1214,11 +1214,6 @@ async function carregarPerfilPublico() {
         foto.src = imagem.publicUrl;
     }
 
-    const avatarEmCache = localStorage.getItem(chaveCacheAvatar);
-    if (avatarEmCache) {
-        exibirAvatarPublico(avatarEmCache);
-    }
-
     try {
 
         const { data, error } = await supabaseClient.rpc(
@@ -1233,6 +1228,10 @@ async function carregarPerfilPublico() {
         const perfil = Array.isArray(data) ? data[0] : data;
 
         if (!perfil) {
+            localStorage.removeItem(chaveCacheAvatar);
+            foto.hidden = true;
+            foto.removeAttribute("src");
+            foto.parentElement.classList.remove("com-foto");
             nome.textContent = "Perfil não encontrado";
             status.textContent = "Esse usuário não existe ou o perfil não está disponível.";
             return;
