@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-11
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211011219` (`prevent_blocking_dev_accounts`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211012304` (`allow_message_sending_during_chat_retention`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -172,7 +172,11 @@ Para reconstruir os SQLs anteriores, recuperar as definições originais de font
 - `20261211010809` `end_friendship_when_blocking`
 - `20261211010932` `serialize_unblock_with_friendship_requests`
 - `20261211011219` `prevent_blocking_dev_accounts`
+- `20261211012304` `allow_message_sending_during_chat_retention`
 
 A regra de bloqueio encerra amizades aceitas e cancela solicitações pendentes. Contas DEV não podem ser bloqueadas; a proteção é validada também na RPC do banco. Enquanto houver bloqueio, novas solicitações e aceitações são recusadas. Enquanto houver bloqueio, novas solicitações e aceitações são recusadas. Desbloquear não restaura a amizade; um novo pedido precisa ser enviado e aceito. Para amizades encerradas pelo bloqueio, a retenção do histórico segue a janela existente de 15 dias.
 
 O bloqueio é unilateral e reversível. As mensagens antigas permanecem acessíveis em modo de leitura; o usuário bloqueado recebe uma identidade anonimizada (`user`) na conversa, sem acesso ao perfil público do bloqueador.
+
+
+A correção de envio de mensagens permite enviar em conversas cuja retenção ainda não expirou, desde que `chat_pair_is_allowed` autorize o par. A RPC `send_chat_message` e a política RLS de INSERT usam a mesma condição. Bloqueios continuam impedindo o envio; conversas expiradas não são reabertas por esta regra.
