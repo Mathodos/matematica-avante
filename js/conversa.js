@@ -140,8 +140,7 @@
     }
     if (botaoLimparChat) {
         botaoLimparChat.addEventListener("click", async function() {
-            menuOpcoesConversa.hidden = true;
-            if (botaoOpcoesConversa) botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+            fecharMenuOpcoesConversa();
 
             if (!contatoId) {
                 window.alert("Não foi possível identificar esta conversa.");
