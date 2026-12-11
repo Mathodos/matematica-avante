@@ -10922,7 +10922,7 @@ body.pagina-perfil-publico .identidade-nome-linha .selo-premium-perfil-publico:n
     justify-content: center;
     width: 16px;
     height: 16px;
-    margin-left: 0;
+    margin-left: 3px;
     color: #eab308;
     vertical-align: middle;
     transform: translateY(-1px);
