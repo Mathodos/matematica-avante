@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-06
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211011000` (`hide_blocked_teachers_from_public_listing`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211012000` (`respect_pending_deletion_in_chat_contact_context`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -171,3 +171,5 @@ O bloqueio é unilateral e reversível. As mensagens antigas permanecem acessív
 - `20261211010000` `preserve_blocked_conversation_history`
 
 - `20261211011000` `hide_blocked_teachers_from_public_listing`
+
+- `20261211012000` `respect_pending_deletion_in_chat_contact_context`
