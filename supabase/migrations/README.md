@@ -180,3 +180,7 @@ O bloqueio é unilateral e reversível. As mensagens antigas permanecem acessív
 
 
 A correção de envio de mensagens permite enviar em conversas cuja retenção ainda não expirou, desde que `chat_pair_is_allowed` autorize o par. A RPC `send_chat_message` e a política RLS de INSERT usam a mesma condição. Bloqueios continuam impedindo o envio; conversas expiradas não são reabertas por esta regra.
+
+- `20261211032000` `clear_entire_chat_for_current_user`
+
+A limpeza de conversa insere registros em `message_hidden` para o usuário autenticado, sem excluir mensagens da tabela `messages`. Ela inclui mensagens especiais e conversas ainda legíveis durante a retenção, respeitando `chat_pair_can_read`; o outro participante mantém seu histórico.
