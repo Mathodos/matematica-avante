@@ -108,7 +108,16 @@
         botaoOpcoesConversa.addEventListener("click", function(event) {
             event.stopPropagation();
             const vaiAbrir = menuOpcoesConversa.hidden;
-            if (vaiAbrir) mostrarPainelPrincipalMenu();
+            if (vaiAbrir) {
+                mostrarPainelPrincipalMenu();
+                const posicaoBotao = botaoOpcoesConversa.getBoundingClientRect();
+                const margemDireita = Math.max(8, window.innerWidth - posicaoBotao.right);
+                menuOpcoesConversa.style.setProperty(
+                    "--conversa-menu-top",
+                    Math.min(posicaoBotao.bottom + 8, window.innerHeight - 120) + "px"
+                );
+                menuOpcoesConversa.style.setProperty("--conversa-menu-right", margemDireita + "px");
+            }
             menuOpcoesConversa.hidden = !vaiAbrir;
             botaoOpcoesConversa.setAttribute("aria-expanded", String(vaiAbrir));
         });
