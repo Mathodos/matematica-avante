@@ -7,7 +7,7 @@
     <title>Conversa - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css?v=20261206-no-favorites-2">
     <link rel="stylesheet" href="css/chat.css?v=20261206-no-favorites-2">
-    <link rel="stylesheet" href="css/conversa.css?v=20261211-chat-menu-order-3">
+    <link rel="stylesheet" href="css/conversa.css?v=20261211-chat-menu-submenu-2">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -28,22 +28,36 @@
                 <i data-lucide="more-vertical"></i>
             </button>
             <div id="menuOpcoesConversa" class="conversa-menu-cabecalho" hidden>
-                <button id="botaoLimparChat" type="button">
-                    <i data-lucide="message-square-x"></i>
-                    <span>Limpar chat</span>
-                </button>
-                <button id="botaoBloquearContato" class="conversa-opcao-perigosa" type="button">
-                    <i data-lucide="ban"></i>
-                    <span>Bloquear usuário</span>
-                </button>
-                <button type="button" class="conversa-opcao-inativa conversa-opcao-perigosa">
-                    <i data-lucide="flag"></i>
-                    <span>Denunciar</span>
-                </button>
-                <button type="button" class="conversa-opcao-inativa conversa-opcao-divisoria">
-                    <span>Mais</span>
-                    <span class="conversa-mais-seta" aria-hidden="true">▸</span>
-                </button>
+                <div id="menuOpcoesTrilho" class="conversa-menu-trilho">
+                    <div class="conversa-menu-painel">
+                        <button id="botaoLimparChat" type="button">
+                            <i data-lucide="message-square-x"></i>
+                            <span>Limpar chat</span>
+                        </button>
+                        <button id="botaoBloquearContato" class="conversa-opcao-perigosa" type="button">
+                            <i data-lucide="ban"></i>
+                            <span>Bloquear usuário</span>
+                        </button>
+                        <button type="button" class="conversa-opcao-inativa conversa-opcao-perigosa">
+                            <i data-lucide="flag"></i>
+                            <span>Denunciar</span>
+                        </button>
+                        <button id="botaoMaisConversa" type="button" class="conversa-opcao-divisoria" aria-label="Mais opções" aria-expanded="false">
+                            <span>Mais</span>
+                            <span class="conversa-mais-seta" aria-hidden="true">▸</span>
+                        </button>
+                    </div>
+                    <div class="conversa-menu-painel conversa-menu-painel-secundario">
+                        <button id="botaoVoltarMais" type="button" class="conversa-botao-voltar-mais">
+                            <span class="conversa-voltar-seta" aria-hidden="true">◂</span>
+                            <span>Voltar</span>
+                        </button>
+                        <div class="conversa-submenu-divisoria" role="separator" aria-hidden="true"></div>
+                        <button id="botaoPlanoDeFundo" type="button" class="conversa-opcao-inativa">
+                            <span>Plano de fundo</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
