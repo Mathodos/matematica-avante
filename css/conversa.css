@@ -291,7 +291,8 @@
 .conversa-menu-cabecalho button:hover { background:#edf3fa; }
 .conversa-menu-cabecalho button:disabled { opacity:.55; cursor:wait; }
 .conversa-menu-cabecalho button svg { width:17px; height:17px; flex:0 0 17px; }
-.conversa-menu-cabecalho button.conversa-opcao-perigosa { color:#b42318; border-top:1px solid #e8edf4; border-radius:0 0 7px 7px; margin-top:4px; padding-top:10px; }
+.conversa-menu-cabecalho button.conversa-opcao-perigosa { color:#b42318; }
+.conversa-menu-cabecalho button.conversa-opcao-divisoria { border-top:1px solid #e8edf4; border-radius:0 0 7px 7px; margin-top:4px; padding-top:10px; }
 .conversa-menu-cabecalho button.conversa-opcao-perigosa:hover { background:#fff1f0; }
 .conversa-menu-cabecalho button.conversa-opcao-inativa { cursor:default; }
 .conversa-identidade-dados .conversa-nome-link.sem-perfil { cursor:default; }
@@ -302,4 +303,5 @@
 .modo-escuro .conversa-menu-cabecalho button { color:#e2e8f0; }
 .modo-escuro .conversa-menu-cabecalho button:hover { background:#214d78; }
 .modo-escuro .conversa-menu-cabecalho button.conversa-opcao-perigosa { color:#fca5a5; }
+.modo-escuro .conversa-menu-cabecalho button.conversa-opcao-divisoria { border-top-color:#365985; }
 .modo-escuro .conversa-menu-cabecalho button.conversa-opcao-perigosa:hover { background:#3b2435; }
