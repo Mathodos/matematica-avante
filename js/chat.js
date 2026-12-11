@@ -619,17 +619,12 @@
                         avatar_path: conversa.avatar_path,
                         tipo_usuario: conversa.tipo_usuario
                     };
-                    return contato.username ? {
+                    return contato.contact_id ? {
                         conversaId: conversa.conversation_id,
                         contato,
                         previa: conversa.last_message,
                         naoLida: Boolean(conversa.has_unread)
-                    } : (contato.contact_id ? {
-                        conversaId: conversa.conversation_id,
-                        contato,
-                        previa: conversa.last_message,
-                        naoLida: Boolean(conversa.has_unread)
-                    } : null);
+                    } : null;
                 })
                 .filter(Boolean);
 
@@ -702,7 +697,7 @@
         icone.setAttribute("data-lucide", "user-round");
         avatar.appendChild(icone);
 
-        if (contato.avatar_path && supabaseClient) {
+        if (contato.username && contato.avatar_path && supabaseClient) {
             const publicUrl = supabaseClient.storage.from("avatars").getPublicUrl(contato.avatar_path).data.publicUrl;
             const foto = document.createElement("img");
             foto.src = publicUrl;
