@@ -2,7 +2,7 @@
 
 ## Estado em 2026-12-06
 
-O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211005200` (`allow_initial_chat_contact_context`).
+O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211010000` (`preserve_blocked_conversation_history`).
 
 > **Importante:** este arquivo é um inventário do histórico retornado pelo Supabase, não contém os SQLs originais e não é um conjunto de migrations executáveis. Os arquivos SQL históricos não estavam presentes no repositório quando este inventário foi criado. Não recrie migrations antigas apenas a partir dos nomes, nem execute novamente DDL histórico sobre produção.
 
@@ -167,3 +167,5 @@ Para reconstruir os SQLs anteriores, recuperar as definições originais de font
 O bloqueio é unilateral e reversível. As mensagens antigas permanecem acessíveis em modo de leitura; o usuário bloqueado recebe uma identidade anonimizada (`user`) na conversa, sem acesso ao perfil público do bloqueador.
 
 - `20261211005200` `allow_initial_chat_contact_context`
+
+- `20261211010000` `preserve_blocked_conversation_history`
