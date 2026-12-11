@@ -24,6 +24,8 @@
     const menuOpcoesConversa = document.getElementById("menuOpcoesConversa");
     const botaoBloquearContato = document.getElementById("botaoBloquearContato");
     const botaoLimparChat = document.getElementById("botaoLimparChat");
+    const botaoMaisConversa = document.getElementById("botaoMaisConversa");
+    const botaoVoltarMais = document.getElementById("botaoVoltarMais");
     let canalMensagens = null;
     const mensagensRenderizadas = new Set();
     const mensagensOcultasPendentes = new Set();
@@ -47,6 +49,7 @@
             botaoOpcoesConversa.setAttribute("aria-expanded", "false");
         }
         if (menuOpcoesConversa) menuOpcoesConversa.hidden = true;
+        mostrarPainelPrincipalMenu();
         const texto = botaoBloquearContato.querySelector("span");
         if (texto) texto.textContent = bloqueadoPorMim ? "Desbloquear usuário" : "Bloquear usuário";
         botaoBloquearContato.setAttribute("aria-label", bloqueadoPorMim ? "Desbloquear usuário" : "Bloquear usuário");
@@ -90,29 +93,48 @@
         }
     }
 
+    function mostrarPainelPrincipalMenu() {
+        if (menuOpcoesConversa) menuOpcoesConversa.classList.remove("submenu-aberto");
+        if (botaoMaisConversa) botaoMaisConversa.setAttribute("aria-expanded", "false");
+    }
+
+    function fecharMenuOpcoesConversa() {
+        if (menuOpcoesConversa) menuOpcoesConversa.hidden = true;
+        if (botaoOpcoesConversa) botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+        mostrarPainelPrincipalMenu();
+    }
+
     if (botaoOpcoesConversa && menuOpcoesConversa) {
         botaoOpcoesConversa.addEventListener("click", function(event) {
             event.stopPropagation();
-            menuOpcoesConversa.hidden = !menuOpcoesConversa.hidden;
-            botaoOpcoesConversa.setAttribute("aria-expanded", String(!menuOpcoesConversa.hidden));
+            const vaiAbrir = menuOpcoesConversa.hidden;
+            if (vaiAbrir) mostrarPainelPrincipalMenu();
+            menuOpcoesConversa.hidden = !vaiAbrir;
+            botaoOpcoesConversa.setAttribute("aria-expanded", String(vaiAbrir));
         });
         document.addEventListener("click", function(event) {
             if (!menuOpcoesConversa.contains(event.target) && !botaoOpcoesConversa.contains(event.target)) {
-                menuOpcoesConversa.hidden = true;
-                botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+                fecharMenuOpcoesConversa();
             }
         });
         document.addEventListener("keydown", function(event) {
-            if (event.key === "Escape") {
-                menuOpcoesConversa.hidden = true;
-                botaoOpcoesConversa.setAttribute("aria-expanded", "false");
-            }
+            if (event.key === "Escape") fecharMenuOpcoesConversa();
         });
+    }
+
+    if (botaoMaisConversa && menuOpcoesConversa) {
+        botaoMaisConversa.addEventListener("click", function() {
+            menuOpcoesConversa.classList.add("submenu-aberto");
+            botaoMaisConversa.setAttribute("aria-expanded", "true");
+        });
+    }
+
+    if (botaoVoltarMais) {
+        botaoVoltarMais.addEventListener("click", mostrarPainelPrincipalMenu);
     }
     if (botaoBloquearContato) {
         botaoBloquearContato.addEventListener("click", function() {
-            menuOpcoesConversa.hidden = true;
-            if (botaoOpcoesConversa) botaoOpcoesConversa.setAttribute("aria-expanded", "false");
+            fecharMenuOpcoesConversa();
             executarAcaoBloqueio();
         });
     }
