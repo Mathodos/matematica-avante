@@ -1,6 +1,6 @@
 # Supabase migrations
 
-## Estado em 2026-12-06
+## Estado em 2026-12-11
 
 O projeto Supabase `yeinyqmpofdlpskvqqlz` informa histórico aplicado até `20261211005344` (`allow_private_chat_block_change_broadcasts`).
 
