@@ -394,6 +394,10 @@
 /* Personalização individual do plano de fundo da conversa. */
 /* O plano de fundo personalizado ocupa toda a tela da conversa. */
 .conversa-container.conversa-com-fundo-personalizado {
+    width:100%;
+    max-width:none;
+    margin-left:0;
+    margin-right:0;
     background-position:center;
     background-repeat:no-repeat;
     background-size:cover;
