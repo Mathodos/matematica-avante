@@ -8,38 +8,6 @@
     const painel = document.getElementById("painelChat");
     const fundoPainel = document.getElementById("fundoPainelChat");
     const botaoFecharPainel = document.getElementById("fecharPainelChat");
-    const frameConversa = document.getElementById("frameConversa");
-    const estadoInicialConversa = document.getElementById("estadoInicialConversa");
-    let frameConversaPronto = false;
-    let contatoPendenteConversa = null;
-    let conversaSelecionadaId = null;
-
-    function enviarContatoAoPainel(contato) {
-        if (!frameConversaPronto || !frameConversa?.contentWindow || !contato) return;
-        frameConversa.contentWindow.postMessage({
-            tipo: "ma:abrir-conversa",
-            contatoId: contato.contatoId || null,
-            username: contato.username || null
-        }, window.location.origin);
-        contatoPendenteConversa = null;
-    }
-
-    if (frameConversa) {
-        frameConversa.addEventListener("load", function() {
-            frameConversaPronto = true;
-            if (contatoPendenteConversa) enviarContatoAoPainel(contatoPendenteConversa);
-        });
-        if (frameConversa.contentDocument?.readyState === "complete") {
-            frameConversaPronto = true;
-        }
-        window.addEventListener("message", function(event) {
-            if (event.origin !== window.location.origin || event.source !== frameConversa.contentWindow) return;
-            if (event.data?.tipo === "ma:voltar-lista") {
-                document.body.classList.remove("chat-conversa-aberta");
-                frameConversa.setAttribute("aria-hidden", "true");
-            }
-        });
-    }
 
     const formularioPesquisa = document.getElementById("formPesquisaChat");
     const campoPesquisa = document.getElementById("campoPesquisaChat");
@@ -386,26 +354,12 @@
     }
 
     function abrirConversa(contato) {
-        const idContato = contato.contact_id || contato.id || null;
-        const usernameContato = contato.username || null;
-        if (!idContato && !usernameContato) return;
-        if (!frameConversa) {
-            window.location.href = idContato
-                ? "conversa.html?contato=" + encodeURIComponent(idContato)
-                : "conversa.html?usuario=" + encodeURIComponent(usernameContato);
-            return;
+        const idContato = contato.contact_id || contato.id;
+        if (idContato) {
+            window.location.href = "conversa.html?contato=" + encodeURIComponent(idContato);
+        } else if (contato.username) {
+            window.location.href = "conversa.html?usuario=" + encodeURIComponent(contato.username);
         }
-        if (painel && painel.classList.contains("aberto")) fecharPainel();
-        conversaSelecionadaId = idContato || ("@" + usernameContato);
-        document.querySelectorAll(".chat-conversa-item").forEach(item => {
-            item.classList.toggle("ativa", item.dataset.contactId === String(idContato || ""));
-        });
-        frameConversa.hidden = false;
-        frameConversa.setAttribute("aria-hidden", "false");
-        if (estadoInicialConversa) estadoInicialConversa.hidden = true;
-        document.body.classList.add("chat-conversa-aberta");
-        contatoPendenteConversa = { contatoId: idContato, username: idContato ? null : usernameContato };
-        enviarContatoAoPainel(contatoPendenteConversa);
     }
 
     function formatarPreviaChat(body, remetenteId) {
@@ -423,8 +377,6 @@
         item.type = "button";
         item.className = "chat-conversa-item";
         item.dataset.conversationId = conversaId;
-        item.dataset.contactId = contato.contact_id || "";
-        item.classList.toggle("ativa", String(contato.contact_id || "") === String(conversaSelecionadaId || ""));
         item.addEventListener("click", () => abrirConversa(contato));
 
         const avatar = document.createElement("div");
@@ -1004,7 +956,9 @@
                     if (ehAlerta) {
                         window.location.href = "alertas.html";
                     } else {
-                        abrirConversa({ username: notificacao.candidate_username });
+                        window.location.href =
+                            "conversa.html?usuario=" +
+                            encodeURIComponent(notificacao.candidate_username);
                     }
                 });
 
