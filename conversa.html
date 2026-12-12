@@ -72,8 +72,25 @@
         </form>
     </main>
 
+    <div id="modalFundoConversa" class="conversa-fundo-modal" hidden>
+        <section class="conversa-fundo-dialogo" role="dialog" aria-modal="true" aria-labelledby="tituloFundoConversa">
+            <h2 id="tituloFundoConversa">Plano de fundo</h2>
+            <p>A foto escolhida aparece somente para você nesta conversa.</p>
+            <label class="conversa-fundo-escolher">
+                Escolher uma foto
+                <input id="arquivoFundoConversa" type="file" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <img id="previaFundoConversa" class="conversa-fundo-previa" alt="Prévia do plano de fundo" hidden>
+            <div class="conversa-fundo-acoes">
+                <button id="fecharFundoConversa" type="button">Cancelar</button>
+                <button id="removerFundoConversa" type="button" hidden>Restaurar original</button>
+                <button id="aplicarFundoConversa" type="button" disabled>Aplicar foto</button>
+            </div>
+        </section>
+    </div>
+
     <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
     <script src="js/notificacoes-push.js"></script>
-    <script src="js/conversa.js?v=20261212-chat-menu-flash-2"></script>
+    <script src="js/conversa.js?v=20261212-chat-background-1"></script>
 </body>
 </html>
