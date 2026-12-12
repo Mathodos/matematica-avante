@@ -434,6 +434,34 @@
         return new Date(data).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     }
 
+    let ultimaMensagemEstavaVisivelAoFocar = false;
+    let ultimaMensagemReposicionadaNoTeclado = false;
+
+    campo.addEventListener("focus", function() {
+        const ultimaMensagem = lista.querySelector(".conversa-mensagem:last-of-type");
+        if (!ultimaMensagem || lista.hidden || formulario.hidden) {
+            ultimaMensagemEstavaVisivelAoFocar = false;
+            ultimaMensagemReposicionadaNoTeclado = false;
+            return;
+        }
+
+        const limiteLista = lista.getBoundingClientRect();
+        const limiteMensagem = ultimaMensagem.getBoundingClientRect();
+        ultimaMensagemEstavaVisivelAoFocar =
+            limiteMensagem.bottom > limiteLista.top &&
+            limiteMensagem.top < limiteLista.bottom;
+        ultimaMensagemReposicionadaNoTeclado = false;
+    });
+
+    function atualizarRecorteMensagens() {
+        const limiteMensagens = lista.getBoundingClientRect().bottom;
+        const topoFormulario = formulario.getBoundingClientRect().top;
+        const corte = Math.max(0, limiteMensagens - (topoFormulario - 5));
+
+        lista.style.setProperty("--teclado-corte", corte + "px");
+        lista.classList.add("teclado-aberto");
+    }
+
     function ajustarBarraAoTeclado() {
         const viewport = window.visualViewport;
         if (!viewport) return;
@@ -453,15 +481,32 @@
             if (!tecladoAberto) {
                 lista.classList.remove("teclado-aberto");
                 lista.style.removeProperty("--teclado-corte");
+                ultimaMensagemReposicionadaNoTeclado = false;
                 return;
             }
 
-            const limiteMensagens = lista.getBoundingClientRect().bottom;
-            const topoFormulario = formulario.getBoundingClientRect().top;
-            const corte = Math.max(0, limiteMensagens - (topoFormulario - 5));
+            if (
+                ultimaMensagemEstavaVisivelAoFocar &&
+                !ultimaMensagemReposicionadaNoTeclado
+            ) {
+                const ultimaMensagem = lista.querySelector(".conversa-mensagem:last-of-type");
 
-            lista.style.setProperty("--teclado-corte", corte + "px");
-            lista.classList.add("teclado-aberto");
+                if (ultimaMensagem) {
+                    const limiteMensagem = ultimaMensagem.getBoundingClientRect();
+                    const topoFormulario = formulario.getBoundingClientRect().top;
+                    const deslocamento = limiteMensagem.bottom - (topoFormulario - 6);
+
+                    if (deslocamento > 0) {
+                        lista.scrollTop += deslocamento;
+                    }
+                }
+
+                ultimaMensagemReposicionadaNoTeclado = true;
+                window.requestAnimationFrame(atualizarRecorteMensagens);
+                return;
+            }
+
+            atualizarRecorteMensagens();
         });
     }
 
