@@ -399,9 +399,6 @@
     background-size:cover;
     background-attachment:fixed;
 }
-.pagina-conversa.conversa-com-fundo-personalizado .conversa-cabecalho {
-    background:transparent;
-}
 .pagina-conversa.conversa-com-fundo-personalizado .conversa-mensagens {
     background:none;
     border-radius:14px;
