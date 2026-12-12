@@ -1,9 +1,13 @@
 (function () {
     const parametros = new URLSearchParams(window.location.search);
-    const username = (parametros.get("usuario") || "").trim().replace(/^@/, "").toLowerCase();
-    const contatoIdParam = (parametros.get("contato") || "").trim();
-    const contatoPorId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(contatoIdParam);
+    let username = (parametros.get("usuario") || "").trim().replace(/^@/, "").toLowerCase();
+    let contatoIdParam = (parametros.get("contato") || "").trim();
+    let contatoPorId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(contatoIdParam);
+    const modoPainelConversa = parametros.get("painel") === "1" && window.parent !== window;
+    let geracaoConversa = 0;
     const avatarContato = document.getElementById("avatarContato");
+    const linkVoltarChat = document.getElementById("linkVoltarChat");
+    const botaoVoltarLista = document.getElementById("botaoVoltarLista");
     const nomeContato = document.getElementById("nomeContato");
     const usernameContato = document.getElementById("usernameContato");
     const estado = document.getElementById("estadoConversa");
@@ -73,6 +77,9 @@
 
     async function executarAcaoBloqueio() {
         if (!contatoId || !botaoBloquearContato) return;
+        const geracaoAcao = geracaoConversa;
+        const contatoAcao = contatoId;
+        const canalAcao = canalMensagens;
         const desbloquear = bloqueadoPorMim;
         if (!desbloquear && contatoEhDev) {
             window.alert("Contas DEV não podem ser bloqueadas.");
@@ -87,19 +94,20 @@
         try {
             const { error } = await supabaseClient.rpc(
                 desbloquear ? "unblock_chat_user" : "block_chat_user",
-                { p_contact_id: contatoId }
+                { p_contact_id: contatoAcao }
             );
+            if (geracaoAcao !== geracaoConversa) return;
             if (error) throw error;
-
-            if (canalMensagens) {
-                await canalMensagens.send({
+            if (canalAcao) {
+                await canalAcao.send({
                     type: "broadcast",
                     event: "chat_block_changed",
-                    payload: { target_user_id: contatoId }
+                    payload: { target_user_id: contatoAcao }
                 });
             }
-            window.location.reload();
+            if (geracaoAcao === geracaoConversa) reiniciarConversaAtual();
         } catch (erro) {
+            if (geracaoAcao !== geracaoConversa) return;
             console.error("Erro ao alterar bloqueio da conversa:", erro);
             window.alert(erro.message || "Não foi possível alterar o bloqueio.");
             botaoBloquearContato.disabled = false;
@@ -203,15 +211,15 @@
         fecharFundoConversa?.focus();
     }
 
-    async function carregarFundoConversa() {
+    async function carregarFundoConversa(geracao = geracaoConversa) {
         if (!usuarioAtual || !conversaId) return;
         const { data, error } = await supabaseClient
             .from("user_settings")
             .select("chat_backgrounds")
             .eq("user_id", usuarioAtual.id)
             .maybeSingle();
+        if (geracao !== geracaoConversa) return;
         if (error) throw error;
-
         const preferencias = data?.chat_backgrounds || {};
         if (Object.prototype.hasOwnProperty.call(preferencias, CHAVE_FUNDO_GLOBAL)) {
             caminhoFundoConversa = typeof preferencias[CHAVE_FUNDO_GLOBAL] === "string"
@@ -223,6 +231,7 @@
                 ? preferencias[conversaId]
                 : null;
             if (caminhoFundoConversa) await salvarCaminhoFundoConversa(caminhoFundoConversa);
+            if (geracao !== geracaoConversa) return;
         }
         if (!caminhoFundoConversa) {
             aplicarUrlFundoConversa(null);
@@ -232,6 +241,7 @@
         const { data: urlData, error: urlError } = await supabaseClient.storage
             .from(CHAT_BACKGROUND_BUCKET)
             .createSignedUrl(caminhoFundoConversa, 3600);
+        if (geracao !== geracaoConversa) return;
         if (urlError) throw urlError;
         aplicarUrlFundoConversa(urlData.signedUrl);
     }
@@ -409,8 +419,9 @@
         botaoLimparChat.addEventListener("click", async function() {
             await new Promise(resolve => window.setTimeout(resolve, 220));
             fecharMenuOpcoesConversa();
-
-            if (!contatoId) {
+            const geracaoLimpeza = geracaoConversa;
+            const contatoLimpeza = contatoId;
+            if (!contatoLimpeza) {
                 window.alert("Não foi possível identificar esta conversa.");
                 return;
             }
@@ -423,17 +434,17 @@
             try {
                 const { error } = await supabaseClient.rpc(
                     "hide_all_chat_messages_for_me",
-                    { p_contact_id: contatoId }
+                    { p_contact_id: contatoLimpeza }
                 );
+                if (geracaoLimpeza !== geracaoConversa) return;
                 if (error) throw error;
-
-                await carregarMensagens();
-                window.alert("Toda a conversa foi limpa para você.");
+                await carregarMensagens(geracaoLimpeza);
+                if (geracaoLimpeza === geracaoConversa) window.alert("Toda a conversa foi limpa para você.");
             } catch (erro) {
                 console.error("Erro ao limpar conversa:", erro);
                 window.alert(erro.message || "Não foi possível limpar a conversa.");
             } finally {
-                botaoLimparChat.disabled = false;
+                if (geracaoLimpeza === geracaoConversa) botaoLimparChat.disabled = false;
             }
         });
     }
@@ -752,6 +763,7 @@
     }
 
     async function executarAcaoMensagem(mensagem, item, acao) {
+        const geracaoAcao = geracaoConversa;
         const botoes = item.querySelectorAll("button");
         botoes.forEach(botao => botao.disabled = true);
 
@@ -762,6 +774,7 @@
             p_message_id: mensagem.id
         });
 
+        if (geracaoAcao !== geracaoConversa) return;
         if (error) {
             console.error("Erro ao apagar mensagem:", error);
             botoes.forEach(botao => botao.disabled = false);
@@ -1095,24 +1108,28 @@
         atualizarIndicadorVisto();
         if (conversaEstavaNoFim) rolarParaFim();
     }
-    async function marcarConversaComoLida() {
-        if (!contatoId) return;
+    async function marcarConversaComoLida(geracao = geracaoConversa) {
+        const contatoAlvo = contatoId;
+        if (!contatoAlvo) return;
         const { error } = await supabaseClient.rpc("mark_conversation_read", {
-            p_contact_id: contatoId
+            p_contact_id: contatoAlvo
         });
+        if (geracao !== geracaoConversa) return;
         if (error) {
             console.error("Não foi possível marcar as mensagens como lidas:", error);
         }
     }
 
-    async function carregarUltimaLeituraContato() {
+    async function carregarUltimaLeituraContato(geracao = geracaoConversa) {
+        const conversaAlvo = conversaId;
+        const contatoAlvo = contatoId;
         const { data, error } = await supabaseClient
             .from("conversation_reads")
             .select("last_read_at")
-            .eq("conversation_id", conversaId)
-            .eq("user_id", contatoId)
+            .eq("conversation_id", conversaAlvo)
+            .eq("user_id", contatoAlvo)
             .maybeSingle();
-
+        if (geracao !== geracaoConversa) return;
         if (error) {
             console.error("Não foi possível carregar a confirmação de leitura:", error);
             return;
@@ -1122,12 +1139,13 @@
         atualizarIndicadorVisto();
     }
 
-    async function carregarMensagens() {
+    async function carregarMensagens(geracao = geracaoConversa) {
+        const contatoAlvo = contatoId;
         const { data, error } = await supabaseClient.rpc(
             "get_conversation_messages",
-            { p_contact_id: contatoId }
+            { p_contact_id: contatoAlvo }
         );
-
+        if (geracao !== geracaoConversa) return;
         if (error) throw error;
         lista.replaceChildren();
         mensagensRenderizadas.clear();
@@ -1140,13 +1158,14 @@
         rolarParaFim();
     }
 
-    async function iniciarConversa() {
+    async function iniciarConversa(geracao = geracaoConversa) {
         if (!contatoPorId && !/^[a-z0-9_]{3,20}$/.test(username)) {
             mostrarEstado("O endereço desta conversa é inválido.", true);
             return;
         }
 
         const { data: sessao, error: erroSessao } = await supabaseClient.auth.getUser();
+        if (geracao !== geracaoConversa) return;
         if (erroSessao || !sessao.user) throw new Error("Sua sessão expirou. Entre novamente.");
 
         usuarioAtual = sessao.user;
@@ -1156,7 +1175,7 @@
             .select("tipo_usuario")
             .eq("id", usuarioAtual.id)
             .single();
-
+        if (geracao !== geracaoConversa) return;
         if (erroPerfilAtual || !perfilAtual) {
             throw new Error("Não foi possível identificar as permissões da sua conta.");
         }
@@ -1169,6 +1188,7 @@
                 "get_chat_contact_profile",
                 { p_contact_id: contatoIdParam }
             );
+            if (geracao !== geracaoConversa) return;
             if (error) throw error;
             perfil = Array.isArray(data) ? data[0] : data;
         } else {
@@ -1176,15 +1196,15 @@
                 "get_public_profile",
                 { p_username: username }
             );
+            if (geracao !== geracaoConversa) return;
             if (error) throw error;
             perfil = Array.isArray(data) ? data[0] : data;
-
-            // Compatibilidade com links antigos de conversa que ainda usam ?usuario=.
             if (!perfil) {
                 const { data: contatoData, error: contatoError } = await supabaseClient.rpc(
                     "get_chat_contact_profile_by_username",
                     { p_username: username }
                 );
+                if (geracao !== geracaoConversa) return;
                 if (contatoError) throw contatoError;
                 perfil = Array.isArray(contatoData) ? contatoData[0] : contatoData;
             }
@@ -1200,13 +1220,16 @@
             "get_friend_conversation_id",
             { p_contact_id: contatoId }
         );
+        if (geracao !== geracaoConversa) return;
         if (conversaErro) throw conversaErro;
         if (!idConversa) throw new Error("A conversa não está disponível.");
         conversaId = idConversa;
 
         try {
-            await carregarFundoConversa();
+            await carregarFundoConversa(geracao);
+            if (geracao !== geracaoConversa) return;
         } catch (erroFundo) {
+            if (geracao !== geracaoConversa) return;
             console.error("Não foi possível carregar o plano de fundo salvo:", erroFundo);
             caminhoFundoConversa = null;
             aplicarUrlFundoConversa(null);
@@ -1216,6 +1239,7 @@
             "get_chat_block_status",
             { p_contact_id: contatoId }
         );
+        if (geracao !== geracaoConversa) return;
         if (erroStatusBloqueio) throw erroStatusBloqueio;
         const bloqueio = Array.isArray(statusBloqueio) ? statusBloqueio[0] : statusBloqueio;
         bloqueadoPorMim = Boolean(bloqueio?.blocked_by_me);
@@ -1226,8 +1250,8 @@
             "get_chat_conversation_read_only",
             { p_contact_id: contatoId }
         );
+        if (geracao !== geracaoConversa) return;
         if (erroLeituraRestrita) throw erroLeituraRestrita;
-
         somenteLeitura = Boolean(leituraRestrita);
         if (somenteLeitura) {
             campo.disabled = true;
@@ -1288,11 +1312,13 @@
         mensagensPendentes = [];
 
         await supabaseClient.realtime.setAuth();
+        if (geracao !== geracaoConversa) return;
         canalMensagens = supabaseClient
             .channel("conversation:" + conversaId, { config: { private: true } })
             .on("broadcast", {
                 event: "message_deleted"
             }, payload => {
+                if (geracao !== geracaoConversa) return;
                 const dados = payload.payload || payload;
                 if (dados.message_id) removerMensagemDaTela(dados.message_id);
             })
@@ -1300,9 +1326,8 @@
                 event: "chat_block_changed"
             }, payload => {
                 const dados = payload.payload || payload;
-                if (dados.target_user_id === usuarioAtual?.id) {
-                    window.location.reload();
-                }
+                if (geracao !== geracaoConversa) return;
+                if (dados.target_user_id === usuarioAtual?.id) reiniciarConversaAtual();
             })
             .on("postgres_changes", {
                 event: "INSERT",
@@ -1310,6 +1335,7 @@
                 table: "messages",
                 filter: "conversation_id=eq." + conversaId
             }, payload => {
+                if (geracao !== geracaoConversa) return;
                 if (carregandoHistorico) {
                     mensagensPendentes.push(payload.new);
                 } else {
@@ -1325,6 +1351,7 @@
                 table: "messages",
                 filter: "conversation_id=eq." + conversaId
             }, payload => {
+                if (geracao !== geracaoConversa) return;
                 if (payload.new.deleted_at) {
                     removerMensagemDaTela(payload.new.id);
                 }
@@ -1335,6 +1362,7 @@
                 table: "message_hidden",
                 filter: "user_id=eq." + usuarioAtual.id
             }, payload => {
+                if (geracao !== geracaoConversa) return;
                 removerMensagemDaTela(payload.new.message_id);
             })
             .on("postgres_changes", {
@@ -1343,6 +1371,7 @@
                 table: "conversation_reads",
                 filter: "conversation_id=eq." + conversaId
             }, payload => {
+                if (geracao !== geracaoConversa) return;
                 const registro = payload.new || payload.old;
                 if (registro && registro.user_id === contatoId && payload.eventType !== "DELETE") {
                     ultimoVistoEm = registro.last_read_at;
@@ -1355,10 +1384,12 @@
                 }
             });
 
-        await carregarMensagens();
-        await marcarConversaComoLida();
-        await carregarUltimaLeituraContato();
-        // Atualiza o texto com frequência para acompanhar a mudança de minuto.
+        await carregarMensagens(geracao);
+        if (geracao !== geracaoConversa) return;
+        await marcarConversaComoLida(geracao);
+        if (geracao !== geracaoConversa) return;
+        await carregarUltimaLeituraContato(geracao);
+        if (geracao !== geracaoConversa) return;
         intervaloRecibo = window.setInterval(atualizarIndicadorVisto, 15000);
         carregandoHistorico = false;
         const recebeuDuranteCarregamento = mensagensPendentes.some(
@@ -1366,9 +1397,88 @@
         );
         mensagensPendentes.forEach(renderizarMensagem);
         mensagensPendentes = [];
-        if (recebeuDuranteCarregamento) {
-            await marcarConversaComoLida();
-        }
+        if (recebeuDuranteCarregamento) await marcarConversaComoLida(geracao);
+    }
+
+    function limparEstadoConversa() {
+        if (canalMensagens && supabaseClient) { supabaseClient.removeChannel(canalMensagens); canalMensagens = null; }
+        if (intervaloRecibo) { window.clearInterval(intervaloRecibo); intervaloRecibo = null; }
+        if (document.activeElement === campo) campo.blur();
+        if (frameAjusteTeclado !== null) window.cancelAnimationFrame(frameAjusteTeclado);
+        frameAjusteTeclado = null;
+        document.documentElement.style.setProperty("--teclado-inset", "0px");
+        lista.classList.remove("teclado-aberto");
+        lista.style.removeProperty("--teclado-corte");
+        lista.style.paddingBottom = "";
+        conversaEstavaNoFimAoFocar = false;
+        ajustePosicaoTecladoRealizado = false;
+        aguardandoEstabilizacaoTeclado = false;
+        campoMensagemEmFoco = false;
+        tecladoFoiDetectado = false;
+        alturaViewportAntesDoTeclado = null;
+        alturaLayoutAntesDoTeclado = null;
+        if (modalFundoConversa) modalFundoConversa.hidden = true;
+        if (urlPreviaFundoTemporaria) URL.revokeObjectURL(urlPreviaFundoTemporaria);
+        urlPreviaFundoTemporaria = null;
+        if (previaFundoConversa) { previaFundoConversa.removeAttribute("src"); previaFundoConversa.hidden = true; }
+        if (arquivoFundoConversa) arquivoFundoConversa.value = "";
+        if (aplicarFundoConversa) { aplicarFundoConversa.disabled = true; aplicarFundoConversa.textContent = "Aplicar foto"; }
+        fecharMenuOpcoesConversa();
+        aplicarUrlFundoConversa(null);
+        caminhoFundoConversa = null;
+        urlFundoConversa = null;
+        mensagensRenderizadas.clear();
+        mensagensOcultasPendentes.clear();
+        mensagensPorId.clear();
+        mensagensPendentes = [];
+        carregandoHistorico = false;
+        ultimoVistoEm = null;
+        usuarioAtual = null;
+        usuarioAtualEhDev = false;
+        conversaId = null;
+        contatoId = null;
+        somenteLeitura = false;
+        contatoBloqueouUsuario = false;
+        bloqueadoPorMim = false;
+        contatoEhDev = false;
+        nomeContato.textContent = "Carregando...";
+        nomeContato.classList.remove("sem-perfil");
+        nomeContato.removeAttribute("href");
+        usernameContato.textContent = "";
+        usernameContato.hidden = true;
+        const iconePadrao = document.createElement("i");
+        iconePadrao.setAttribute("data-lucide", "user-round");
+        avatarContato.replaceChildren(iconePadrao);
+        campo.value = "";
+        campo.disabled = false;
+        campo.placeholder = "Digite uma mensagem...";
+        campo.setAttribute("aria-label", "Digite uma mensagem");
+        botaoEnviar.disabled = false;
+        lista.replaceChildren();
+        mostrarEstado("Carregando conversa...");
+        atualizarMenuBloqueio();
+    }
+
+    function iniciarNovaConversa(dados) {
+        const novoContatoId = String(dados?.contatoId || "").trim();
+        const novoUsername = String(dados?.username || "").trim().replace(/^@/, "").toLowerCase();
+        const idValido = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(novoContatoId);
+        if (!idValido && !/^[a-z0-9_]{3,20}$/.test(novoUsername)) { mostrarEstado("O contato selecionado é inválido.", true); return; }
+        geracaoConversa++;
+        const geracao = geracaoConversa;
+        limparEstadoConversa();
+        contatoIdParam = idValido ? novoContatoId : "";
+        contatoPorId = idValido;
+        username = idValido ? "" : novoUsername;
+        iniciarConversa(geracao).catch(function(erro) {
+            if (geracao !== geracaoConversa) return;
+            console.error("Erro ao abrir conversa:", erro);
+            mostrarEstado(erro.message || "Não foi possível abrir esta conversa.", true);
+        });
+    }
+
+    function reiniciarConversaAtual() {
+        if (contatoId) iniciarNovaConversa({ contatoId });
     }
 
     // Evita que o toque no botão tire o foco do campo antes do clique.
@@ -1383,14 +1493,15 @@
         event.preventDefault();
         const body = campo.value.trim();
         if (!body || !conversaId || !usuarioAtual || botaoEnviar.disabled) return;
-
+        const geracaoEnvio = geracaoConversa;
+        const contatoEnvio = contatoId;
         botaoEnviar.disabled = true;
         try {
             const { data: messageId, error } = await supabaseClient.rpc("send_chat_message", {
-                p_contact_id: contatoId,
+                p_contact_id: contatoEnvio,
                 p_body: body
             });
-
+            if (geracaoEnvio !== geracaoConversa) return;
             if (error) {
                 console.error("Erro ao enviar mensagem:", error);
                 mostrarEstado(
@@ -1412,7 +1523,7 @@
             console.error("Falha de comunicação ao enviar mensagem:", erro);
             mostrarEstado("Não foi possível enviar a mensagem. Verifique sua conexão e tente novamente.", true);
         } finally {
-            if (!somenteLeitura) botaoEnviar.disabled = false;
+            if (geracaoEnvio === geracaoConversa && !somenteLeitura) botaoEnviar.disabled = false;
         }
     });
 
@@ -1425,11 +1536,28 @@
         mostrarEstado("Não foi possível conectar ao serviço de mensagens.", true);
         return;
     }
-
-    iniciarConversa().catch(function (erro) {
-        console.error("Erro ao abrir conversa:", erro);
-        mostrarEstado(erro.message || "Não foi possível abrir esta conversa.", true);
-    });
-
+    if (modoPainelConversa) {
+        document.body.classList.add("conversa-em-painel");
+        if (linkVoltarChat) linkVoltarChat.hidden = true;
+        if (botaoVoltarLista) {
+            botaoVoltarLista.hidden = false;
+            botaoVoltarLista.addEventListener("click", function() {
+                window.parent.postMessage({ tipo: "ma:voltar-lista" }, window.location.origin);
+            });
+        }
+        window.addEventListener("message", function(event) {
+            if (event.origin !== window.location.origin || event.source !== window.parent) return;
+            if (event.data?.tipo === "ma:abrir-conversa") iniciarNovaConversa(event.data);
+        });
+        mostrarEstado("Selecione uma conversa na lista.");
+    } else {
+        geracaoConversa++;
+        const geracao = geracaoConversa;
+        iniciarConversa(geracao).catch(function(erro) {
+            if (geracao !== geracaoConversa) return;
+            console.error("Erro ao abrir conversa:", erro);
+            mostrarEstado(erro.message || "Não foi possível abrir esta conversa.", true);
+        });
+    }
     if (window.lucide) atualizarIcones();
 })();
