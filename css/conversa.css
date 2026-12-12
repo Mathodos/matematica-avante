@@ -485,3 +485,9 @@
     .conversa-fundo-acoes { justify-content:stretch; }
     .conversa-fundo-acoes button { flex:1 1 auto; }
 }
+
+
+/* Recorta mensagens que ficariam atrás da caixa enquanto o teclado está aberto. */
+.conversa-mensagens.teclado-aberto {
+    clip-path:inset(0 0 var(--teclado-corte, 0px) 0);
+}
