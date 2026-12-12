@@ -29,6 +29,9 @@
             frameConversaPronto = true;
             if (contatoPendenteConversa) enviarContatoAoPainel(contatoPendenteConversa);
         });
+        if (frameConversa.contentDocument?.readyState === "complete") {
+            frameConversaPronto = true;
+        }
         window.addEventListener("message", function(event) {
             if (event.origin !== window.location.origin || event.source !== frameConversa.contentWindow) return;
             if (event.data?.tipo === "ma:voltar-lista") {
@@ -392,6 +395,7 @@
                 : "conversa.html?usuario=" + encodeURIComponent(usernameContato);
             return;
         }
+        if (painel && painel.classList.contains("aberto")) fecharPainel();
         conversaSelecionadaId = idContato || ("@" + usernameContato);
         document.querySelectorAll(".chat-conversa-item").forEach(item => {
             item.classList.toggle("ativa", item.dataset.contactId === String(idContato || ""));
