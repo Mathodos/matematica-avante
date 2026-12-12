@@ -434,6 +434,34 @@
         return new Date(data).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     }
 
+    function obterChaveDataMensagem(data) {
+        const dataMensagem = new Date(data);
+        if (Number.isNaN(dataMensagem.getTime())) return null;
+        return [
+            dataMensagem.getFullYear(),
+            String(dataMensagem.getMonth() + 1).padStart(2, "0"),
+            String(dataMensagem.getDate()).padStart(2, "0")
+        ].join("-");
+    }
+
+    function formatarMarcadorDataMensagem(data) {
+        const dataMensagem = new Date(data);
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        const ontem = new Date(hoje);
+        ontem.setDate(ontem.getDate() - 1);
+
+        const diaMensagem = new Date(dataMensagem);
+        diaMensagem.setHours(0, 0, 0, 0);
+
+        if (diaMensagem.getTime() === hoje.getTime()) return "Hoje";
+        if (diaMensagem.getTime() === ontem.getTime()) return "Ontem";
+
+        const opcoes = { day: "numeric", month: "long" };
+        if (dataMensagem.getFullYear() !== hoje.getFullYear()) opcoes.year = "numeric";
+        return dataMensagem.toLocaleDateString("pt-BR", opcoes);
+    }
+
     let conversaEstavaNoFimAoFocar = false;
     let ajustePosicaoTecladoRealizado = false;
     let aguardandoEstabilizacaoTeclado = false;
@@ -703,7 +731,12 @@
     function removerMensagemDaTela(id) {
         mensagensOcultasPendentes.add(id);
         const item = lista.querySelector('[data-message-id="' + id + '"]');
+        const chaveData = item ? item.dataset.dateKey : null;
         if (item) item.remove();
+        if (chaveData && !lista.querySelector('.conversa-mensagem[data-date-key="' + chaveData + '"]')) {
+            const marcadorData = lista.querySelector('.conversa-separador-data[data-date-key="' + chaveData + '"]');
+            if (marcadorData) marcadorData.remove();
+        }
         mensagensRenderizadas.delete(id);
         mensagensPorId.delete(id);
         atualizarEstadoVazio();
@@ -1031,8 +1064,25 @@
 
             item.append(texto, horario, botaoAcoes, menu);
         }
+        const chaveData = obterChaveDataMensagem(mensagem.created_at);
+        item.dataset.dateKey = chaveData || "";
+
         const distanciaAteOFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
         const conversaEstavaNoFim = !lista.hidden && distanciaAteOFim <= 80;
+        const mensagensAnteriores = lista.querySelectorAll(".conversa-mensagem");
+        const ultimaMensagem = mensagensAnteriores[mensagensAnteriores.length - 1];
+        const ultimaChaveData = ultimaMensagem ? ultimaMensagem.dataset.dateKey : null;
+
+        if (chaveData && chaveData !== ultimaChaveData) {
+            const marcadorData = document.createElement("div");
+            marcadorData.className = "conversa-separador-data";
+            marcadorData.dataset.dateKey = chaveData;
+            const textoData = document.createElement("span");
+            textoData.textContent = formatarMarcadorDataMensagem(mensagem.created_at);
+            marcadorData.appendChild(textoData);
+            lista.appendChild(marcadorData);
+        }
+
         lista.appendChild(item);
         atualizarIndicadorVisto();
         if (conversaEstavaNoFim) rolarParaFim();
