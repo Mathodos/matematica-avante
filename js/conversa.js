@@ -496,7 +496,7 @@
                     const topoFormulario = formulario.getBoundingClientRect().top;
                     const deslocamento = limiteMensagem.bottom - (topoFormulario - 6);
 
-                    if (deslocamento > 0) {
+                    if (Math.abs(deslocamento) > 1) {
                         lista.scrollTop += deslocamento;
                     }
                 }
