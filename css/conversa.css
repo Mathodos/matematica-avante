@@ -389,3 +389,92 @@
         background:transparent;
     }
 }
+
+
+/* Personalização individual do plano de fundo da conversa. */
+.conversa-mensagens {
+    background-color:transparent;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:cover;
+    border-radius:14px;
+}
+.conversa-fundo-modal {
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(8,18,38,.62);
+}
+.conversa-fundo-modal[hidden] { display:none; }
+.conversa-fundo-dialogo {
+    width:min(430px,100%);
+    max-height:min(90dvh,680px);
+    overflow:auto;
+    padding:22px;
+    border:1px solid #dce4f0;
+    border-radius:18px;
+    background:#fff;
+    color:#1e293b;
+    box-shadow:0 18px 55px rgba(0,0,0,.28);
+}
+.conversa-fundo-dialogo h2 { margin:0 0 8px; font-size:19px; }
+.conversa-fundo-dialogo p { margin:0 0 18px; color:#64748b; font-size:13px; line-height:1.5; }
+.conversa-fundo-escolher {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:9px 14px;
+    border:1px dashed #8aa6d8;
+    border-radius:10px;
+    background:#f4f7fc;
+    color:#1e3a8a;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+}
+.conversa-fundo-escolher input { position:absolute; width:1px; height:1px; opacity:0; }
+.conversa-fundo-previa {
+    display:block;
+    width:100%;
+    max-height:260px;
+    margin-top:14px;
+    border-radius:10px;
+    object-fit:cover;
+    background:#e8edf4;
+}
+.conversa-fundo-acoes {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:18px;
+}
+.conversa-fundo-acoes button {
+    min-height:39px;
+    padding:8px 12px;
+    border:1px solid #d5deeb;
+    border-radius:9px;
+    background:#f8fafc;
+    color:#334155;
+    font:inherit;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+.conversa-fundo-acoes #aplicarFundoConversa { border-color:#1e3a8a; background:#1e3a8a; color:#fff; }
+.conversa-fundo-acoes button:disabled { opacity:.5; cursor:wait; }
+.modo-escuro .conversa-fundo-dialogo { border-color:#365985; background:#13294b; color:#e2e8f0; }
+.modo-escuro .conversa-fundo-dialogo p { color:#b7c7dd; }
+.modo-escuro .conversa-fundo-escolher { border-color:#5276a8; background:#1b3b68; color:#dbeafe; }
+.modo-escuro .conversa-fundo-acoes button { border-color:#365985; background:#1b3b68; color:#e2e8f0; }
+.modo-escuro .conversa-fundo-acoes #aplicarFundoConversa { border-color:#4169e1; background:#4169e1; color:#fff; }
+@media(max-width:420px) {
+    .conversa-fundo-dialogo { padding:18px; }
+    .conversa-fundo-acoes { justify-content:stretch; }
+    .conversa-fundo-acoes button { flex:1 1 auto; }
+}
