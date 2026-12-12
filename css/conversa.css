@@ -317,7 +317,10 @@
 .conversa-menu-cabecalho button:active,
 header .conversa-menu-cabecalho button:hover,
 header .conversa-menu-cabecalho button:active { transform:none !important; animation:none !important; box-shadow:none !important; }
-.conversa-menu-cabecalho button:hover { background:#edf3fa; }
+.conversa-menu-cabecalho button:not(:hover):not(:active) { background:transparent !important; }
+.conversa-menu-cabecalho button:hover,
+.conversa-menu-cabecalho button:active { background:#edf3fa !important; }
+.conversa-menu-cabecalho button:focus:not(:focus-visible) { background:transparent !important; }
 
 .conversa-menu-cabecalho button:disabled { opacity:.55; cursor:wait; }
 .conversa-menu-cabecalho button svg { width:17px; height:17px; flex:0 0 17px; }
