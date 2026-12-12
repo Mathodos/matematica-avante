@@ -8,7 +8,7 @@
     <title>Chat - Matemática Avante</title>
 
     <link rel="stylesheet" href="css/style.css?v=20261206-no-favorites-2">
-    <link rel="stylesheet" href="css/chat.css?v=20261206-no-favorites-2">
+    <link rel="stylesheet" href="css/chat.css?v=20261212-chat-split-1">
 
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
@@ -40,7 +40,9 @@
         </button>
     </header>
 
-    <main class="chat-container">
+    <main class="chat-layout">
+        <section class="chat-lista-painel-layout" aria-label="Lista de conversas">
+            <div class="chat-container">
 
         <section class="chat-pesquisa" aria-label="Pesquisar pessoas">
             <form id="formPesquisaChat" class="campo-pesquisa-chat">
@@ -83,6 +85,16 @@
             <div id="listaConversas" class="chat-lista-itens" hidden></div>
         </section>
 
+            </div>
+        </section>
+        <section class="chat-conversa-painel" aria-label="Conversa selecionada">
+            <div id="estadoInicialConversa" class="chat-conversa-inicial">
+                <i data-lucide="messages-square" aria-hidden="true"></i>
+                <h2>Suas mensagens</h2>
+                <p>Selecione uma conversa para visualizar suas mensagens.</p>
+            </div>
+            <iframe id="frameConversa" src="conversa.html?painel=1" title="Conversa selecionada" hidden></iframe>
+        </section>
     </main>
 
     <div id="fundoPainelChat" class="chat-fundo-painel"></div>
@@ -149,7 +161,7 @@
 
     <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
     <script src="js/notificacoes-push.js"></script>
-    <script src="js/chat.js?v=20261211-chat-block-final"></script>
+    <script src="js/chat.js?v=20261212-chat-split-1"></script>
 </body>
 
 </html>
