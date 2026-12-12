@@ -546,7 +546,13 @@
                             (paddingInferiorOriginalMensagens + espacoAdicional) + "px";
 
                         requestAnimationFrame(function() {
-                            lista.scrollTop = lista.scrollHeight;
+                            const reduzirMovimento = window.matchMedia &&
+                                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+                            lista.scrollTo({
+                                top: lista.scrollHeight,
+                                behavior: reduzirMovimento ? "auto" : "smooth"
+                            });
                             ajustePosicaoTecladoRealizado = true;
                         });
                     }
