@@ -30,17 +30,8 @@
             <div id="menuOpcoesConversa" class="conversa-menu-cabecalho" hidden>
                 <div id="menuOpcoesTrilho" class="conversa-menu-trilho">
                     <div class="conversa-menu-painel">
-                        <button id="botaoLimparChat" type="button">
-                            <i data-lucide="message-square-x"></i>
-                            <span>Limpar chat</span>
-                        </button>
-                        <button id="botaoBloquearContato" class="conversa-opcao-perigosa" type="button">
-                            <i data-lucide="ban"></i>
-                            <span>Bloquear usuário</span>
-                        </button>
-                        <button type="button" class="conversa-opcao-inativa conversa-opcao-perigosa">
-                            <i data-lucide="flag"></i>
-                            <span>Denunciar</span>
+                        <button id="botaoPlanoDeFundo" type="button" class="conversa-opcao-inativa">
+                            <span>Plano de fundo</span>
                         </button>
                         <button id="botaoMaisConversa" type="button" class="conversa-opcao-divisoria" aria-label="Mais opções" aria-expanded="false">
                             <span>Mais</span>
@@ -53,8 +44,17 @@
                             <span>Voltar</span>
                         </button>
                         <div class="conversa-submenu-divisoria" role="separator" aria-hidden="true"></div>
-                        <button id="botaoPlanoDeFundo" type="button" class="conversa-opcao-inativa">
-                            <span>Plano de fundo</span>
+                        <button type="button" class="conversa-opcao-inativa conversa-opcao-perigosa">
+                            <i data-lucide="flag"></i>
+                            <span>Denunciar</span>
+                        </button>
+                        <button id="botaoBloquearContato" class="conversa-opcao-perigosa" type="button">
+                            <i data-lucide="ban"></i>
+                            <span>Bloquear usuário</span>
+                        </button>
+                        <button id="botaoLimparChat" type="button">
+                            <i data-lucide="message-square-x"></i>
+                            <span>Limpar chat</span>
                         </button>
                     </div>
                 </div>
