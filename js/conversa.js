@@ -108,7 +108,7 @@
         menuOpcoesConversa.addEventListener("pointerdown", function(event) {
             if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
             const botao = event.target.closest("button");
-            if (!botao || botao.disabled || botao.classList.contains("conversa-opcao-inativa")) return;
+            if (!botao || botao.disabled) return;
             botao.classList.remove("toque-destaque");
             void botao.offsetWidth;
             botao.classList.add("toque-destaque");
@@ -153,12 +153,15 @@
     }
     if (botaoBloquearContato) {
         botaoBloquearContato.addEventListener("click", function() {
-            fecharMenuOpcoesConversa();
-            executarAcaoBloqueio();
+            window.setTimeout(function() {
+                fecharMenuOpcoesConversa();
+                executarAcaoBloqueio();
+            }, 220);
         });
     }
     if (botaoLimparChat) {
         botaoLimparChat.addEventListener("click", async function() {
+            await new Promise(resolve => window.setTimeout(resolve, 220));
             fecharMenuOpcoesConversa();
 
             if (!contatoId) {
