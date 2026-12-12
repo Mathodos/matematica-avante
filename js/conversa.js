@@ -417,10 +417,11 @@
     }
     if (botaoLimparChat) {
         botaoLimparChat.addEventListener("click", async function() {
-            await new Promise(resolve => window.setTimeout(resolve, 220));
-            fecharMenuOpcoesConversa();
             const geracaoLimpeza = geracaoConversa;
             const contatoLimpeza = contatoId;
+            await new Promise(resolve => window.setTimeout(resolve, 220));
+            if (geracaoLimpeza !== geracaoConversa) return;
+            fecharMenuOpcoesConversa();
             if (!contatoLimpeza) {
                 window.alert("Não foi possível identificar esta conversa.");
                 return;
@@ -441,6 +442,7 @@
                 await carregarMensagens(geracaoLimpeza);
                 if (geracaoLimpeza === geracaoConversa) window.alert("Toda a conversa foi limpa para você.");
             } catch (erro) {
+                if (geracaoLimpeza !== geracaoConversa) return;
                 console.error("Erro ao limpar conversa:", erro);
                 window.alert(erro.message || "Não foi possível limpar a conversa.");
             } finally {
@@ -1454,6 +1456,8 @@
         campo.placeholder = "Digite uma mensagem...";
         campo.setAttribute("aria-label", "Digite uma mensagem");
         botaoEnviar.disabled = false;
+        if (botaoBloquearContato) botaoBloquearContato.disabled = false;
+        if (botaoLimparChat) botaoLimparChat.disabled = false;
         lista.replaceChildren();
         mostrarEstado("Carregando conversa...");
         atualizarMenuBloqueio();
@@ -1520,6 +1524,7 @@
                 window.maPushNotifications.enviarEvento("message", { message_id: messageId });
             }
         } catch (erro) {
+            if (geracaoEnvio !== geracaoConversa) return;
             console.error("Falha de comunicação ao enviar mensagem:", erro);
             mostrarEstado("Não foi possível enviar a mensagem. Verifique sua conexão e tente novamente.", true);
         } finally {
