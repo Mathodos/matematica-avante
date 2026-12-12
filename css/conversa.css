@@ -10,7 +10,7 @@
 .conversa-mensagem { max-width:min(78%,560px); padding:11px 14px 8px; border-radius:17px; overflow-wrap:anywhere; white-space:pre-wrap; line-height:1.45; font-size:14px; }
 .conversa-mensagem.recebida { align-self:flex-start; background:#fff; color:#1e293b; border:1px solid #e1e8f2; border-bottom-left-radius:5px; }
 .conversa-mensagem.enviada { align-self:flex-end; background:#dceeff; color:#193b60; border-bottom-right-radius:5px; }
-.conversa-horario { display:block; margin-top:2px; text-align:right; font-size:10px; opacity:.68; }
+.conversa-horario { display:block; margin-top:5px; text-align:right; font-size:10px; opacity:.68; }
 .conversa-formulario {
     position:fixed;
     left:50%;
