@@ -489,6 +489,16 @@
         conversaEstavaNoFimAoFocar = false;
     });
 
+    // Enter envia a mensagem; Shift + Enter continua inserindo uma quebra de linha.
+    campo.addEventListener("keydown", function(event) {
+        if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+
+        event.preventDefault();
+        if (!botaoEnviar.disabled && typeof formulario.requestSubmit === "function") {
+            formulario.requestSubmit(botaoEnviar);
+        }
+    });
+
     function ajustarPosicaoConversaComTeclado() {
         if (aguardandoEstabilizacaoTeclado || ajustePosicaoTecladoRealizado ||
             !conversaEstavaNoFimAoFocar) return;
