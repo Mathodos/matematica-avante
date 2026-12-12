@@ -7,6 +7,7 @@
     const nomeContato = document.getElementById("nomeContato");
     const usernameContato = document.getElementById("usernameContato");
     const estado = document.getElementById("estadoConversa");
+    const containerConversa = document.querySelector(".conversa-container");
     const lista = document.getElementById("listaMensagens");
     const formulario = document.getElementById("formMensagem");
     const campo = document.getElementById("campoMensagem");
@@ -228,8 +229,12 @@
 
     function aplicarUrlFundoConversa(url) {
         urlFundoConversa = url;
-        document.body.style.backgroundImage = url ? 'url("' + url.replace(/["\\\\]/g, "") + '")' : "none";
-        document.body.classList.toggle("conversa-com-fundo-personalizado", Boolean(url));
+        if (containerConversa) {
+            containerConversa.style.backgroundImage = url ? 'url("' + url.replace(/["\\\\]/g, "") + '")' : "none";
+            containerConversa.classList.toggle("conversa-com-fundo-personalizado", Boolean(url));
+        }
+        document.body.style.backgroundImage = "none";
+        document.body.classList.remove("conversa-com-fundo-personalizado");
         lista.style.backgroundImage = "none";
         lista.classList.remove("conversa-com-fundo-personalizado");
     }
