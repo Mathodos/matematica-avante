@@ -434,6 +434,21 @@
         return new Date(data).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     }
 
+    let ultimaMensagemEstavaVisivelAoFocar = false;
+    let ajusteUltimaMensagemRealizado = false;
+
+    campo.addEventListener("focus", function() {
+        const mensagens = lista.querySelectorAll(".conversa-mensagem");
+        const ultimaMensagem = mensagens[mensagens.length - 1];
+        const areaVisivel = lista.getBoundingClientRect();
+
+        ultimaMensagemEstavaVisivelAoFocar = Boolean(ultimaMensagem && !lista.hidden && (
+            ultimaMensagem.getBoundingClientRect().bottom > areaVisivel.top &&
+            ultimaMensagem.getBoundingClientRect().top < areaVisivel.bottom
+        ));
+        ajusteUltimaMensagemRealizado = false;
+    });
+
     function ajustarBarraAoTeclado() {
         const viewport = window.visualViewport;
         if (!viewport) return;
@@ -453,11 +468,29 @@
             if (!tecladoAberto) {
                 lista.classList.remove("teclado-aberto");
                 lista.style.removeProperty("--teclado-corte");
+                ajusteUltimaMensagemRealizado = false;
                 return;
             }
 
-            const limiteMensagens = lista.getBoundingClientRect().bottom;
             const topoFormulario = formulario.getBoundingClientRect().top;
+
+            if (ultimaMensagemEstavaVisivelAoFocar && !ajusteUltimaMensagemRealizado) {
+                const mensagens = lista.querySelectorAll(".conversa-mensagem");
+                const ultimaMensagem = mensagens[mensagens.length - 1];
+
+                if (ultimaMensagem) {
+                    const fimUltimaMensagem = ultimaMensagem.getBoundingClientRect().bottom;
+                    const deslocamento = fimUltimaMensagem - (topoFormulario - 6);
+
+                    if (Math.abs(deslocamento) > 1) {
+                        lista.scrollTop += deslocamento;
+                    }
+                }
+
+                ajusteUltimaMensagemRealizado = true;
+            }
+
+            const limiteMensagens = lista.getBoundingClientRect().bottom;
             const corte = Math.max(0, limiteMensagens - (topoFormulario - 5));
 
             lista.style.setProperty("--teclado-corte", corte + "px");
