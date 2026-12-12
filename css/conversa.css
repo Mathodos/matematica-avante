@@ -361,3 +361,31 @@
     .conversa-menu-cabecalho button,
     .conversa-opcoes-botao { transition:none; animation:none; }
 }
+
+/* Destaque breve ao tocar no menu em dispositivos touch. */
+@keyframes conversa-menu-toque {
+    0%, 100% { background-color:transparent; }
+    22% { background-color:var(--menu-toque-bg, #edf3fa); }
+}
+.conversa-menu-cabecalho button.toque-destaque {
+    animation:conversa-menu-toque 220ms ease-out;
+}
+.conversa-menu-cabecalho button.conversa-opcao-perigosa {
+    --menu-toque-bg:#fff1f0;
+}
+.modo-escuro .conversa-menu-cabecalho {
+    --menu-toque-bg:#214d78;
+}
+.modo-escuro .conversa-menu-cabecalho button.conversa-opcao-perigosa {
+    --menu-toque-bg:#3b2435;
+}
+@media (hover:none), (pointer:coarse) {
+    .conversa-menu-cabecalho button:hover,
+    .modo-escuro .conversa-menu-cabecalho button:hover {
+        background:transparent !important;
+    }
+    .conversa-menu-cabecalho button.conversa-opcao-perigosa:hover,
+    .modo-escuro .conversa-menu-cabecalho button.conversa-opcao-perigosa:hover {
+        background:transparent !important;
+    }
+}
