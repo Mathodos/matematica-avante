@@ -424,7 +424,7 @@
 }
 .conversa-container.conversa-com-fundo-personalizado .conversa-mensagens {
     background:none;
-    border-radius:14px;
+    border-radius:0;
 }
 .conversa-fundo-modal {
     position:fixed;
