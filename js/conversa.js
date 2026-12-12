@@ -434,21 +434,15 @@
         return new Date(data).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     }
 
-    let ultimaMensagemEstavaVisivelAoFocar = false;
-    let ajusteUltimaMensagemRealizado = false;
+    let conversaEstavaNoFimAoFocar = false;
+    let ajustePosicaoTecladoRealizado = false;
     let aguardandoEstabilizacaoTeclado = false;
     let frameAjusteTeclado = null;
 
     campo.addEventListener("focus", function() {
-        const mensagens = lista.querySelectorAll(".conversa-mensagem");
-        const ultimaMensagem = mensagens[mensagens.length - 1];
-        const areaVisivel = lista.getBoundingClientRect();
-
-        ultimaMensagemEstavaVisivelAoFocar = Boolean(ultimaMensagem && !lista.hidden && (
-            ultimaMensagem.getBoundingClientRect().bottom > areaVisivel.top &&
-            ultimaMensagem.getBoundingClientRect().top < areaVisivel.bottom
-        ));
-        ajusteUltimaMensagemRealizado = false;
+        const distanciaAteOFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
+        conversaEstavaNoFimAoFocar = !lista.hidden && distanciaAteOFim <= 80;
+        ajustePosicaoTecladoRealizado = false;
         aguardandoEstabilizacaoTeclado = false;
         if (frameAjusteTeclado !== null) {
             window.cancelAnimationFrame(frameAjusteTeclado);
@@ -456,9 +450,9 @@
         }
     });
 
-    function alinharUltimaMensagemComTeclado() {
-        if (aguardandoEstabilizacaoTeclado || ajusteUltimaMensagemRealizado ||
-            !ultimaMensagemEstavaVisivelAoFocar) return;
+    function ajustarPosicaoConversaComTeclado() {
+        if (aguardandoEstabilizacaoTeclado || ajustePosicaoTecladoRealizado ||
+            !conversaEstavaNoFimAoFocar) return;
 
         aguardandoEstabilizacaoTeclado = true;
         let alturaAnterior = null;
@@ -490,19 +484,10 @@
                 aguardandoEstabilizacaoTeclado = false;
                 frameAjusteTeclado = null;
 
-                const mensagens = lista.querySelectorAll(".conversa-mensagem");
-                const ultimaMensagem = mensagens[mensagens.length - 1];
-
-                if (ultimaMensagem && !formulario.hidden && !lista.hidden) {
-                    // A referência é a posição final da caixa com o teclado aberto.
-                    const topoFormulario = formulario.getBoundingClientRect().top;
-                    const fimUltimaMensagem = ultimaMensagem.getBoundingClientRect().bottom;
-                    const deslocamento = fimUltimaMensagem - (topoFormulario - 6);
-
-                    if (Math.abs(deslocamento) > 1) {
-                        lista.scrollTop += deslocamento;
-                    }
-                    ajusteUltimaMensagemRealizado = true;
+                // Só acompanha o fim se a conversa já estava no fim antes do teclado abrir.
+                if (!formulario.hidden && !lista.hidden) {
+                    lista.scrollTop = lista.scrollHeight;
+                    ajustePosicaoTecladoRealizado = true;
                 }
 
                 ajustarBarraAoTeclado();
@@ -539,11 +524,12 @@
                 }
                 lista.classList.remove("teclado-aberto");
                 lista.style.removeProperty("--teclado-corte");
-                ajusteUltimaMensagemRealizado = false;
+                ajustePosicaoTecladoRealizado = false;
+                conversaEstavaNoFimAoFocar = false;
                 return;
             }
 
-            alinharUltimaMensagemComTeclado();
+            ajustarPosicaoConversaComTeclado();
 
             const topoFormulario = formulario.getBoundingClientRect().top;
             const limiteMensagens = lista.getBoundingClientRect().bottom;
@@ -972,9 +958,11 @@
 
             item.append(texto, horario, botaoAcoes, menu);
         }
+        const distanciaAteOFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
+        const conversaEstavaNoFim = !lista.hidden && distanciaAteOFim <= 80;
         lista.appendChild(item);
         atualizarIndicadorVisto();
-        rolarParaFim();
+        if (conversaEstavaNoFim) rolarParaFim();
     }
     async function marcarConversaComoLida() {
         if (!contatoId) return;
