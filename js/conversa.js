@@ -104,6 +104,23 @@
         mostrarPainelPrincipalMenu();
     }
 
+    if (menuOpcoesConversa) {
+        menuOpcoesConversa.addEventListener("pointerdown", function(event) {
+            if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+            const botao = event.target.closest("button");
+            if (!botao || botao.disabled || botao.classList.contains("conversa-opcao-inativa")) return;
+            botao.classList.remove("toque-destaque");
+            void botao.offsetWidth;
+            botao.classList.add("toque-destaque");
+        });
+
+        menuOpcoesConversa.addEventListener("animationend", function(event) {
+            if (event.animationName === "conversa-menu-toque") {
+                event.target.classList.remove("toque-destaque");
+            }
+        });
+    }
+
     if (botaoOpcoesConversa && menuOpcoesConversa) {
         botaoOpcoesConversa.addEventListener("click", function(event) {
             event.stopPropagation();
