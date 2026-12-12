@@ -511,3 +511,13 @@
 .conversa-mensagens.teclado-aberto {
     clip-path:inset(0 0 var(--teclado-corte, 0px) 0);
 }
+
+
+/* Integração da conversa no painel lateral do chat. */
+body.conversa-em-painel .conversa-container { width:100%; max-width:none; }
+body.conversa-em-painel #linkVoltarChat[hidden],
+body.conversa-em-painel .conversa-voltar-lista[hidden] { display:none !important; }
+body.conversa-em-painel .conversa-voltar-lista:not([hidden]) { display:none; }
+@media (max-width:760px) {
+    body.conversa-em-painel .conversa-voltar-lista:not([hidden]) { display:inline-flex; }
+}
