@@ -315,14 +315,26 @@
 .conversa-menu-cabecalho button { width:100%; display:flex; align-items:center; gap:9px; padding:8px 7px; border:0; border-radius:7px; background:transparent; color:#334155; font:inherit; font-size:13px; font-weight:700; text-align:left; cursor:pointer; transition:background .18s ease; transform:none !important; animation:none !important; box-shadow:none !important; }
 .conversa-menu-cabecalho button:hover,
 .conversa-menu-cabecalho button:active,
-header .conversa-menu-cabecalho button:hover,
-header .conversa-menu-cabecalho button:active { transform:none !important; animation:none !important; box-shadow:none !important; }
-.conversa-menu-cabecalho button:not(:hover):not(:active) { background:transparent !important; }
-.conversa-menu-cabecalho button:hover,
-.conversa-menu-cabecalho button:active { background:#edf3fa !important; }
-.conversa-menu-cabecalho button:focus:not(:focus-visible) { background:transparent !important; }
-
+.conversa-menu-cabecalho button:focus { background:transparent; }
+.conversa-menu-cabecalho button:focus-visible { outline:2px solid #4169e1; outline-offset:1px; }
 .conversa-menu-cabecalho button:disabled { opacity:.55; cursor:wait; }
+
+@media (hover:hover) and (pointer:fine) {
+    .conversa-menu-cabecalho button:not(:disabled):not(.conversa-opcao-inativa):hover {
+        background:#edf3fa;
+    }
+    .conversa-menu-cabecalho button.conversa-opcao-perigosa:not(:disabled):hover {
+        background:#fff1f0;
+    }
+}
+@media (hover:none), (pointer:coarse) {
+    .conversa-menu-cabecalho button:not(:disabled):not(.conversa-opcao-inativa):active {
+        background:#edf3fa;
+    }
+    .conversa-menu-cabecalho button.conversa-opcao-perigosa:not(:disabled):active {
+        background:#fff1f0;
+    }
+}
 .conversa-menu-cabecalho button svg { width:17px; height:17px; flex:0 0 17px; }
 .conversa-menu-cabecalho .conversa-mais-seta { margin-left:auto; font-size:17px; line-height:1; font-weight:700; }
 .conversa-menu-cabecalho .conversa-voltar-seta { font-size:17px; line-height:1; font-weight:700; }
