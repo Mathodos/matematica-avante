@@ -436,6 +436,8 @@
 
     let ultimaMensagemEstavaVisivelAoFocar = false;
     let ajusteUltimaMensagemRealizado = false;
+    let aguardandoEstabilizacaoTeclado = false;
+    let frameAjusteTeclado = null;
 
     campo.addEventListener("focus", function() {
         const mensagens = lista.querySelectorAll(".conversa-mensagem");
@@ -447,7 +449,71 @@
             ultimaMensagem.getBoundingClientRect().top < areaVisivel.bottom
         ));
         ajusteUltimaMensagemRealizado = false;
+        aguardandoEstabilizacaoTeclado = false;
+        if (frameAjusteTeclado !== null) {
+            window.cancelAnimationFrame(frameAjusteTeclado);
+            frameAjusteTeclado = null;
+        }
     });
+
+    function alinharUltimaMensagemComTeclado() {
+        if (aguardandoEstabilizacaoTeclado || ajusteUltimaMensagemRealizado ||
+            !ultimaMensagemEstavaVisivelAoFocar) return;
+
+        aguardandoEstabilizacaoTeclado = true;
+        let alturaAnterior = null;
+        let topoAnterior = null;
+        let quadrosEstaveis = 0;
+        let quadrosObservados = 0;
+
+        function observarEstabilizacao() {
+            if (!aguardandoEstabilizacaoTeclado) return;
+
+            const alturaAtual = window.visualViewport
+                ? window.visualViewport.height
+                : window.innerHeight;
+            const topoAtual = formulario.getBoundingClientRect().top;
+
+            if (alturaAnterior !== null &&
+                Math.abs(alturaAtual - alturaAnterior) <= 0.5 &&
+                Math.abs(topoAtual - topoAnterior) <= 0.5) {
+                quadrosEstaveis++;
+            } else {
+                quadrosEstaveis = 0;
+            }
+
+            alturaAnterior = alturaAtual;
+            topoAnterior = topoAtual;
+            quadrosObservados++;
+
+            if (quadrosEstaveis >= 3 || quadrosObservados >= 45) {
+                aguardandoEstabilizacaoTeclado = false;
+                frameAjusteTeclado = null;
+
+                const mensagens = lista.querySelectorAll(".conversa-mensagem");
+                const ultimaMensagem = mensagens[mensagens.length - 1];
+
+                if (ultimaMensagem && !formulario.hidden && !lista.hidden) {
+                    // A referência é a posição final da caixa com o teclado aberto.
+                    const topoFormulario = formulario.getBoundingClientRect().top;
+                    const fimUltimaMensagem = ultimaMensagem.getBoundingClientRect().bottom;
+                    const deslocamento = fimUltimaMensagem - (topoFormulario - 6);
+
+                    if (Math.abs(deslocamento) > 1) {
+                        lista.scrollTop += deslocamento;
+                    }
+                    ajusteUltimaMensagemRealizado = true;
+                }
+
+                ajustarBarraAoTeclado();
+                return;
+            }
+
+            frameAjusteTeclado = window.requestAnimationFrame(observarEstabilizacao);
+        }
+
+        frameAjusteTeclado = window.requestAnimationFrame(observarEstabilizacao);
+    }
 
     function ajustarBarraAoTeclado() {
         const viewport = window.visualViewport;
@@ -466,30 +532,20 @@
             const tecladoAberto = alturaTeclado > 100 && !formulario.hidden && !lista.hidden;
 
             if (!tecladoAberto) {
+                aguardandoEstabilizacaoTeclado = false;
+                if (frameAjusteTeclado !== null) {
+                    window.cancelAnimationFrame(frameAjusteTeclado);
+                    frameAjusteTeclado = null;
+                }
                 lista.classList.remove("teclado-aberto");
                 lista.style.removeProperty("--teclado-corte");
                 ajusteUltimaMensagemRealizado = false;
                 return;
             }
 
+            alinharUltimaMensagemComTeclado();
+
             const topoFormulario = formulario.getBoundingClientRect().top;
-
-            if (ultimaMensagemEstavaVisivelAoFocar && !ajusteUltimaMensagemRealizado) {
-                const mensagens = lista.querySelectorAll(".conversa-mensagem");
-                const ultimaMensagem = mensagens[mensagens.length - 1];
-
-                if (ultimaMensagem) {
-                    const fimUltimaMensagem = ultimaMensagem.getBoundingClientRect().bottom;
-                    const deslocamento = fimUltimaMensagem - (topoFormulario - 6);
-
-                    if (Math.abs(deslocamento) > 1) {
-                        lista.scrollTop += deslocamento;
-                    }
-                }
-
-                ajusteUltimaMensagemRealizado = true;
-            }
-
             const limiteMensagens = lista.getBoundingClientRect().bottom;
             const corte = Math.max(0, limiteMensagens - (topoFormulario - 5));
 
