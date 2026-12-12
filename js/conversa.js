@@ -446,6 +446,23 @@
             "--teclado-inset",
             alturaTeclado + "px"
         );
+
+        window.requestAnimationFrame(function() {
+            const tecladoAberto = alturaTeclado > 100 && !formulario.hidden && !lista.hidden;
+
+            if (!tecladoAberto) {
+                lista.classList.remove("teclado-aberto");
+                lista.style.removeProperty("--teclado-corte");
+                return;
+            }
+
+            const limiteMensagens = lista.getBoundingClientRect().bottom;
+            const topoFormulario = formulario.getBoundingClientRect().top;
+            const corte = Math.max(0, limiteMensagens - (topoFormulario - 5));
+
+            lista.style.setProperty("--teclado-corte", corte + "px");
+            lista.classList.add("teclado-aberto");
+        });
     }
 
     if (window.visualViewport) {
