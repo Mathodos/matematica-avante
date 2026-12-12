@@ -382,10 +382,10 @@
 @media (hover:none), (pointer:coarse) {
     .conversa-menu-cabecalho button:hover,
     .modo-escuro .conversa-menu-cabecalho button:hover {
-        background:transparent !important;
+        background:transparent;
     }
     .conversa-menu-cabecalho button.conversa-opcao-perigosa:hover,
     .modo-escuro .conversa-menu-cabecalho button.conversa-opcao-perigosa:hover {
-        background:transparent !important;
+        background:transparent;
     }
 }
