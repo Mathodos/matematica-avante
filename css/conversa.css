@@ -11,6 +11,25 @@
 .conversa-mensagem.recebida { align-self:flex-start; background:#fff; color:#1e293b; border:1px solid #e1e8f2; border-bottom-left-radius:5px; }
 .conversa-mensagem.enviada { align-self:flex-end; background:#dceeff; color:#193b60; border-bottom-right-radius:5px; }
 .conversa-horario { display:block; margin-top:5px; text-align:right; font-size:10px; opacity:.68; }
+.conversa-separador-data {
+    align-self:center;
+    display:flex;
+    justify-content:center;
+    width:100%;
+    margin:2px 0;
+    pointer-events:none;
+}
+.conversa-separador-data span {
+    padding:6px 12px;
+    border:1px solid #dce4f0;
+    border-radius:12px;
+    background:#eef3f9;
+    color:#52677d;
+    font-size:11px;
+    font-weight:600;
+    line-height:1.2;
+    box-shadow:0 1px 2px rgba(15,35,65,.06);
+}
 .conversa-formulario {
     position:fixed;
     left:50%;
@@ -40,6 +59,7 @@
 .modo-escuro .conversa-identidade-dados span { color:#a9bdd8; }
 .modo-escuro .conversa-mensagem.recebida { background:#13294b; color:#e2e8f0; border-color:#29456f; }
 .modo-escuro .conversa-mensagem.enviada { background:#214d78; color:#f0f7ff; }
+.modo-escuro .conversa-separador-data span { background:#193b63; border-color:#31557f; color:#c5d5e8; }
 .modo-escuro .conversa-formulario { background:#13294b; border-color:#29456f; }
 .modo-escuro .conversa-formulario textarea { color:#e2e8f0; }
 @media(max-width:520px) {
