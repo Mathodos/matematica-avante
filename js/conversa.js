@@ -37,6 +37,7 @@
     const CHAT_BACKGROUND_BUCKET = "chat-backgrounds";
     let caminhoFundoConversa = null;
     let urlFundoConversa = null;
+    const CHAVE_FUNDO_GLOBAL = "global";
     let urlPreviaFundoTemporaria = null;
     let canalMensagens = null;
     const mensagensRenderizadas = new Set();
@@ -212,9 +213,17 @@
         if (error) throw error;
 
         const preferencias = data?.chat_backgrounds || {};
-        caminhoFundoConversa = typeof preferencias[conversaId] === "string"
-            ? preferencias[conversaId]
-            : null;
+        if (Object.prototype.hasOwnProperty.call(preferencias, CHAVE_FUNDO_GLOBAL)) {
+            caminhoFundoConversa = typeof preferencias[CHAVE_FUNDO_GLOBAL] === "string"
+                ? preferencias[CHAVE_FUNDO_GLOBAL]
+                : null;
+        } else {
+            // Migra automaticamente o fundo antigo desta conversa para a preferência global.
+            caminhoFundoConversa = typeof preferencias[conversaId] === "string"
+                ? preferencias[conversaId]
+                : null;
+            if (caminhoFundoConversa) await salvarCaminhoFundoConversa(caminhoFundoConversa);
+        }
         if (!caminhoFundoConversa) {
             aplicarUrlFundoConversa(null);
             return;
@@ -248,8 +257,7 @@
         if (leituraErro) throw leituraErro;
 
         const preferencias = { ...(data?.chat_backgrounds || {}) };
-        if (novoCaminho) preferencias[conversaId] = novoCaminho;
-        else delete preferencias[conversaId];
+        preferencias[CHAVE_FUNDO_GLOBAL] = novoCaminho || null;
 
         const { error } = await supabaseClient
             .from("user_settings")
@@ -323,7 +331,7 @@
             aplicarFundoConversa.disabled = true;
             aplicarFundoConversa.textContent = "Salvando...";
             const extensao = arquivo.type === "image/jpeg" ? "jpg" : arquivo.type === "image/png" ? "png" : "webp";
-            const novoCaminho = usuarioAtual.id + "/" + conversaId + "/background-" + gerarIdArquivoFundo() + "." + extensao;
+            const novoCaminho = usuarioAtual.id + "/global/background-" + gerarIdArquivoFundo() + "." + extensao;
             const caminhoAnterior = caminhoFundoConversa;
 
             try {
@@ -368,7 +376,7 @@
 
     if (removerFundoConversa) {
         removerFundoConversa.addEventListener("click", async function() {
-            if (!caminhoFundoConversa || !usuarioAtual || !conversaId) return;
+            if (!caminhoFundoConversa || !usuarioAtual) return;
             removerFundoConversa.disabled = true;
             try {
                 const caminhoAnterior = caminhoFundoConversa;
