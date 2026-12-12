@@ -489,16 +489,6 @@
         conversaEstavaNoFimAoFocar = false;
     });
 
-    // Enter envia a mensagem; Shift + Enter continua inserindo uma quebra de linha.
-    campo.addEventListener("keydown", function(event) {
-        if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
-
-        event.preventDefault();
-        if (!botaoEnviar.disabled && typeof formulario.requestSubmit === "function") {
-            formulario.requestSubmit(botaoEnviar);
-        }
-    });
-
     function ajustarPosicaoConversaComTeclado() {
         if (aguardandoEstabilizacaoTeclado || ajustePosicaoTecladoRealizado ||
             !conversaEstavaNoFimAoFocar) return;
@@ -1322,6 +1312,14 @@
             await marcarConversaComoLida();
         }
     }
+
+    // Evita que o toque no botão tire o foco do campo antes do clique.
+    // Isso impede que o blur feche o teclado e desloque o botão antes do envio.
+    botaoEnviar.addEventListener("pointerdown", function(event) {
+        if (event.pointerType === "touch" || event.pointerType === "pen") {
+            event.preventDefault();
+        }
+    });
 
     formulario.addEventListener("submit", async function (event) {
         event.preventDefault();
