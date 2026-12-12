@@ -392,11 +392,18 @@
 
 
 /* Personalização individual do plano de fundo da conversa. */
-.conversa-mensagens {
-    background-color:transparent;
+/* O plano de fundo personalizado ocupa toda a tela da conversa. */
+.pagina-conversa.conversa-com-fundo-personalizado {
     background-position:center;
     background-repeat:no-repeat;
     background-size:cover;
+    background-attachment:fixed;
+}
+.pagina-conversa.conversa-com-fundo-personalizado .conversa-cabecalho {
+    background:transparent;
+}
+.pagina-conversa.conversa-com-fundo-personalizado .conversa-mensagens {
+    background:none;
     border-radius:14px;
 }
 .conversa-fundo-modal {
