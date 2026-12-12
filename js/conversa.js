@@ -973,7 +973,13 @@
         if (!idConversa) throw new Error("A conversa não está disponível.");
         conversaId = idConversa;
 
-        await carregarFundoConversa();
+        try {
+            await carregarFundoConversa();
+        } catch (erroFundo) {
+            console.error("Não foi possível carregar o plano de fundo salvo:", erroFundo);
+            caminhoFundoConversa = null;
+            aplicarUrlFundoConversa(null);
+        }
 
         const { data: statusBloqueio, error: erroStatusBloqueio } = await supabaseClient.rpc(
             "get_chat_block_status",
