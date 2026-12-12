@@ -26,6 +26,17 @@
     const botaoLimparChat = document.getElementById("botaoLimparChat");
     const botaoMaisConversa = document.getElementById("botaoMaisConversa");
     const botaoVoltarMais = document.getElementById("botaoVoltarMais");
+    const botaoPlanoDeFundo = document.getElementById("botaoPlanoDeFundo");
+    const modalFundoConversa = document.getElementById("modalFundoConversa");
+    const arquivoFundoConversa = document.getElementById("arquivoFundoConversa");
+    const previaFundoConversa = document.getElementById("previaFundoConversa");
+    const fecharFundoConversa = document.getElementById("fecharFundoConversa");
+    const aplicarFundoConversa = document.getElementById("aplicarFundoConversa");
+    const removerFundoConversa = document.getElementById("removerFundoConversa");
+    const CHAT_BACKGROUND_BUCKET = "chat-backgrounds";
+    let caminhoFundoConversa = null;
+    let urlFundoConversa = null;
+    let urlPreviaFundoTemporaria = null;
     let canalMensagens = null;
     const mensagensRenderizadas = new Set();
     const mensagensOcultasPendentes = new Set();
@@ -151,6 +162,226 @@
     if (botaoVoltarMais) {
         botaoVoltarMais.addEventListener("click", mostrarPainelPrincipalMenu);
     }
+    function fecharModalFundoConversa() {
+        if (modalFundoConversa) modalFundoConversa.hidden = true;
+        if (urlPreviaFundoTemporaria) {
+            URL.revokeObjectURL(urlPreviaFundoTemporaria);
+            urlPreviaFundoTemporaria = null;
+        }
+        if (arquivoFundoConversa) arquivoFundoConversa.value = "";
+        if (previaFundoConversa) {
+            previaFundoConversa.removeAttribute("src");
+            previaFundoConversa.hidden = true;
+        }
+        if (aplicarFundoConversa) {
+            aplicarFundoConversa.disabled = true;
+            aplicarFundoConversa.textContent = "Aplicar foto";
+        }
+    }
+
+    function abrirModalFundoConversa() {
+        if (!modalFundoConversa || !usuarioAtual || !conversaId) {
+            window.alert("Aguarde o carregamento da conversa para personalizar o fundo.");
+            return;
+        }
+        if (arquivoFundoConversa) arquivoFundoConversa.value = "";
+        if (previaFundoConversa) {
+            if (urlFundoConversa) {
+                previaFundoConversa.src = urlFundoConversa;
+                previaFundoConversa.hidden = false;
+            } else {
+                previaFundoConversa.removeAttribute("src");
+                previaFundoConversa.hidden = true;
+            }
+        }
+        if (removerFundoConversa) removerFundoConversa.hidden = !caminhoFundoConversa;
+        if (aplicarFundoConversa) aplicarFundoConversa.disabled = true;
+        modalFundoConversa.hidden = false;
+        fecharMenuOpcoesConversa();
+        fecharFundoConversa?.focus();
+    }
+
+    async function carregarFundoConversa() {
+        if (!usuarioAtual || !conversaId) return;
+        const { data, error } = await supabaseClient
+            .from("user_settings")
+            .select("chat_backgrounds")
+            .eq("user_id", usuarioAtual.id)
+            .maybeSingle();
+        if (error) throw error;
+
+        const preferencias = data?.chat_backgrounds || {};
+        caminhoFundoConversa = typeof preferencias[conversaId] === "string"
+            ? preferencias[conversaId]
+            : null;
+        if (!caminhoFundoConversa) {
+            aplicarUrlFundoConversa(null);
+            return;
+        }
+
+        const { data: urlData, error: urlError } = await supabaseClient.storage
+            .from(CHAT_BACKGROUND_BUCKET)
+            .createSignedUrl(caminhoFundoConversa, 3600);
+        if (urlError) throw urlError;
+        aplicarUrlFundoConversa(urlData.signedUrl);
+    }
+
+    function aplicarUrlFundoConversa(url) {
+        urlFundoConversa = url;
+        lista.style.backgroundImage = url ? 'url("' + url.replace(/["\\\\]/g, "") + '")' : "none";
+        lista.classList.toggle("conversa-com-fundo-personalizado", Boolean(url));
+    }
+
+    async function salvarCaminhoFundoConversa(novoCaminho) {
+        const { data, error: leituraErro } = await supabaseClient
+            .from("user_settings")
+            .select("chat_backgrounds")
+            .eq("user_id", usuarioAtual.id)
+            .maybeSingle();
+        if (leituraErro) throw leituraErro;
+
+        const preferencias = { ...(data?.chat_backgrounds || {}) };
+        if (novoCaminho) preferencias[conversaId] = novoCaminho;
+        else delete preferencias[conversaId];
+
+        const { error } = await supabaseClient
+            .from("user_settings")
+            .upsert({
+                user_id: usuarioAtual.id,
+                chat_backgrounds: preferencias
+            }, { onConflict: "user_id" });
+        if (error) throw error;
+    }
+
+    function gerarIdArquivoFundo() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+            return window.crypto.randomUUID();
+        }
+        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(caractere) {
+            const aleatorio = Math.random() * 16 | 0;
+            return (caractere === "x" ? aleatorio : (aleatorio & 3 | 8)).toString(16);
+        });
+    }
+
+    if (botaoPlanoDeFundo) {
+        botaoPlanoDeFundo.addEventListener("click", function() {
+            window.setTimeout(abrirModalFundoConversa, 220);
+        });
+    }
+
+    if (arquivoFundoConversa) {
+        arquivoFundoConversa.addEventListener("change", function() {
+            const arquivo = arquivoFundoConversa.files?.[0];
+            if (urlPreviaFundoTemporaria) URL.revokeObjectURL(urlPreviaFundoTemporaria);
+            urlPreviaFundoTemporaria = null;
+            aplicarFundoConversa.disabled = true;
+
+            if (!arquivo) return;
+            const tiposPermitidos = ["image/jpeg", "image/png", "image/webp"];
+            if (!tiposPermitidos.includes(arquivo.type)) {
+                window.alert("Escolha uma imagem JPEG, PNG ou WebP.");
+                arquivoFundoConversa.value = "";
+                return;
+            }
+            if (arquivo.size > 5 * 1024 * 1024) {
+                window.alert("A imagem deve ter no máximo 5 MB.");
+                arquivoFundoConversa.value = "";
+                return;
+            }
+
+            urlPreviaFundoTemporaria = URL.createObjectURL(arquivo);
+            previaFundoConversa.src = urlPreviaFundoTemporaria;
+            previaFundoConversa.hidden = false;
+            aplicarFundoConversa.disabled = false;
+        });
+    }
+
+    if (fecharFundoConversa) {
+        fecharFundoConversa.addEventListener("click", fecharModalFundoConversa);
+    }
+    if (modalFundoConversa) {
+        modalFundoConversa.addEventListener("click", function(event) {
+            if (event.target === modalFundoConversa) fecharModalFundoConversa();
+        });
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape" && !modalFundoConversa.hidden) fecharModalFundoConversa();
+        });
+    }
+
+    if (aplicarFundoConversa) {
+        aplicarFundoConversa.addEventListener("click", async function() {
+            const arquivo = arquivoFundoConversa?.files?.[0];
+            if (!arquivo || !usuarioAtual || !conversaId) return;
+
+            aplicarFundoConversa.disabled = true;
+            aplicarFundoConversa.textContent = "Salvando...";
+            const extensao = arquivo.type === "image/jpeg" ? "jpg" : arquivo.type === "image/png" ? "png" : "webp";
+            const novoCaminho = usuarioAtual.id + "/" + conversaId + "/background-" + gerarIdArquivoFundo() + "." + extensao;
+            const caminhoAnterior = caminhoFundoConversa;
+
+            try {
+                const { error: uploadError } = await supabaseClient.storage
+                    .from(CHAT_BACKGROUND_BUCKET)
+                    .upload(novoCaminho, arquivo, {
+                        contentType: arquivo.type,
+                        cacheControl: "3600",
+                        upsert: false
+                    });
+                if (uploadError) throw uploadError;
+
+                try {
+                    await salvarCaminhoFundoConversa(novoCaminho);
+                } catch (erroPreferencia) {
+                    await supabaseClient.storage.from(CHAT_BACKGROUND_BUCKET).remove([novoCaminho]);
+                    throw erroPreferencia;
+                }
+
+                caminhoFundoConversa = novoCaminho;
+                const { data: urlData, error: urlError } = await supabaseClient.storage
+                    .from(CHAT_BACKGROUND_BUCKET)
+                    .createSignedUrl(novoCaminho, 3600);
+                if (urlError) throw urlError;
+                aplicarUrlFundoConversa(urlData.signedUrl);
+
+                if (caminhoAnterior) {
+                    const { error: remocaoErro } = await supabaseClient.storage
+                        .from(CHAT_BACKGROUND_BUCKET)
+                        .remove([caminhoAnterior]);
+                    if (remocaoErro) console.warn("Não foi possível remover o fundo anterior:", remocaoErro);
+                }
+                fecharModalFundoConversa();
+            } catch (erro) {
+                console.error("Erro ao salvar plano de fundo:", erro);
+                window.alert(erro.message || "Não foi possível salvar o plano de fundo.");
+                aplicarFundoConversa.disabled = false;
+                aplicarFundoConversa.textContent = "Aplicar foto";
+            }
+        });
+    }
+
+    if (removerFundoConversa) {
+        removerFundoConversa.addEventListener("click", async function() {
+            if (!caminhoFundoConversa || !usuarioAtual || !conversaId) return;
+            removerFundoConversa.disabled = true;
+            try {
+                const caminhoAnterior = caminhoFundoConversa;
+                await salvarCaminhoFundoConversa(null);
+                caminhoFundoConversa = null;
+                aplicarUrlFundoConversa(null);
+                const { error } = await supabaseClient.storage
+                    .from(CHAT_BACKGROUND_BUCKET)
+                    .remove([caminhoAnterior]);
+                if (error) console.warn("Não foi possível remover o arquivo do fundo:", error);
+                fecharModalFundoConversa();
+            } catch (erro) {
+                console.error("Erro ao restaurar fundo original:", erro);
+                window.alert(erro.message || "Não foi possível restaurar o fundo original.");
+            } finally {
+                removerFundoConversa.disabled = false;
+            }
+        });
+    }
+
     if (botaoBloquearContato) {
         botaoBloquearContato.addEventListener("click", function() {
             window.setTimeout(function() {
@@ -741,6 +972,8 @@
         if (conversaErro) throw conversaErro;
         if (!idConversa) throw new Error("A conversa não está disponível.");
         conversaId = idConversa;
+
+        await carregarFundoConversa();
 
         const { data: statusBloqueio, error: erroStatusBloqueio } = await supabaseClient.rpc(
             "get_chat_block_status",
