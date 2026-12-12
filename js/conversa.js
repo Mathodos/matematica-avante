@@ -228,8 +228,10 @@
 
     function aplicarUrlFundoConversa(url) {
         urlFundoConversa = url;
-        lista.style.backgroundImage = url ? 'url("' + url.replace(/["\\\\]/g, "") + '")' : "none";
-        lista.classList.toggle("conversa-com-fundo-personalizado", Boolean(url));
+        document.body.style.backgroundImage = url ? 'url("' + url.replace(/["\\\\]/g, "") + '")' : "none";
+        document.body.classList.toggle("conversa-com-fundo-personalizado", Boolean(url));
+        lista.style.backgroundImage = "none";
+        lista.classList.remove("conversa-com-fundo-personalizado");
     }
 
     async function salvarCaminhoFundoConversa(novoCaminho) {
