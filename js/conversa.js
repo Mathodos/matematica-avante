@@ -442,16 +442,27 @@
     let tecladoFoiDetectado = false;
     let alturaViewportAntesDoTeclado = null;
     let alturaLayoutAntesDoTeclado = null;
+    const paddingInferiorOriginalMensagens = 110;
 
-    campo.addEventListener("focus", function() {
-        const distanciaAteOFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
-        conversaEstavaNoFimAoFocar = !lista.hidden && distanciaAteOFim <= 80;
+    function prepararAberturaTeclado() {
+        if (tecladoFoiDetectado) return;
+
         const viewport = window.visualViewport;
         alturaViewportAntesDoTeclado = viewport ? viewport.height : window.innerHeight;
         alturaLayoutAntesDoTeclado = window.innerHeight;
-        campoMensagemEmFoco = true;
-        tecladoFoiDetectado = false;
+
+        const distanciaAteOFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
+        conversaEstavaNoFimAoFocar = !lista.hidden && distanciaAteOFim <= 80;
         ajustePosicaoTecladoRealizado = false;
+    }
+
+    // Captura o viewport antes de o Android redimensioná-lo para abrir o teclado.
+    campo.addEventListener("pointerdown", prepararAberturaTeclado, { passive: true });
+    campo.addEventListener("touchstart", prepararAberturaTeclado, { passive: true });
+
+    campo.addEventListener("focus", function() {
+        if (alturaViewportAntesDoTeclado === null) prepararAberturaTeclado();
+        campoMensagemEmFoco = true;
         aguardandoEstabilizacaoTeclado = false;
         if (frameAjusteTeclado !== null) {
             window.cancelAnimationFrame(frameAjusteTeclado);
@@ -473,6 +484,7 @@
         document.documentElement.style.setProperty("--teclado-inset", "0px");
         lista.classList.remove("teclado-aberto");
         lista.style.removeProperty("--teclado-corte");
+        lista.style.paddingBottom = "";
         ajustePosicaoTecladoRealizado = false;
         conversaEstavaNoFimAoFocar = false;
     });
@@ -507,17 +519,39 @@
             topoAnterior = topoAtual;
             quadrosObservados++;
 
-            if (quadrosEstaveis >= 3 || quadrosObservados >= 45) {
+            if (quadrosEstaveis >= 3 || quadrosObservados >= 60) {
                 aguardandoEstabilizacaoTeclado = false;
                 frameAjusteTeclado = null;
 
-                // Acompanha o fim somente se o usuário já estava no fim ao focar o campo.
                 if (!formulario.hidden && !lista.hidden && conversaEstavaNoFimAoFocar) {
-                    lista.scrollTop = lista.scrollHeight;
-                    ajustePosicaoTecladoRealizado = true;
+                    const ultimaMensagem = lista.lastElementChild;
+                    if (ultimaMensagem) {
+                        const fimUltimaMensagem = ultimaMensagem.getBoundingClientRect().bottom;
+                        const topoFormulario = formulario.getBoundingClientRect().top;
+                        const deslocamentoNecessario = Math.max(
+                            0,
+                            fimUltimaMensagem - (topoFormulario - 6)
+                        );
+                        const distanciaAteOFim = Math.max(
+                            0,
+                            lista.scrollHeight - lista.scrollTop - lista.clientHeight
+                        );
+                        const espacoAdicional = Math.max(
+                            0,
+                            deslocamentoNecessario - distanciaAteOFim
+                        );
+
+                        // Aumenta temporariamente a área rolável para permitir a subida real da última mensagem.
+                        lista.style.paddingBottom =
+                            (paddingInferiorOriginalMensagens + espacoAdicional) + "px";
+
+                        requestAnimationFrame(function() {
+                            lista.scrollTop = lista.scrollHeight;
+                            ajustePosicaoTecladoRealizado = true;
+                        });
+                    }
                 }
 
-                ajustarBarraAoTeclado();
                 return;
             }
 
@@ -540,7 +574,6 @@
             Math.max(reducaoViewport, reducaoLayout) > 100 &&
             !formulario.hidden && !lista.hidden;
 
-        // O inset só é necessário quando o layout não foi redimensionado junto com o teclado.
         const alturaLayout = window.innerHeight;
         const alturaVisivel = viewport ? viewport.height + viewport.offsetTop : alturaLayout;
         const alturaTeclado = Math.max(0, alturaLayout - alturaVisivel);
@@ -560,7 +593,6 @@
                 return;
             }
 
-            // Não descarta a posição capturada no foco antes de o teclado terminar de abrir.
             if (!tecladoFoiDetectado) return;
 
             tecladoFoiDetectado = false;
@@ -571,10 +603,11 @@
             }
             lista.classList.remove("teclado-aberto");
             lista.style.removeProperty("--teclado-corte");
+            lista.style.paddingBottom = "";
             ajustePosicaoTecladoRealizado = false;
-            conversaEstavaNoFimAoFocar = false;
         });
     }
+
     if (window.visualViewport) {
         window.visualViewport.addEventListener("resize", ajustarBarraAoTeclado);
         window.visualViewport.addEventListener("scroll", ajustarBarraAoTeclado);
