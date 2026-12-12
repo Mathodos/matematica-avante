@@ -310,10 +310,9 @@
 .conversa-menu-trilho { display:flex; width:200%; transform:translateX(0); transition:transform .24s ease; }
 .conversa-menu-cabecalho.submenu-aberto .conversa-menu-trilho { transform:translateX(-50%); }
 .conversa-menu-painel { flex:0 0 50%; min-width:0; display:flex; flex-direction:column; }
-.conversa-menu-cabecalho button { width:100%; display:flex; align-items:center; gap:9px; padding:8px 10px; border:0; border-radius:7px; background:transparent; color:#334155; font:inherit; font-size:13px; font-weight:700; text-align:left; cursor:pointer; transition:transform .18s ease, background .18s ease, box-shadow .18s ease; }
+.conversa-menu-cabecalho button { width:100%; display:flex; align-items:center; gap:9px; padding:8px 10px; border:0; border-radius:7px; background:transparent; color:#334155; font:inherit; font-size:13px; font-weight:700; text-align:left; cursor:pointer; }
 .conversa-menu-cabecalho button:hover { background:#edf3fa; }
-.conversa-menu-cabecalho button:not(.conversa-opcao-inativa):hover { transform:translateY(-2px) scale(1.02); box-shadow:0 3px 8px rgba(15,35,65,.10); }
-.conversa-menu-cabecalho button:not(.conversa-opcao-inativa):active { transform:translateY(0) scale(.97); box-shadow:none; }
+
 .conversa-menu-cabecalho button:disabled { opacity:.55; cursor:wait; }
 .conversa-menu-cabecalho button svg { width:17px; height:17px; flex:0 0 17px; }
 .conversa-menu-cabecalho .conversa-mais-seta { margin-left:auto; font-size:17px; line-height:1; font-weight:700; }
