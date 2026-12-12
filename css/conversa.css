@@ -5,7 +5,7 @@
 .conversa-identidade-dados .conversa-nome-link { display:block; margin:0; font-size:17px; font-weight:700; color:#1e3a8a; text-decoration:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
 .conversa-identidade-dados .conversa-nome-link:hover { text-decoration:underline; }
 .conversa-identidade-dados span { display:block; margin-top:3px; color:#64748b; font-size:12px; }
-.conversa-container { width:min(850px,100%); height:0; min-height:0; flex:1; display:flex; flex-direction:column; overflow:hidden; margin:0 auto; padding:18px 18px 112px; }
+.conversa-container { width:min(850px,100%); height:0; min-height:0; flex:1; display:flex; flex-direction:column; overflow:hidden; margin:0 auto; padding:18px 18px 88px; }
 .conversa-mensagens { flex:1; min-height:0; display:flex; flex-direction:column; gap:12px; overflow-y:auto; overscroll-behavior:contain; padding:10px 2px 110px; }
 .conversa-mensagem { max-width:min(78%,560px); padding:11px 14px 8px; border-radius:17px; overflow-wrap:anywhere; white-space:pre-wrap; line-height:1.45; font-size:14px; }
 .conversa-mensagem.recebida { align-self:flex-start; background:#fff; color:#1e293b; border:1px solid #e1e8f2; border-bottom-left-radius:5px; }
@@ -43,7 +43,7 @@
 .modo-escuro .conversa-formulario { background:#13294b; border-color:#29456f; }
 .modo-escuro .conversa-formulario textarea { color:#e2e8f0; }
 @media(max-width:520px) {
-    .conversa-container { padding:12px 10px 112px; }
+    .conversa-container { padding:12px 10px 88px; }
     .conversa-mensagens { padding-bottom:110px; }
     .conversa-formulario { bottom:calc(12px + env(safe-area-inset-bottom, 0px) + var(--teclado-inset, 0px)); }
     .conversa-mensagem { max-width:88%; }
