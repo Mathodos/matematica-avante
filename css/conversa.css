@@ -285,7 +285,7 @@
 .conversa-opcoes-botao { width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:50%; background:transparent; color:#1e3a8a; cursor:pointer; }
 .conversa-opcoes-botao:hover { background:#e8efff; }
 .conversa-opcoes-botao svg { width:22px; height:22px; }
-.conversa-menu-cabecalho { position:fixed; top:var(--conversa-menu-top, 64px); right:var(--conversa-menu-right, 8px); z-index:1100; width:190px; min-width:190px; padding:5px; overflow:hidden; border:1px solid #e1e8f2; border-radius:12px; background:#fff; box-shadow:0 10px 28px rgba(15,23,42,.18); }
+.conversa-menu-cabecalho { position:fixed; top:var(--conversa-menu-top, 64px); right:0; z-index:1100; width:min(220px, 86vw); min-width:min(220px, 86vw); max-height:calc(100dvh - var(--conversa-menu-top, 64px) - 8px); padding:5px; overflow:hidden; border:1px solid #e1e8f2; border-right:0; border-radius:12px 0 0 12px; background:#fff; box-shadow:0 10px 28px rgba(15,23,42,.18); animation:conversa-menu-entrar-lateral .2s ease-out; }\n@keyframes conversa-menu-entrar-lateral { from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:translateX(0); } }
 .conversa-menu-cabecalho[hidden] { display:none; }
 .conversa-menu-trilho { display:flex; width:200%; transform:translateX(0); transition:transform .24s ease; }
 .conversa-menu-cabecalho.submenu-aberto .conversa-menu-trilho { transform:translateX(-50%); }
