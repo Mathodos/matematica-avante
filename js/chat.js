@@ -353,96 +353,9 @@
         nome.appendChild(verificado);
     }
 
-    const CHAVE_CACHE_CONVERSA = "ma_chat_preload_v1:";
-    const CHAVE_CACHE_MENSAGENS = "ma_chat_messages_v1:";
-    const preCarregamentosMensagens = new Set();
-
-    function salvarDadosPreCarregados(contato, idConversa) {
-        const idContato = contato?.contact_id || contato?.id;
-        if (!usuarioAtualId || !idContato || !idConversa || !contato?.username) return;
-
-        const dados = {
-            userId: usuarioAtualId,
-            contactId: idContato,
-            conversationId: idConversa,
-            savedAt: Date.now(),
-            perfil: {
-                id: idContato,
-                display_name: contato.display_name || null,
-                username: contato.username || null,
-                avatar_path: contato.avatar_path || null,
-                tipo_usuario: contato.tipo_usuario || null
-            }
-        };
-
-        try {
-            sessionStorage.setItem(
-                CHAVE_CACHE_CONVERSA + usuarioAtualId + ":" + idContato,
-                JSON.stringify(dados)
-            );
-        } catch (erro) {
-            // O cache é opcional; a conversa continua usando as consultas normais.
-        }
-    }
-
-    function preCarregarMensagens(contato, idConversa) {
-        const idContato = contato?.contact_id || contato?.id;
-        if (!usuarioAtualId || !idContato || !idConversa || !contato?.username || !supabaseClient) return;
-
-        const idUsuario = usuarioAtualId;
-        const chave = CHAVE_CACHE_MENSAGENS + idUsuario + ":" + idContato;
-        if (preCarregamentosMensagens.has(chave)) return;
-
-        try {
-            const existente = sessionStorage.getItem(chave);
-            if (existente) {
-                const cache = JSON.parse(existente);
-                const idade = Date.now() - Number(cache.savedAt);
-                if (
-                    cache.userId === idUsuario &&
-                    cache.contactId === idContato &&
-                    cache.conversationId === idConversa &&
-                    Array.isArray(cache.mensagens) &&
-                    Number.isFinite(idade) &&
-                    idade >= 0 &&
-                    idade <= 30000
-                ) return;
-                sessionStorage.removeItem(chave);
-            }
-        } catch (erro) {
-            try { sessionStorage.removeItem(chave); } catch (erroRemocao) {}
-        }
-
-        preCarregamentosMensagens.add(chave);
-        supabaseClient.rpc("get_conversation_messages", { p_contact_id: idContato })
-            .then(resultado => {
-                if (resultado.error) throw resultado.error;
-                if (usuarioAtualId !== idUsuario) return;
-                const mensagens = Array.isArray(resultado.data) ? resultado.data.slice(-80) : [];
-                if (!mensagens.length) return;
-
-                try {
-                    sessionStorage.setItem(chave, JSON.stringify({
-                        userId: idUsuario,
-                        contactId: idContato,
-                        conversationId: idConversa,
-                        savedAt: Date.now(),
-                        mensagens
-                    }));
-                } catch (erro) {
-                    // O histórico completo será consultado normalmente ao abrir a conversa.
-                }
-            })
-            .catch(erro => {
-                console.warn("Pré-carregamento do histórico não concluído:", erro);
-            })
-            .finally(() => preCarregamentosMensagens.delete(chave));
-    }
-
-    function abrirConversa(contato, idConversa) {
+    function abrirConversa(contato) {
         const idContato = contato.contact_id || contato.id;
         if (idContato) {
-            salvarDadosPreCarregados(contato, idConversa);
             window.location.href = "conversa.html?contato=" + encodeURIComponent(idContato);
         } else if (contato.username) {
             window.location.href = "conversa.html?usuario=" + encodeURIComponent(contato.username);
@@ -464,9 +377,7 @@
         item.type = "button";
         item.className = "chat-conversa-item";
         item.dataset.conversationId = conversaId;
-        item.addEventListener("click", () => abrirConversa(contato, conversaId));
-        item.addEventListener("pointerenter", () => preCarregarMensagens(contato, conversaId), { once: true });
-        item.addEventListener("focus", () => preCarregarMensagens(contato, conversaId), { once: true });
+        item.addEventListener("click", () => abrirConversa(contato));
 
         const avatar = document.createElement("div");
         avatar.className = "chat-avatar";
@@ -726,11 +637,6 @@
                 return;
             }
 
-            // Mantém perfil e ID da conversa prontos; o histórico usa cache separado de curta duração.
-            contatosComMensagem.slice(0, 12).forEach(item => {
-                salvarDadosPreCarregados(item.contato, item.conversaId);
-            });
-
             const elementos = contatosComMensagem.map(item => {
                 const elemento = criarItemConversa(
                     item.contato,
@@ -751,13 +657,6 @@
             listaConversas.hidden = false;
             estadoVazioConversas.hidden = true;
             atualizarIcones();
-
-            // Antecipamos o histórico das duas conversas mais recentes sem bloquear a lista.
-            contatosComMensagem.slice(0, 2).forEach((item, indice) => {
-                window.setTimeout(() => {
-                    preCarregarMensagens(item.contato, item.conversaId);
-                }, 120 + indice * 160);
-            });
         } catch (erro) {
             console.error("Erro ao carregar lista de conversas:", erro);
             listaConversas.hidden = true;
