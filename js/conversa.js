@@ -814,6 +814,7 @@
     async function renderizarAcoesConviteDesafio(challengeId, container) {
         container.replaceChildren();
 
+        let convite;
         try {
             if (!convitesDesafioPromise) {
                 convitesDesafioPromise = supabaseClient.rpc("get_friend_challenge_invitations")
@@ -828,7 +829,7 @@
             }
 
             const convites = await convitesDesafioPromise;
-            const convite = convites.find(item => item.id === challengeId);
+            convite = convites.find(item => item.id === challengeId);
             if (!convite) {
                 container.textContent = "Este convite expirou ou não está mais disponível.";
                 return;
