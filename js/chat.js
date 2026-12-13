@@ -354,6 +354,8 @@
     }
 
     const CHAVE_CACHE_CONVERSA = "ma_chat_preload_v1:";
+    const CHAVE_CACHE_MENSAGENS = "ma_chat_messages_v1:";
+    const preCarregamentosMensagens = new Set();
 
     function salvarDadosPreCarregados(contato, idConversa) {
         const idContato = contato?.contact_id || contato?.id;
@@ -383,6 +385,57 @@
         }
     }
 
+    function preCarregarMensagens(contato, idConversa) {
+        const idContato = contato?.contact_id || contato?.id;
+        if (!usuarioAtualId || !idContato || !idConversa || !contato?.username || !supabaseClient) return;
+
+        const chave = CHAVE_CACHE_MENSAGENS + usuarioAtualId + ":" + idContato;
+        if (preCarregamentosMensagens.has(chave)) return;
+
+        try {
+            const existente = sessionStorage.getItem(chave);
+            if (existente) {
+                const cache = JSON.parse(existente);
+                const idade = Date.now() - Number(cache.savedAt);
+                if (
+                    cache.userId === usuarioAtualId &&
+                    cache.contactId === idContato &&
+                    cache.conversationId === idConversa &&
+                    Number.isFinite(idade) &&
+                    idade >= 0 &&
+                    idade <= 30000
+                ) return;
+                sessionStorage.removeItem(chave);
+            }
+        } catch (erro) {
+            try { sessionStorage.removeItem(chave); } catch (erroRemocao) {}
+        }
+
+        preCarregamentosMensagens.add(chave);
+        supabaseClient.rpc("get_conversation_messages", { p_contact_id: idContato })
+            .then(resultado => {
+                if (resultado.error) throw resultado.error;
+                const mensagens = Array.isArray(resultado.data) ? resultado.data.slice(-80) : [];
+                if (!mensagens.length) return;
+
+                try {
+                    sessionStorage.setItem(chave, JSON.stringify({
+                        userId: usuarioAtualId,
+                        contactId: idContato,
+                        conversationId: idConversa,
+                        savedAt: Date.now(),
+                        mensagens
+                    }));
+                } catch (erro) {
+                    // O histórico completo será consultado normalmente ao abrir a conversa.
+                }
+            })
+            .catch(erro => {
+                console.warn("Pré-carregamento do histórico não concluído:", erro);
+            })
+            .finally(() => preCarregamentosMensagens.delete(chave));
+    }
+
     function abrirConversa(contato, idConversa) {
         const idContato = contato.contact_id || contato.id;
         if (idContato) {
@@ -409,6 +462,8 @@
         item.className = "chat-conversa-item";
         item.dataset.conversationId = conversaId;
         item.addEventListener("click", () => abrirConversa(contato, conversaId));
+        item.addEventListener("pointerenter", () => preCarregarMensagens(contato, conversaId), { once: true });
+        item.addEventListener("focus", () => preCarregarMensagens(contato, conversaId), { once: true });
 
         const avatar = document.createElement("div");
         avatar.className = "chat-avatar";
@@ -694,6 +749,13 @@
             listaConversas.hidden = false;
             estadoVazioConversas.hidden = true;
             atualizarIcones();
+
+            // Antecipamos o histórico das duas conversas mais recentes sem bloquear a lista.
+            contatosComMensagem.slice(0, 2).forEach((item, indice) => {
+                window.setTimeout(() => {
+                    preCarregarMensagens(item.contato, item.conversaId);
+                }, 120 + indice * 160);
+            });
         } catch (erro) {
             console.error("Erro ao carregar lista de conversas:", erro);
             listaConversas.hidden = true;
