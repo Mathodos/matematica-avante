@@ -1096,3 +1096,9 @@
 html.chat-sem-overlay-global.verificando-sessao::before {
     display: none;
 }
+
+/* Oculta somente a tela global de verificação de sessão nesta página. */
+html.verificando-sessao:has(body.pagina-chat)::before {
+    display: none;
+    content: none;
+}
