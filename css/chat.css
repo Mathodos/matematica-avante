@@ -1090,3 +1090,9 @@
 .chat-carregando-conversas[hidden] {
     display: none !important;
 }
+
+
+/* Oculta somente a tela global de verificação nesta página. */
+html.chat-sem-overlay-global.verificando-sessao::before {
+    display: none;
+}
