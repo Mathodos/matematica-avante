@@ -389,7 +389,8 @@
         const idContato = contato?.contact_id || contato?.id;
         if (!usuarioAtualId || !idContato || !idConversa || !contato?.username || !supabaseClient) return;
 
-        const chave = CHAVE_CACHE_MENSAGENS + usuarioAtualId + ":" + idContato;
+        const idUsuario = usuarioAtualId;
+        const chave = CHAVE_CACHE_MENSAGENS + idUsuario + ":" + idContato;
         if (preCarregamentosMensagens.has(chave)) return;
 
         try {
@@ -398,9 +399,10 @@
                 const cache = JSON.parse(existente);
                 const idade = Date.now() - Number(cache.savedAt);
                 if (
-                    cache.userId === usuarioAtualId &&
+                    cache.userId === idUsuario &&
                     cache.contactId === idContato &&
                     cache.conversationId === idConversa &&
+                    Array.isArray(cache.mensagens) &&
                     Number.isFinite(idade) &&
                     idade >= 0 &&
                     idade <= 30000
@@ -415,12 +417,13 @@
         supabaseClient.rpc("get_conversation_messages", { p_contact_id: idContato })
             .then(resultado => {
                 if (resultado.error) throw resultado.error;
+                if (usuarioAtualId !== idUsuario) return;
                 const mensagens = Array.isArray(resultado.data) ? resultado.data.slice(-80) : [];
                 if (!mensagens.length) return;
 
                 try {
                     sessionStorage.setItem(chave, JSON.stringify({
-                        userId: usuarioAtualId,
+                        userId: idUsuario,
                         contactId: idContato,
                         conversationId: idConversa,
                         savedAt: Date.now(),
@@ -723,8 +726,7 @@
                 return;
             }
 
-            // Mantém os dados das conversas recentes prontos para a próxima página.
-            // O cache é temporário, limitado à sessão e não contém mensagens.
+            // Mantém perfil e ID da conversa prontos; o histórico usa cache separado de curta duração.
             contatosComMensagem.slice(0, 12).forEach(item => {
                 salvarDadosPreCarregados(item.contato, item.conversaId);
             });
