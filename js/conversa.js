@@ -1201,7 +1201,28 @@
         atualizarIndicadorVisto();
     }
 
-    function renderizarListaMensagens(data) {
+    function renderizarListaMensagens(data, preservarPosicao = false) {
+        let ancoraId = null;
+        let deslocamentoAncora = 0;
+        let scrollTopAnterior = lista.scrollTop;
+        let estavaNoFim = true;
+
+        if (preservarPosicao && !lista.hidden) {
+            const distanciaAteOFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
+            estavaNoFim = distanciaAteOFim <= 80;
+
+            if (!estavaNoFim) {
+                const topoLista = lista.getBoundingClientRect().top;
+                const mensagemVisivel = Array.from(lista.querySelectorAll(".conversa-mensagem"))
+                    .find(item => item.getBoundingClientRect().bottom > topoLista);
+
+                if (mensagemVisivel) {
+                    ancoraId = mensagemVisivel.dataset.messageId;
+                    deslocamentoAncora = mensagemVisivel.getBoundingClientRect().top - topoLista;
+                }
+            }
+        }
+
         const fragmento = document.createDocumentFragment();
         lista.replaceChildren();
         mensagensRenderizadas.clear();
@@ -1216,7 +1237,21 @@
         lista.hidden = false;
         formulario.hidden = false;
         atualizarIndicadorVisto();
-        rolarParaFim();
+
+        if (preservarPosicao && !estavaNoFim) {
+            const ancora = ancoraId
+                ? lista.querySelector('[data-message-id="' + ancoraId + '"]')
+                : null;
+
+            if (ancora) {
+                const deslocamentoAtual = ancora.getBoundingClientRect().top - lista.getBoundingClientRect().top;
+                lista.scrollTop += deslocamentoAtual - deslocamentoAncora;
+            } else {
+                lista.scrollTop = scrollTopAnterior;
+            }
+        } else {
+            rolarParaFim();
+        }
     }
 
     async function carregarMensagens() {
@@ -1243,7 +1278,7 @@
             throw error;
         }
 
-        renderizarListaMensagens(data || []);
+        renderizarListaMensagens(data || [], Boolean(mensagensCache));
     }
 
     async function iniciarConversa() {
