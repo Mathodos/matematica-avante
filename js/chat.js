@@ -357,7 +357,7 @@
 
     function salvarDadosPreCarregados(contato, idConversa) {
         const idContato = contato?.contact_id || contato?.id;
-        if (!usuarioAtualId || !idContato || !idConversa) return;
+        if (!usuarioAtualId || !idContato || !idConversa || !contato?.username) return;
 
         const dados = {
             userId: usuarioAtualId,
