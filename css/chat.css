@@ -1018,3 +1018,51 @@
 .modo-escuro .chat-dev-verificado-equipe {
     color: #ddfbff;
 }
+
+
+/* Indicador animado enquanto a lista de conversas é carregada. */
+.chat-carregando-conversas {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 35px 22px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+.chat-carregando-spinner {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border: 3px solid #dbeafe;
+    border-top-color: #4169e1;
+    border-radius: 50%;
+    animation: chat-carregando-giro 0.8s linear infinite;
+}
+
+.chat-carregando-spinner[hidden] {
+    display: none !important;
+}
+
+@keyframes chat-carregando-giro {
+    to { transform: rotate(360deg); }
+}
+
+.modo-escuro .chat-carregando-conversas {
+    color: #cbd5e1;
+}
+
+.modo-escuro .chat-carregando-spinner {
+    border-color: #29456f;
+    border-top-color: #93b4ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat-carregando-spinner {
+        animation: none;
+    }
+}
