@@ -297,6 +297,7 @@
     const badgeNotificacoes = document.getElementById("notificacoesChatBadge");
     const listaConversas = document.getElementById("listaConversas");
     const estadoVazioConversas = document.getElementById("estadoVazioConversas");
+    const estadoCarregandoConversas = document.getElementById("estadoCarregandoConversas");
     let canalListaMensagens = null;
     let amigosDaLista = [];
     let usuarioAtualId = null;
@@ -597,6 +598,13 @@
         }
 
         recarregandoConversas = true;
+        const jaTemConversasExibidas = !listaConversas.hidden && listaConversas.children.length > 0;
+        if (!jaTemConversasExibidas && estadoCarregandoConversas) {
+            estadoCarregandoConversas.textContent = "Carregando conversas...";
+            estadoCarregandoConversas.hidden = false;
+            estadoVazioConversas.hidden = true;
+            listaConversas.hidden = true;
+        }
         try {
             if (!usuarioAtualId) {
                 const { data: sessao, error: erroSessao } = await supabaseClient.auth.getUser();
@@ -630,6 +638,8 @@
 
             itensPorConversa.clear();
 
+            if (estadoCarregandoConversas) estadoCarregandoConversas.hidden = true;
+
             if (!contatosComMensagem.length) {
                 listaConversas.replaceChildren();
                 listaConversas.hidden = true;
@@ -659,8 +669,21 @@
             atualizarIcones();
         } catch (erro) {
             console.error("Erro ao carregar lista de conversas:", erro);
-            listaConversas.hidden = true;
-            estadoVazioConversas.hidden = false;
+            if (estadoCarregandoConversas) {
+                if (jaTemConversasExibidas) {
+                    estadoCarregandoConversas.hidden = true;
+                } else {
+                    estadoCarregandoConversas.textContent = "Não foi possível carregar as conversas. Tente novamente.";
+                    estadoCarregandoConversas.hidden = false;
+                }
+            }
+            if (jaTemConversasExibidas) {
+                listaConversas.hidden = false;
+                estadoVazioConversas.hidden = true;
+            } else {
+                listaConversas.hidden = true;
+                estadoVazioConversas.hidden = true;
+            }
         } finally {
             recarregandoConversas = false;
             if (recargaPendente) {
