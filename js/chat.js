@@ -600,7 +600,10 @@
         recarregandoConversas = true;
         const jaTemConversasExibidas = !listaConversas.hidden && listaConversas.children.length > 0;
         if (!jaTemConversasExibidas && estadoCarregandoConversas) {
-            estadoCarregandoConversas.textContent = "Carregando conversas...";
+            const textoCarregando = document.getElementById("textoCarregandoConversas");
+            const iconeCarregando = document.getElementById("iconeCarregandoConversas");
+            if (textoCarregando) textoCarregando.textContent = "Carregando conversas...";
+            if (iconeCarregando) iconeCarregando.hidden = false;
             estadoCarregandoConversas.hidden = false;
             estadoVazioConversas.hidden = true;
             listaConversas.hidden = true;
@@ -673,7 +676,10 @@
                 if (jaTemConversasExibidas) {
                     estadoCarregandoConversas.hidden = true;
                 } else {
-                    estadoCarregandoConversas.textContent = "Não foi possível carregar as conversas. Tente novamente.";
+                    const textoCarregando = document.getElementById("textoCarregandoConversas");
+                    const iconeCarregando = document.getElementById("iconeCarregandoConversas");
+                    if (textoCarregando) textoCarregando.textContent = "Não foi possível carregar as conversas. Tente novamente.";
+                    if (iconeCarregando) iconeCarregando.hidden = true;
                     estadoCarregandoConversas.hidden = false;
                 }
             }
