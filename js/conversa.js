@@ -77,6 +77,33 @@
         }
     }
 
+    function consumirMensagensPreCarregadas(userId, targetId, idConversa) {
+        const chave = "ma_chat_messages_v1:" + userId + ":" + targetId;
+
+        try {
+            const armazenado = sessionStorage.getItem(chave);
+            if (!armazenado) return null;
+            sessionStorage.removeItem(chave);
+
+            const dados = JSON.parse(armazenado);
+            const idade = Date.now() - Number(dados.savedAt);
+
+            if (
+                dados.userId !== userId ||
+                dados.contactId !== targetId ||
+                dados.conversationId !== idConversa ||
+                !Number.isFinite(idade) ||
+                idade < 0 ||
+                idade > 30000 ||
+                !Array.isArray(dados.mensagens)
+            ) return null;
+
+            return dados.mensagens;
+        } catch (erro) {
+            return null;
+        }
+    }
+
     function mostrarEstado(texto, erro) {
         estado.textContent = texto;
         estado.classList.toggle("erro", Boolean(erro));
@@ -1174,14 +1201,7 @@
         atualizarIndicadorVisto();
     }
 
-    async function carregarMensagens() {
-        const { data, error } = await supabaseClient.rpc(
-            "get_conversation_messages",
-            { p_contact_id: contatoId }
-        );
-
-        if (error) throw error;
-
+    function renderizarListaMensagens(data) {
         const fragmento = document.createDocumentFragment();
         lista.replaceChildren();
         mensagensRenderizadas.clear();
@@ -1197,6 +1217,33 @@
         formulario.hidden = false;
         atualizarIndicadorVisto();
         rolarParaFim();
+    }
+
+    async function carregarMensagens() {
+        const mensagensCache = consumirMensagensPreCarregadas(
+            usuarioAtual.id,
+            contatoId,
+            conversaId
+        );
+
+        if (mensagensCache) {
+            renderizarListaMensagens(mensagensCache);
+        }
+
+        const { data, error } = await supabaseClient.rpc(
+            "get_conversation_messages",
+            { p_contact_id: contatoId }
+        );
+
+        if (error) {
+            if (mensagensCache) {
+                console.warn("Não foi possível atualizar o histórico pré-carregado:", error);
+                return;
+            }
+            throw error;
+        }
+
+        renderizarListaMensagens(data || []);
     }
 
     async function iniciarConversa() {
