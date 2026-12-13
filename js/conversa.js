@@ -44,65 +44,6 @@
     const mensagensOcultasPendentes = new Set();
     let carregandoHistorico = false;
     let mensagensPendentes = [];
-    let ultimaChaveDataRenderizada = null;
-    let convitesDesafioPromise = null;
-
-    function consumirDadosPreCarregados(userId, targetId) {
-        const chave = "ma_chat_preload_v1:" + userId + ":" + targetId;
-
-        try {
-            const armazenado = sessionStorage.getItem(chave);
-            if (!armazenado) return null;
-            sessionStorage.removeItem(chave);
-
-            const dados = JSON.parse(armazenado);
-            const idade = Date.now() - Number(dados.savedAt);
-
-            if (
-                dados.userId !== userId ||
-                dados.contactId !== targetId ||
-                !Number.isFinite(idade) ||
-                idade < 0 ||
-                idade > 60000 ||
-                !dados.conversationId ||
-                !dados.perfil ||
-                dados.perfil.id !== targetId
-            ) {
-                return null;
-            }
-
-            return dados;
-        } catch (erro) {
-            return null;
-        }
-    }
-
-    function consumirMensagensPreCarregadas(userId, targetId, idConversa) {
-        const chave = "ma_chat_messages_v1:" + userId + ":" + targetId;
-
-        try {
-            const armazenado = sessionStorage.getItem(chave);
-            if (!armazenado) return null;
-            sessionStorage.removeItem(chave);
-
-            const dados = JSON.parse(armazenado);
-            const idade = Date.now() - Number(dados.savedAt);
-
-            if (
-                dados.userId !== userId ||
-                dados.contactId !== targetId ||
-                dados.conversationId !== idConversa ||
-                !Number.isFinite(idade) ||
-                idade < 0 ||
-                idade > 30000 ||
-                !Array.isArray(dados.mensagens)
-            ) return null;
-
-            return dados.mensagens;
-        } catch (erro) {
-            return null;
-        }
-    }
 
     function mostrarEstado(texto, erro) {
         estado.textContent = texto;
@@ -804,9 +745,6 @@
             const marcadorData = lista.querySelector('.conversa-separador-data[data-date-key="' + chaveData + '"]');
             if (marcadorData) marcadorData.remove();
         }
-        const mensagensRestantes = lista.querySelectorAll(".conversa-mensagem");
-        const ultimaMensagemRestante = mensagensRestantes[mensagensRestantes.length - 1];
-        ultimaChaveDataRenderizada = ultimaMensagemRestante?.dataset.dateKey || null;
         mensagensRenderizadas.delete(id);
         mensagensPorId.delete(id);
         atualizarEstadoVazio();
@@ -841,29 +779,16 @@
     async function renderizarAcoesConviteDesafio(challengeId, container) {
         container.replaceChildren();
 
-        let convite;
-        try {
-            if (!convitesDesafioPromise) {
-                convitesDesafioPromise = supabaseClient.rpc("get_friend_challenge_invitations")
-                    .then(resultado => {
-                        if (resultado.error) throw resultado.error;
-                        return resultado.data || [];
-                    })
-                    .catch(erro => {
-                        convitesDesafioPromise = null;
-                        throw erro;
-                    });
-            }
-
-            const convites = await convitesDesafioPromise;
-            convite = convites.find(item => item.id === challengeId);
-            if (!convite) {
-                container.textContent = "Este convite expirou ou não está mais disponível.";
-                return;
-            }
-        } catch (erro) {
+        const { data, error } = await supabaseClient.rpc("get_friend_challenge_invitations");
+        if (error) {
             container.textContent = "Não foi possível verificar este convite.";
-            console.error("Erro ao consultar convite de desafio:", erro);
+            console.error("Erro ao consultar convite de desafio:", error);
+            return;
+        }
+
+        const convite = (data || []).find(item => item.id === challengeId);
+        if (!convite) {
+            container.textContent = "Este convite expirou ou não está mais disponível.";
             return;
         }
 
@@ -1054,15 +979,13 @@
         }
     }
 
-    function renderizarMensagem(mensagem, destino = lista, emLote = false) {
+    function renderizarMensagem(mensagem) {
         if (!mensagem || mensagensRenderizadas.has(mensagem.id) || mensagensOcultasPendentes.has(mensagem.id)) return;
         mensagensRenderizadas.add(mensagem.id);
         mensagensPorId.set(mensagem.id, mensagem);
 
-        if (destino === lista) {
-            const avisoVazio = lista.querySelector(".conversa-estado");
-            if (avisoVazio) avisoVazio.remove();
-        }
+        const avisoVazio = lista.querySelector(".conversa-estado");
+        if (avisoVazio) avisoVazio.remove();
 
         const item = document.createElement("article");
         item.className = "conversa-mensagem " + (mensagem.sender_id === usuarioAtual.id ? "enviada" : "recebida");
@@ -1152,9 +1075,11 @@
         const chaveData = obterChaveDataMensagem(mensagem.created_at);
         item.dataset.dateKey = chaveData || "";
 
-        const distanciaAteOFim = emLote ? Infinity : lista.scrollHeight - lista.scrollTop - lista.clientHeight;
-        const conversaEstavaNoFim = !emLote && !lista.hidden && distanciaAteOFim <= 80;
-        const ultimaChaveData = ultimaChaveDataRenderizada;
+        const distanciaAteOFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
+        const conversaEstavaNoFim = !lista.hidden && distanciaAteOFim <= 80;
+        const mensagensAnteriores = lista.querySelectorAll(".conversa-mensagem");
+        const ultimaMensagem = mensagensAnteriores[mensagensAnteriores.length - 1];
+        const ultimaChaveData = ultimaMensagem ? ultimaMensagem.dataset.dateKey : null;
 
         if (chaveData && chaveData !== ultimaChaveData) {
             const marcadorData = document.createElement("div");
@@ -1163,16 +1088,12 @@
             const textoData = document.createElement("span");
             textoData.textContent = formatarMarcadorDataMensagem(mensagem.created_at);
             marcadorData.appendChild(textoData);
-            destino.appendChild(marcadorData);
+            lista.appendChild(marcadorData);
         }
 
-        destino.appendChild(item);
-        ultimaChaveDataRenderizada = chaveData || null;
-
-        if (!emLote) {
-            atualizarIndicadorVisto();
-            if (conversaEstavaNoFim) rolarParaFim();
-        }
+        lista.appendChild(item);
+        atualizarIndicadorVisto();
+        if (conversaEstavaNoFim) rolarParaFim();
     }
     async function marcarConversaComoLida() {
         if (!contatoId) return;
@@ -1201,84 +1122,22 @@
         atualizarIndicadorVisto();
     }
 
-    function renderizarListaMensagens(data, preservarPosicao = false) {
-        let ancoraId = null;
-        let deslocamentoAncora = 0;
-        let scrollTopAnterior = lista.scrollTop;
-        let estavaNoFim = true;
-
-        if (preservarPosicao && !lista.hidden) {
-            const distanciaAteOFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight;
-            estavaNoFim = distanciaAteOFim <= 80;
-
-            if (!estavaNoFim) {
-                const topoLista = lista.getBoundingClientRect().top;
-                const mensagemVisivel = Array.from(lista.querySelectorAll(".conversa-mensagem"))
-                    .find(item => item.getBoundingClientRect().bottom > topoLista);
-
-                if (mensagemVisivel) {
-                    ancoraId = mensagemVisivel.dataset.messageId;
-                    deslocamentoAncora = mensagemVisivel.getBoundingClientRect().top - topoLista;
-                }
-            }
-        }
-
-        const fragmento = document.createDocumentFragment();
-        lista.replaceChildren();
-        mensagensRenderizadas.clear();
-        mensagensPorId.clear();
-        ultimaChaveDataRenderizada = null;
-
-        (data || []).forEach(mensagem => renderizarMensagem(mensagem, fragmento, true));
-        lista.appendChild(fragmento);
-
-        atualizarEstadoVazio();
-        estado.hidden = true;
-        lista.hidden = false;
-        formulario.hidden = false;
-        atualizarIndicadorVisto();
-
-        if (preservarPosicao && !estavaNoFim) {
-            const ancora = ancoraId
-                ? lista.querySelector('[data-message-id="' + ancoraId + '"]')
-                : null;
-
-            if (ancora) {
-                const deslocamentoAtual = ancora.getBoundingClientRect().top - lista.getBoundingClientRect().top;
-                lista.scrollTop += deslocamentoAtual - deslocamentoAncora;
-            } else {
-                lista.scrollTop = scrollTopAnterior;
-            }
-        } else {
-            rolarParaFim();
-        }
-    }
-
     async function carregarMensagens() {
-        const mensagensCache = consumirMensagensPreCarregadas(
-            usuarioAtual.id,
-            contatoId,
-            conversaId
-        );
-
-        if (mensagensCache) {
-            renderizarListaMensagens(mensagensCache);
-        }
-
         const { data, error } = await supabaseClient.rpc(
             "get_conversation_messages",
             { p_contact_id: contatoId }
         );
 
-        if (error) {
-            if (mensagensCache) {
-                console.warn("Não foi possível atualizar o histórico pré-carregado:", error);
-                return;
-            }
-            throw error;
-        }
-
-        renderizarListaMensagens(data || [], Boolean(mensagensCache));
+        if (error) throw error;
+        lista.replaceChildren();
+        mensagensRenderizadas.clear();
+        mensagensPorId.clear();
+        (data || []).forEach(renderizarMensagem);
+        atualizarEstadoVazio();
+        estado.hidden = true;
+        lista.hidden = false;
+        formulario.hidden = false;
+        rolarParaFim();
     }
 
     async function iniciarConversa() {
@@ -1292,59 +1151,43 @@
 
         usuarioAtual = sessao.user;
 
-        const cachePreCarregado = contatoPorId
-            ? consumirDadosPreCarregados(usuarioAtual.id, contatoIdParam)
-            : null;
-
-        const consultaPerfilAtual = supabaseClient
+        const { data: perfilAtual, error: erroPerfilAtual } = await supabaseClient
             .from("profiles")
             .select("tipo_usuario")
             .eq("id", usuarioAtual.id)
             .single();
 
-        let consultaPerfilContato;
-        if (cachePreCarregado) {
-            consultaPerfilContato = Promise.resolve({
-                data: cachePreCarregado.perfil,
-                error: null
-            });
-        } else if (contatoPorId) {
-            consultaPerfilContato = supabaseClient.rpc(
-                "get_chat_contact_profile",
-                { p_contact_id: contatoIdParam }
-            );
-        } else {
-            consultaPerfilContato = supabaseClient.rpc(
-                "get_public_profile",
-                { p_username: username }
-            );
-        }
-
-        const [resultadoPerfilAtual, resultadoPerfilContato] = await Promise.all([
-            consultaPerfilAtual,
-            consultaPerfilContato
-        ]);
-
-        if (resultadoPerfilAtual.error || !resultadoPerfilAtual.data) {
+        if (erroPerfilAtual || !perfilAtual) {
             throw new Error("Não foi possível identificar as permissões da sua conta.");
         }
 
-        usuarioAtualEhDev = resultadoPerfilAtual.data.tipo_usuario === "dev";
+        usuarioAtualEhDev = perfilAtual.tipo_usuario === "dev";
 
-        let perfil = Array.isArray(resultadoPerfilContato.data)
-            ? resultadoPerfilContato.data[0]
-            : resultadoPerfilContato.data;
-
-        if (resultadoPerfilContato.error) throw resultadoPerfilContato.error;
-
-        if (!perfil && !contatoPorId) {
-            // Compatibilidade com links antigos de conversa que ainda usam ?usuario=.
-            const { data: contatoData, error: contatoError } = await supabaseClient.rpc(
-                "get_chat_contact_profile_by_username",
+        let perfil;
+        if (contatoPorId) {
+            const { data, error } = await supabaseClient.rpc(
+                "get_chat_contact_profile",
+                { p_contact_id: contatoIdParam }
+            );
+            if (error) throw error;
+            perfil = Array.isArray(data) ? data[0] : data;
+        } else {
+            const { data, error } = await supabaseClient.rpc(
+                "get_public_profile",
                 { p_username: username }
             );
-            if (contatoError) throw contatoError;
-            perfil = Array.isArray(contatoData) ? contatoData[0] : contatoData;
+            if (error) throw error;
+            perfil = Array.isArray(data) ? data[0] : data;
+
+            // Compatibilidade com links antigos de conversa que ainda usam ?usuario=.
+            if (!perfil) {
+                const { data: contatoData, error: contatoError } = await supabaseClient.rpc(
+                    "get_chat_contact_profile_by_username",
+                    { p_username: username }
+                );
+                if (contatoError) throw contatoError;
+                perfil = Array.isArray(contatoData) ? contatoData[0] : contatoData;
+            }
         }
 
         if (!perfil || perfil.id === usuarioAtual.id) throw new Error("Perfil não encontrado ou conversa indisponível.");
@@ -1353,44 +1196,39 @@
         contatoEhDev = perfil.tipo_usuario === "dev";
         contatoBloqueouUsuario = Boolean(perfil.is_blocked);
 
-        const [resultadoConversa, resultadoBloqueio, resultadoLeituraRestrita] = await Promise.all([
-            cachePreCarregado?.conversationId
-                ? Promise.resolve({ data: cachePreCarregado.conversationId, error: null })
-                : supabaseClient.rpc(
-                    "get_friend_conversation_id",
-                    { p_contact_id: contatoId }
-                ),
-            supabaseClient.rpc(
-                "get_chat_block_status",
-                { p_contact_id: contatoId }
-            ),
-            supabaseClient.rpc(
-                "get_chat_conversation_read_only",
-                { p_contact_id: contatoId }
-            )
-        ]);
+        const { data: idConversa, error: conversaErro } = await supabaseClient.rpc(
+            "get_friend_conversation_id",
+            { p_contact_id: contatoId }
+        );
+        if (conversaErro) throw conversaErro;
+        if (!idConversa) throw new Error("A conversa não está disponível.");
+        conversaId = idConversa;
 
-        if (resultadoConversa.error) throw resultadoConversa.error;
-        if (!resultadoConversa.data) throw new Error("A conversa não está disponível.");
-        conversaId = resultadoConversa.data;
-
-        // O fundo é carregado em paralelo com a preparação das mensagens e não bloqueia a abertura.
-        carregarFundoConversa().catch(erroFundo => {
+        try {
+            await carregarFundoConversa();
+        } catch (erroFundo) {
             console.error("Não foi possível carregar o plano de fundo salvo:", erroFundo);
             caminhoFundoConversa = null;
             aplicarUrlFundoConversa(null);
-        });
+        }
 
-        if (resultadoBloqueio.error) throw resultadoBloqueio.error;
-        const bloqueio = Array.isArray(resultadoBloqueio.data)
-            ? resultadoBloqueio.data[0]
-            : resultadoBloqueio.data;
+        const { data: statusBloqueio, error: erroStatusBloqueio } = await supabaseClient.rpc(
+            "get_chat_block_status",
+            { p_contact_id: contatoId }
+        );
+        if (erroStatusBloqueio) throw erroStatusBloqueio;
+        const bloqueio = Array.isArray(statusBloqueio) ? statusBloqueio[0] : statusBloqueio;
         bloqueadoPorMim = Boolean(bloqueio?.blocked_by_me);
         contatoBloqueouUsuario = contatoBloqueouUsuario || Boolean(bloqueio?.blocked_me);
         atualizarMenuBloqueio();
 
-        if (resultadoLeituraRestrita.error) throw resultadoLeituraRestrita.error;
-        somenteLeitura = Boolean(resultadoLeituraRestrita.data);
+        const { data: leituraRestrita, error: erroLeituraRestrita } = await supabaseClient.rpc(
+            "get_chat_conversation_read_only",
+            { p_contact_id: contatoId }
+        );
+        if (erroLeituraRestrita) throw erroLeituraRestrita;
+
+        somenteLeitura = Boolean(leituraRestrita);
         if (somenteLeitura) {
             campo.disabled = true;
             botaoEnviar.disabled = true;
@@ -1517,11 +1355,9 @@
                 }
             });
 
-        await Promise.all([
-            carregarMensagens(),
-            marcarConversaComoLida(),
-            carregarUltimaLeituraContato()
-        ]);
+        await carregarMensagens();
+        await marcarConversaComoLida();
+        await carregarUltimaLeituraContato();
         // Atualiza o texto com frequência para acompanhar a mudança de minuto.
         intervaloRecibo = window.setInterval(atualizarIndicadorVisto, 15000);
         carregandoHistorico = false;
