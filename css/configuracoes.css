@@ -477,3 +477,21 @@
 .modo-escuro .config-senha-olho {
     color: #c3d0e3;
 }
+
+
+/* Organização do cartão Conta em telas menores */
+@media (max-width: 680px) {
+    .config-grupo[aria-labelledby="titulo-conta"] .config-conta-acoes {
+        align-items: stretch;
+        gap: 10px;
+    }
+    .config-grupo[aria-labelledby="titulo-conta"] .config-opcao-texto {
+        align-self: stretch;
+        width: 100%;
+        text-align: left;
+    }
+    .config-grupo[aria-labelledby="titulo-conta"] .config-conta-acoes > button {
+        justify-content: center;
+        min-height: 48px;
+    }
+}
