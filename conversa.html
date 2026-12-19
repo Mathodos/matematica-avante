@@ -7,7 +7,7 @@
     <title>Conversa - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css?v=20261206-no-favorites-2">
     <link rel="stylesheet" href="css/chat.css?v=20261206-no-favorites-2">
-    <link rel="stylesheet" href="css/conversa.css?v=20261219-limite-largura-mensagem-1">
+    <link rel="stylesheet" href="css/conversa.css?v=20261219-selecao-mensagens-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="manifest" href="manifest.webmanifest">
@@ -61,6 +61,13 @@
                 </div>
             </div>
         </div>
+        <div id="barraSelecaoMensagens" class="conversa-barra-selecao" hidden aria-label="Ações das mensagens selecionadas">
+            <button id="botaoCancelarSelecao" type="button" aria-label="Cancelar seleção" title="Cancelar seleção"><i data-lucide="x"></i></button>
+            <strong id="contadorMensagensSelecionadas" aria-live="polite">1 selecionada</strong>
+            <span class="conversa-barra-selecao-espaco"></span>
+            <button id="botaoCopiarMensagens" type="button" aria-label="Copiar mensagens" title="Copiar"><i data-lucide="copy"></i></button>
+            <button id="botaoApagarMensagens" type="button" aria-label="Apagar mensagens" title="Apagar"><i data-lucide="trash-2"></i></button>
+        </div>
     </header>
 
     <main class="conversa-container">
@@ -71,6 +78,16 @@
             <button id="enviarMensagem" type="submit" aria-label="Enviar mensagem"><i data-lucide="send"></i></button>
         </form>
     </main>
+
+    <div id="modalAcoesSelecao" class="conversa-selecao-modal" hidden>
+        <section class="conversa-selecao-dialogo" role="dialog" aria-modal="true" aria-labelledby="tituloAcoesSelecao">
+            <h2 id="tituloAcoesSelecao">Apagar mensagens</h2>
+            <p id="textoAcoesSelecao">Escolha como deseja apagar as mensagens selecionadas.</p>
+            <button id="botaoApagarSelecaoMim" type="button">Apagar para mim</button>
+            <button id="botaoApagarSelecaoTodos" type="button" class="conversa-selecao-perigoso">Apagar para todos</button>
+            <button id="botaoCancelarAcoesSelecao" type="button" class="conversa-selecao-cancelar">Cancelar</button>
+        </section>
+    </div>
 
     <div id="modalFundoConversa" class="conversa-fundo-modal" hidden>
         <section class="conversa-fundo-dialogo" role="dialog" aria-modal="true" aria-labelledby="tituloFundoConversa">
@@ -91,6 +108,6 @@
 
     <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
     <script src="js/notificacoes-push.js"></script>
-    <script src="js/conversa.js?v=20261219-selecionar-mensagem-1"></script>
+    <script src="js/conversa.js?v=20261219-selecao-mensagens-1"></script>
 </body>
 </html>
