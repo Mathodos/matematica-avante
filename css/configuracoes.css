@@ -317,13 +317,15 @@
 
 
 /* Controle expansível das permissões de solicitações de amizade */
-.config-permissoes-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+.config-permissoes-cabecalho {
+    position: relative;
     width: 100%;
-    padding: 0 8px 0 0;
+    padding-right: 30px;
+}
+.config-permissoes-toggle {
+    display: block;
+    width: 100%;
+    padding: 0;
     border: 0;
     background: transparent;
     color: inherit;
@@ -337,26 +339,17 @@
     font-weight: 700;
 }
 .config-permissoes-seta {
+    position: absolute;
+    top: 50%;
+    right: 8px;
     width: 18px;
     height: 18px;
-    flex: 0 0 18px;
     color: #8993a3;
-    position: relative;
-    top: 2px;
+    transform: translateY(-50%);
     transition: transform 0.2s;
 }
 .config-permissoes-toggle[aria-expanded="true"] .config-permissoes-seta {
-    transform: rotate(180deg);
-}
-
-/* Centraliza verticalmente a seta do painel de usuários bloqueados */
-#botaoUsuariosBloqueados .config-permissoes-seta {
-    top: 0;
-}
-
-/* Centraliza verticalmente a seta das permissões de amizade */
-#botaoPermissoesAmizade .config-permissoes-seta {
-    top: 0;
+    transform: translateY(-50%) rotate(180deg);
 }
 .config-permissoes-toggle:focus-visible {
     outline: 3px solid #93c5fd;
