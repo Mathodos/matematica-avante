@@ -814,7 +814,7 @@
             ? quantidadeSolicitacoesRecebidas + quantidadeNotificacoesProfessorNaoLidas + quantidadeAlertasNaoLidos
             : 0;
         badgeNotificacoes.hidden = total === 0;
-        badgeNotificacoes.textContent = total ? String(total) : "";
+        badgeNotificacoes.textContent = total > 99 ? "99+" : total ? String(total) : "";
     }
 
     function formatarDataNotificacao(data) {
