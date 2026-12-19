@@ -336,7 +336,7 @@
 .config-permissoes-seta {
     flex: 0 0 auto;
     color: #8993a3;
-    font-size: 13px;
+    font-size: 17px;
     line-height: 1;
 }
 .config-permissoes-toggle:focus-visible {
