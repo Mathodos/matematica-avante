@@ -465,6 +465,7 @@
     width: 19px;
     height: 19px;
     margin: 0;
+    opacity: 0.5;
 }
 .config-senha-olho:focus-visible {
     outline: 2px solid #60a5fa;
