@@ -1095,7 +1095,7 @@
         const texto = itens
             .map(item => mensagensPorId.get(item.dataset.messageId)?.body || "")
             .filter(Boolean)
-            .join("\\n");
+            .join("\n");
         if (!texto) return;
 
         try {
@@ -1161,6 +1161,15 @@
     });
     if (botaoApagarSelecaoMim) botaoApagarSelecaoMim.addEventListener("click", () => apagarMensagensSelecionadas("mim"));
     if (botaoApagarSelecaoTodos) botaoApagarSelecaoTodos.addEventListener("click", () => apagarMensagensSelecionadas("todos"));
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key !== "Escape") return;
+        if (modalAcoesSelecao && !modalAcoesSelecao.hidden) {
+            modalAcoesSelecao.hidden = true;
+        } else if (mensagensSelecionadas.size) {
+            encerrarModoSelecao();
+        }
+    });
 
     function renderizarMensagem(mensagem) {
         if (!mensagem || mensagensRenderizadas.has(mensagem.id) || mensagensOcultasPendentes.has(mensagem.id)) return;
