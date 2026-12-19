@@ -7,7 +7,7 @@
     <title>Configurações - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-bloqueados-1">
+    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-permissoes-retratil-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -62,8 +62,12 @@
         <section class="config-grupo" aria-labelledby="titulo-privacidade">
             <div class="config-grupo-titulo"><i data-lucide="shield-check"></i><div><h2 id="titulo-privacidade">Privacidade e amizades</h2><p>Controle quem pode interagir com você.</p></div></div>
             <div class="config-opcao config-opcao-coluna">
-                <div class="config-opcao-texto"><strong>Quem pode enviar solicitações de amizade?</strong><span>Escolha quem pode enviar pedidos.</span></div>
-                <div class="config-permissoes">
+                <button id="botaoPermissoesAmizade" class="config-permissoes-toggle" type="button" aria-expanded="false" aria-controls="painelPermissoesAmizade">
+                    <span>Quem pode enviar solicitações de amizade?</span>
+                    <span class="config-permissoes-seta" aria-hidden="true">▲</span>
+                </button>
+                <span class="config-permissoes-descricao">Escolha quem pode enviar pedidos.</span>
+                <div id="painelPermissoesAmizade" class="config-permissoes" hidden>
                     <label class="config-permissao"><span><i data-lucide="graduation-cap"></i><span><strong>Alunos</strong><small>Contas do tipo aluno</small></span></span><input id="configAmizadeAluno" type="checkbox"><span class="config-switch-visual"></span></label>
                     <label class="config-permissao"><span><i data-lucide="book-open-check"></i><span><strong>Professores</strong><small>Contas do tipo professor</small></span></span><input id="configAmizadeProfessor" type="checkbox"><span class="config-switch-visual"></span></label>
                     <label class="config-permissao"><span><i data-lucide="code-2"></i><span><strong>DEV</strong><small>Contas de desenvolvedor</small></span></span><input id="configAmizadeDev" type="checkbox"><span class="config-switch-visual"></span></label>
@@ -152,6 +156,6 @@
 
     <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
     <script src="js/notificacoes-push.js?v=20261205-sw-ready1"></script>
-    <script src="js/configuracoes.js?v=20261219-bloqueados-1"></script>
+    <script src="js/configuracoes.js?v=20261219-permissoes-retratil-1"></script>
 </body>
 </html>
