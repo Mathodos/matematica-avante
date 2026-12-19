@@ -601,3 +601,9 @@
 
 /* Impede o menu nativo de copiar/abrir link ao pressionar o nome do contato. */
 .conversa-nome-link { -webkit-touch-callout:none; }
+
+/* Remove o realce azul temporário de toque apenas na página da conversa. */
+.pagina-conversa,
+.pagina-conversa * {
+    -webkit-tap-highlight-color: transparent;
+}
