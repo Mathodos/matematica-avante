@@ -79,7 +79,7 @@
 .conversa-barra-selecao {
     box-sizing:border-box;
     width:100%;
-    min-height:48px;
+    min-height:80px;
     display:flex;
     align-items:center;
     gap:12px;
@@ -554,7 +554,7 @@
 
 @media(max-width:600px) {
     .conversa-barra-selecao {
-        min-height:48px;
+        min-height:72px;
         padding:12px;
     }
 }
