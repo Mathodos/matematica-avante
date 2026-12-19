@@ -1033,6 +1033,7 @@
         item.addEventListener("pointerdown", function(event) {
             if (event.pointerType === "mouse" && event.button !== 0) return;
             if (event.target.closest("button, a, input, textarea, select")) return;
+            cliqueDaPressaoLonga = false;
             if (mensagensSelecionadas.size) return;
 
             cancelarPressao();
