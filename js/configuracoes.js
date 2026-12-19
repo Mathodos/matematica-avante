@@ -327,6 +327,80 @@
 
     const botaoSairConfiguracoes = document.getElementById("botaoSairConfiguracoes");
     const botaoExcluirConta = document.getElementById("botaoExcluirConta");
+    const botaoConsultarEmail = document.getElementById("botaoConsultarEmail");
+    const emailContaValor = document.getElementById("emailContaValor");
+    const botaoAlterarSenha = document.getElementById("botaoAlterarSenha");
+    const formularioAlterarSenha = document.getElementById("formularioAlterarSenha");
+    const statusConta = document.getElementById("statusConta");
+
+    function mostrarStatusConta(mensagem, erro = false) {
+        if (!statusConta) return;
+        statusConta.hidden = !mensagem;
+        statusConta.textContent = mensagem || "";
+        statusConta.classList.toggle("erro", Boolean(erro));
+    }
+
+    async function carregarEmailVinculado() {
+        if (!botaoConsultarEmail || !emailContaValor) return;
+        try {
+            const { data: { user }, error } = await supabaseClient.auth.getUser();
+            if (error || !user) throw error || new Error("Sessão não encontrada.");
+            emailContaValor.textContent = user.email || "Nenhum e-mail disponível.";
+            botaoConsultarEmail.disabled = false;
+            botaoConsultarEmail.addEventListener("click", () => {
+                const visivel = !emailContaValor.hidden;
+                emailContaValor.hidden = visivel;
+                botaoConsultarEmail.textContent = visivel ? "Consultar e-mail" : "Ocultar e-mail";
+            });
+        } catch (erro) {
+            console.error("Erro ao consultar e-mail vinculado:", erro);
+            botaoConsultarEmail.disabled = true;
+            mostrarStatusConta("Não foi possível consultar o e-mail vinculado.", true);
+        }
+    }
+
+    if (botaoAlterarSenha && formularioAlterarSenha) {
+        botaoAlterarSenha.addEventListener("click", () => {
+            const expandido = botaoAlterarSenha.getAttribute("aria-expanded") === "true";
+            botaoAlterarSenha.setAttribute("aria-expanded", String(!expandido));
+            formularioAlterarSenha.hidden = expandido;
+            if (!expandido) document.getElementById("novaSenhaConta")?.focus();
+            mostrarStatusConta("");
+        });
+
+        formularioAlterarSenha.addEventListener("submit", async evento => {
+            evento.preventDefault();
+            const novaSenha = document.getElementById("novaSenhaConta").value;
+            const confirmarSenha = document.getElementById("confirmarNovaSenhaConta").value;
+            const botaoSalvar = document.getElementById("botaoSalvarNovaSenha");
+
+            if (novaSenha !== confirmarSenha) {
+                mostrarStatusConta("As senhas não coincidem.", true);
+                return;
+            }
+            if (!novaSenha) {
+                mostrarStatusConta("Informe uma nova senha.", true);
+                return;
+            }
+
+            botaoSalvar.disabled = true;
+            try {
+                const { error } = await supabaseClient.auth.updateUser({ password: novaSenha });
+                if (error) throw error;
+                formularioAlterarSenha.reset();
+                formularioAlterarSenha.hidden = true;
+                botaoAlterarSenha.setAttribute("aria-expanded", "false");
+                mostrarStatusConta("Senha alterada com sucesso.");
+            } catch (erro) {
+                console.error("Erro ao alterar senha:", erro);
+                mostrarStatusConta(erro.message || "Não foi possível alterar a senha.", true);
+            } finally {
+                botaoSalvar.disabled = false;
+            }
+        });
+    }
+
+    carregarEmailVinculado();
 
     if (botaoSairConfiguracoes) {
         botaoSairConfiguracoes.addEventListener("click", async function() {
