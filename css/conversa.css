@@ -63,7 +63,7 @@
 .modo-escuro .conversa-formulario { background:#13294b; border-color:#29456f; }
 .modo-escuro .conversa-formulario textarea { color:#e2e8f0; }
 @media(max-width:600px) {
-    .conversa-barra-selecao { min-height:73px; }
+    .conversa-barra-selecao { padding-top:12px; padding-bottom:12px; }
 }
 
 @media(max-width:520px) {
@@ -81,11 +81,11 @@
 .conversa-barra-selecao {
     box-sizing:border-box;
     width:100%;
-    min-height:81px;
+    min-height:48px;
     display:flex;
     align-items:center;
     gap:12px;
-    padding:0 12px;
+    padding:16px 12px;
     background:#1e3a8a;
     color:#fff;
 }
