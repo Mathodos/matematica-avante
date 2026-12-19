@@ -186,3 +186,12 @@
         font-size: 10px;
     }
 }
+
+
+/* Mensagem exibida somente após a ação de limpar cache */
+.config-status-cache {
+    margin: 12px 0 0;
+}
+.config-status-cache[hidden] {
+    display: none !important;
+}
