@@ -290,6 +290,17 @@
         });
     }
 
+    const botaoUsuariosBloqueados = document.getElementById("botaoUsuariosBloqueados");
+    const listaUsuariosBloqueados = document.getElementById("listaUsuariosBloqueados");
+
+    if (botaoUsuariosBloqueados && listaUsuariosBloqueados) {
+        botaoUsuariosBloqueados.addEventListener("click", () => {
+            const expandido = botaoUsuariosBloqueados.getAttribute("aria-expanded") === "true";
+            botaoUsuariosBloqueados.setAttribute("aria-expanded", String(!expandido));
+            listaUsuariosBloqueados.hidden = expandido;
+        });
+    }
+
     campos.student.addEventListener("change", () => salvarAlteracoes({ allow_friend_requests_from_student: campos.student.checked }));
     campos.teacher.addEventListener("change", () => salvarAlteracoes({ allow_friend_requests_from_teacher: campos.teacher.checked }));
     campos.dev.addEventListener("change", () => salvarAlteracoes({ allow_friend_requests_from_dev: campos.dev.checked }));
