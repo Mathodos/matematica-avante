@@ -201,7 +201,10 @@
 .config-lista-bloqueados {
     display: grid;
     gap: 9px;
-    margin-top: 14px;
+    margin-top: 15px;
+}
+.config-lista-bloqueados[hidden] {
+    display: none !important;
 }
 .config-lista-bloqueados-vazia {
     margin: 0;
