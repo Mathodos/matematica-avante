@@ -28,8 +28,13 @@
     let configuracoes = { ...padrao };
     let salvando = false;
 
-    function mostrarStatus(mensagem, erro) {
+    function mostrarStatus() {
+        // As demais configurações não exibem mensagens na página.
+    }
+
+    function mostrarStatusCache(mensagem, erro) {
         if (!status) return;
+        status.hidden = false;
         status.textContent = mensagem;
         status.classList.toggle("erro", Boolean(erro));
     }
@@ -199,10 +204,10 @@
                 await Promise.all(nomes.map(nome => caches.delete(nome)));
             }
             sessionStorage.clear();
-            mostrarStatus("Cache temporário limpo. Sua conta e seu progresso foram preservados.");
+            mostrarStatusCache("Cache temporário limpo. Sua conta e seu progresso foram preservados.");
         } catch (erro) {
             console.error("Erro ao limpar cache:", erro);
-            mostrarStatus("Não foi possível limpar todo o cache deste navegador.", true);
+            mostrarStatusCache("Não foi possível limpar todo o cache deste navegador.", true);
         } finally {
             botao.disabled = false;
         }
