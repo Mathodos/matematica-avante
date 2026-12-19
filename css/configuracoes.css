@@ -378,3 +378,50 @@
 .modo-escuro .config-permissoes-descricao {
     color: #c3d0e3;
 }
+
+
+/* Opções de e-mail vinculado e alteração de senha */
+.config-email-valor {
+    overflow-wrap: anywhere;
+    color: #1e3a8a;
+    font-size: 13px;
+    font-weight: 600;
+}
+.config-email-valor[hidden], .config-form-senha[hidden] {
+    display: none !important;
+}
+.config-form-senha {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 4px 0 16px;
+}
+.config-form-senha label {
+    color: #1c2940;
+    font-size: 13px;
+    font-weight: 700;
+}
+.config-form-senha input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: #172033;
+    font: inherit;
+}
+.config-form-senha button { justify-self: start; margin-top: 5px; }
+.config-status-conta {
+    margin: 8px 0 12px;
+    color: #526176;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.config-status-conta[hidden] { display: none !important; }
+.config-status-conta.erro { color: #b91c1c; }
+.modo-escuro .config-email-valor { color: #bfdbfe; }
+.modo-escuro .config-form-senha label { color: #f8fafc; }
+.modo-escuro .config-form-senha input { border-color: #456184; background: #0b1d3a; color: #f8fafc; }
+.modo-escuro .config-status-conta { color: #c3d0e3; }
+.modo-escuro .config-status-conta.erro { color: #fca5a5; }
