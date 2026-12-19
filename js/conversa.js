@@ -512,6 +512,19 @@
         prepararAberturaTeclado();
     }, { passive: true });
     campo.addEventListener("touchstart", prepararAberturaTeclado, { passive: true });
+    
+    // Ajusta a altura do campo conforme o texto, até o limite visual de 130px.
+    function ajustarAlturaCampoMensagem() {
+        campo.style.height = "auto";
+        const alturaMaxima = 130;
+        const altura = Math.min(campo.scrollHeight, alturaMaxima);
+        campo.style.height = altura + "px";
+        campo.style.overflowY = campo.scrollHeight > alturaMaxima ? "auto" : "hidden";
+    }
+
+    campo.addEventListener("input", ajustarAlturaCampoMensagem);
+    ajustarAlturaCampoMensagem();
+
 
     campo.addEventListener("focus", function() {
         if (alturaViewportAntesDoTeclado === null) prepararAberturaTeclado();
@@ -1581,6 +1594,7 @@
             }
 
             campo.value = "";
+            ajustarAlturaCampoMensagem();
             campo.focus();
 
             if (window.maPushNotifications && messageId) {
