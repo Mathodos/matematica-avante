@@ -980,7 +980,6 @@
     }
 
     let mensagemComMenuAberto = null;
-    let ignorarCliqueAposPressao = false;
 
     function fecharMenusMensagem() {
         lista.querySelectorAll(".conversa-menu-mensagem").forEach(menu => {
@@ -1115,10 +1114,6 @@
 
             item.addEventListener("pointerup", function() {
                 cancelarPressao();
-                if (menuAbertoPorPressao) {
-                    ignorarCliqueAposPressao = true;
-                    window.setTimeout(() => { ignorarCliqueAposPressao = false; }, 700);
-                }
             });
 
             item.addEventListener("pointercancel", cancelarPressao);
@@ -1155,12 +1150,6 @@
         if (conversaEstavaNoFim) rolarParaFim();
     }
     document.addEventListener("click", function(event) {
-        if (ignorarCliqueAposPressao) {
-            ignorarCliqueAposPressao = false;
-            event.preventDefault();
-            event.stopPropagation();
-            return;
-        }
         if (event.target.closest(".conversa-menu-mensagem")) return;
         if (mensagemComMenuAberto && !mensagemComMenuAberto.contains(event.target)) {
             fecharMenusMensagem();
