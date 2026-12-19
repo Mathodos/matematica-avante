@@ -532,3 +532,7 @@
     min-height: 48px;
     justify-content: center;
 }
+
+.config-grupo[aria-labelledby="titulo-conta"] .config-conta-botoes-finais .config-conta-botao-item:first-child {
+    border-top: 1px solid #29466d;
+}
