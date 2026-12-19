@@ -554,7 +554,7 @@
 
 @media(max-width:600px) {
     .conversa-barra-selecao {
-        min-height:73px;
+        min-height:72.5px;
         padding:12px;
     }
 }
