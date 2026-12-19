@@ -5,6 +5,9 @@
     const contatoPorId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(contatoIdParam);
     const avatarContato = document.getElementById("avatarContato");
     const nomeContato = document.getElementById("nomeContato");
+    nomeContato.addEventListener("contextmenu", function(event) {
+        event.preventDefault();
+    });
     const usernameContato = document.getElementById("usernameContato");
     const estado = document.getElementById("estadoConversa");
     const containerConversa = document.querySelector(".conversa-container");
