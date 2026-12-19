@@ -574,3 +574,16 @@
     min-height: 48px;
     justify-content: center;
 }
+
+
+/* Divisórias contínuas entre os quatro botões do cartão Conta */
+.config-grupo[aria-labelledby="titulo-conta"] > .config-opcao.config-conta-acoes {
+    border-bottom: 1px solid #29466d;
+    padding-bottom: 10px;
+}
+.config-grupo[aria-labelledby="titulo-conta"] .config-conta-acoes-simples > .config-conta-botao-item:first-child {
+    border-bottom: 1px solid #29466d;
+}
+.config-grupo[aria-labelledby="titulo-conta"] .config-conta-acoes-simples > .config-conta-botao-item:last-child {
+    border-bottom: 1px solid #29466d;
+}
