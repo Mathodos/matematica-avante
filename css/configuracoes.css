@@ -568,3 +568,9 @@
     outline: 2px solid #93c5fd;
     outline-offset: 2px;
 }
+
+.config-grupo[aria-labelledby="titulo-conta"] .config-conta-botoes-finais .config-conta-botao-item button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+}
