@@ -311,3 +311,58 @@
         font-size: 11px;
     }
 }
+
+
+/* Controle expansível das permissões de solicitações de amizade */
+.config-permissoes-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+.config-permissoes-toggle > span:first-child {
+    color: #1c2940;
+    font-size: 15px;
+    font-weight: 700;
+}
+.config-permissoes-seta {
+    flex: 0 0 auto;
+    color: #1e3a8a;
+    font-size: 17px;
+    line-height: 1;
+}
+.config-permissoes-toggle:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+.config-permissoes-descricao {
+    display: block;
+    margin-top: 5px;
+    color: #68758a;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.config-permissoes[hidden] {
+    display: none !important;
+}
+.config-permissoes:not([hidden]) {
+    margin-top: 15px;
+}
+.modo-escuro .config-permissoes-toggle > span:first-child {
+    color: #f8fafc;
+}
+.modo-escuro .config-permissoes-seta {
+    color: #93c5fd;
+}
+.modo-escuro .config-permissoes-descricao {
+    color: #c3d0e3;
+}
