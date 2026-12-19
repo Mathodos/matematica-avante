@@ -66,7 +66,9 @@
     .conversa-container { padding:0 10px 66px; }
     .conversa-mensagens { padding-top:0; padding-bottom:110px; }
     .conversa-formulario { bottom:calc(5px + env(safe-area-inset-bottom, 0px) + var(--teclado-inset, 0px)); }
-    .conversa-mensagem { max-width:88%; }
+    /* Reserva espaço lateral para o painel de ações sem cobrir o texto. */
+    .conversa-mensagem { max-width:calc(100% - 151px); }
+    .conversa-menu-mensagem { min-width:135px; }
     .conversa-cabecalho { padding:12px; }
 }
 
