@@ -106,6 +106,7 @@
 }
 .conversa-barra-selecao button:active { background:rgba(255,255,255,.14); }
 .conversa-barra-selecao button svg { width:21px; height:21px; }
+.conversa-barra-selecao button[hidden] { display:none !important; }
 .conversa-barra-selecao strong { font-size:15px; font-weight:700; white-space:nowrap; }
 .conversa-barra-selecao-espaco { flex:1; }
 .conversa-mensagem.pressao-pendente {
