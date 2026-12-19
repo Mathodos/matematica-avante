@@ -1099,13 +1099,30 @@
         if (!texto) return;
 
         try {
-            if (!navigator.clipboard || !navigator.clipboard.writeText) {
-                throw new Error("Cópia não disponível neste navegador.");
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                await navigator.clipboard.writeText(texto);
+                return;
             }
-            await navigator.clipboard.writeText(texto);
+
+            const campoTemporario = document.createElement("textarea");
+            campoTemporario.value = texto;
+            campoTemporario.setAttribute("readonly", "");
+            campoTemporario.style.position = "fixed";
+            campoTemporario.style.top = "0";
+            campoTemporario.style.left = "-9999px";
+            campoTemporario.style.opacity = "0";
+            document.body.appendChild(campoTemporario);
+            campoTemporario.focus();
+            campoTemporario.select();
+            campoTemporario.setSelectionRange(0, campoTemporario.value.length);
+
+            const copiado = document.execCommand("copy");
+            campoTemporario.remove();
+
+            if (!copiado) throw new Error("O navegador recusou a cópia.");
         } catch (erro) {
             console.error("Não foi possível copiar as mensagens selecionadas:", erro);
-            window.alert("Não foi possível copiar as mensagens. Verifique a permissão de área de transferência do navegador.");
+            window.alert("Não foi possível copiar as mensagens neste navegador.");
         }
     }
 
