@@ -66,65 +66,130 @@
     .conversa-container { padding:0 10px 66px; }
     .conversa-mensagens { padding-top:0; padding-bottom:110px; }
     .conversa-formulario { bottom:calc(5px + env(safe-area-inset-bottom, 0px) + var(--teclado-inset, 0px)); }
-    /* Reserva espaço lateral para o painel de ações sem cobrir o texto. */
-    .conversa-mensagem { max-width:calc(100% - 128px); }
-    .conversa-menu-mensagem { min-width:112px; }
-    .conversa-menu-mensagem button { padding:7px 6px; }
     .conversa-cabecalho { padding:12px; }
 }
 
 /* Ações individuais das mensagens e confirmação de leitura. */
 .conversa-mensagem { position:relative; }
 .conversa-texto { display:block; }
+.conversa-cabecalho { position:relative; }
+.conversa-barra-selecao {
+    box-sizing:border-box;
+    width:100%;
+    min-height:60px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 12px;
+    background:#1e3a8a;
+    color:#fff;
+}
+.conversa-barra-selecao[hidden] { display:none !important; }
+.conversa-cabecalho.modo-selecao {
+    padding:0;
+    background:#1e3a8a;
+    border-color:#1e3a8a;
+}
+.conversa-cabecalho.modo-selecao > :not(.conversa-barra-selecao) { display:none !important; }
+.conversa-barra-selecao button {
+    width:40px;
+    height:40px;
+    flex:0 0 40px;
+    display:grid;
+    place-items:center;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    color:inherit;
+    cursor:pointer;
+}
+.conversa-barra-selecao button:active { background:rgba(255,255,255,.14); }
+.conversa-barra-selecao button svg { width:21px; height:21px; }
+.conversa-barra-selecao strong { font-size:15px; font-weight:700; white-space:nowrap; }
+.conversa-barra-selecao-espaco { flex:1; }
 .conversa-mensagem.pressao-pendente {
     -webkit-user-select:none;
     user-select:none;
 }
-.conversa-mensagem.menu-mensagem-aberto {
-    z-index:5;
-    box-shadow:0 0 0 2px #4169e1, 0 3px 12px rgba(15,35,65,.16);
+.conversa-mensagem.mensagem-selecionada {
+    position:relative;
+    outline:2px solid #4169e1;
+    box-shadow:0 0 0 4px rgba(65,105,225,.16);
 }
-.conversa-menu-mensagem {
+.conversa-mensagem.mensagem-selecionada::after {
+    content:"✓";
     position:absolute;
-    top:50%;
-    z-index:20;
-    min-width:155px;
-    max-width:calc(100vw - 24px);
+    top:-8px;
+    right:-8px;
+    z-index:2;
+    width:21px;
+    height:21px;
+    display:grid;
+    place-items:center;
+    border:2px solid #fff;
+    border-radius:50%;
+    background:#4169e1;
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
+    line-height:1;
+}
+.modo-escuro .conversa-mensagem.mensagem-selecionada {
+    outline-color:#8bb5ff;
+    box-shadow:0 0 0 4px rgba(139,181,255,.2);
+}
+.modo-escuro .conversa-mensagem.mensagem-selecionada::after {
+    border-color:#13294b;
+    background:#8bb5ff;
+    color:#10284b;
+}
+.conversa-selecao-modal {
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    display:grid;
+    place-items:center;
+    padding:18px;
+    background:rgba(8,18,35,.5);
+}
+.conversa-selecao-modal[hidden] { display:none !important; }
+.conversa-selecao-dialogo {
+    box-sizing:border-box;
+    width:min(360px,100%);
     display:flex;
     flex-direction:column;
-    gap:2px;
-    padding:5px;
+    gap:10px;
+    padding:20px;
     border:1px solid #dce4f0;
-    border-radius:10px;
+    border-radius:16px;
     background:#fff;
     color:#1e293b;
-    box-shadow:0 5px 18px rgba(15,35,65,.2);
-    transform:translateY(-50%);
+    box-shadow:0 14px 40px rgba(15,35,65,.25);
 }
-.conversa-menu-mensagem[hidden] { display:none; }
-
-/* O painel fica fora do balão, no lado oposto ao alinhamento da mensagem. */
-.conversa-mensagem.enviada .conversa-menu-mensagem {
-    right:calc(100% + 8px);
-}
-.conversa-mensagem.recebida .conversa-menu-mensagem {
-    left:calc(100% + 8px);
-}
-.conversa-menu-mensagem button {
-    width:100%;
-    padding:9px 10px;
+.conversa-selecao-dialogo h2 { margin:0; font-size:18px; }
+.conversa-selecao-dialogo p { margin:0 0 5px; color:#64748b; font-size:13px; line-height:1.45; }
+.conversa-selecao-dialogo button {
+    min-height:42px;
+    padding:9px 12px;
     border:0;
-    border-radius:6px;
-    background:transparent;
-    color:inherit;
-    text-align:left;
+    border-radius:9px;
+    background:#1e3a8a;
+    color:#fff;
     font:inherit;
-    font-size:12px;
+    font-size:13px;
+    font-weight:700;
     cursor:pointer;
 }
-.conversa-menu-mensagem button:hover { background:#edf3fa; }
-.conversa-menu-mensagem button.perigosa { color:#b42318; }
-.conversa-menu-mensagem button:disabled { opacity:.55; cursor:wait; }
+.conversa-selecao-dialogo button.conversa-selecao-perigoso { background:#b42318; }
+.conversa-selecao-dialogo button.conversa-selecao-cancelar { background:#edf2f8; color:#334155; }
+.modo-escuro .conversa-selecao-dialogo {
+    border-color:#29456f;
+    background:#13294b;
+    color:#e2e8f0;
+}
+.modo-escuro .conversa-selecao-dialogo p { color:#a9bdd8; }
+.modo-escuro .conversa-selecao-dialogo button.conversa-selecao-cancelar { background:#294568; color:#e2e8f0; }
+
 .conversa-recibo {
     display:block;
     margin-top:4px;
