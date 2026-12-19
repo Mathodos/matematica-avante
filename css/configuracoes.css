@@ -495,3 +495,22 @@
         min-height: 48px;
     }
 }
+
+
+/* Ajustes de espaçamento e divisórias do cartão Conta */
+.config-grupo[aria-labelledby="titulo-conta"] .config-grupo-titulo {
+    border-bottom: 0;
+    padding-bottom: 10px;
+}
+.config-grupo[aria-labelledby="titulo-conta"] .config-opcao {
+    padding: 9px 0;
+}
+.config-grupo[aria-labelledby="titulo-conta"] .config-opcao + .config-opcao {
+    border-top: 0;
+}
+.config-grupo[aria-labelledby="titulo-conta"] .config-form-senha {
+    margin: 4px 0 8px;
+}
+.config-grupo[aria-labelledby="titulo-conta"] .config-conta-acoes {
+    padding: 7px 0;
+}
