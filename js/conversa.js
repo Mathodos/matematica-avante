@@ -1076,6 +1076,11 @@
             }
             adicionarAcao("Apagar para mim", "mim", false);
 
+            const botaoSelecionar = document.createElement("button");
+            botaoSelecionar.type = "button";
+            botaoSelecionar.textContent = "Selecionar";
+            menu.appendChild(botaoSelecionar);
+
             let temporizadorPressao = null;
             let pontoInicialPressao = null;
             let menuAbertoPorPressao = false;
