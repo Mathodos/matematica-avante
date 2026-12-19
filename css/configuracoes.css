@@ -6,7 +6,7 @@
 .config-container { width: min(920px, calc(100% - 32px)); margin: 32px auto 60px; }
 .config-introducao { margin-bottom: 24px; }
 .config-sobrelinha { color: #1e3a8a; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
-.config-introducao h2 { margin: 8px 0; font-size: 20px; color: #172033; }
+.config-introducao h2 { margin: 8px 0; font-size: 20px; color: #172033; text-align: center; }
 .config-introducao p { color: #596579; line-height: 1.6; }
 .config-grupo { background: white; border: 1px solid #dce5f2; border-radius: 16px; padding: 22px; margin: 16px 0; box-shadow: 0 5px 18px rgba(20,45,80,.05); }
 .config-grupo-titulo { display: flex; align-items: flex-start; gap: 13px; padding-bottom: 16px; border-bottom: 1px solid #e8edf5; }
