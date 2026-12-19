@@ -9,6 +9,17 @@
     const estado = document.getElementById("estadoConversa");
     const containerConversa = document.querySelector(".conversa-container");
     const lista = document.getElementById("listaMensagens");
+    const cabecalhoConversa = document.querySelector(".conversa-cabecalho");
+    const barraSelecaoMensagens = document.getElementById("barraSelecaoMensagens");
+    const contadorMensagensSelecionadas = document.getElementById("contadorMensagensSelecionadas");
+    const botaoCancelarSelecao = document.getElementById("botaoCancelarSelecao");
+    const botaoCopiarMensagens = document.getElementById("botaoCopiarMensagens");
+    const botaoApagarMensagens = document.getElementById("botaoApagarMensagens");
+    const modalAcoesSelecao = document.getElementById("modalAcoesSelecao");
+    const textoAcoesSelecao = document.getElementById("textoAcoesSelecao");
+    const botaoApagarSelecaoMim = document.getElementById("botaoApagarSelecaoMim");
+    const botaoApagarSelecaoTodos = document.getElementById("botaoApagarSelecaoTodos");
+    const botaoCancelarAcoesSelecao = document.getElementById("botaoCancelarAcoesSelecao");
     const formulario = document.getElementById("formMensagem");
     const campo = document.getElementById("campoMensagem");
     const botaoEnviar = document.getElementById("enviarMensagem");
@@ -747,6 +758,10 @@
         }
         mensagensRenderizadas.delete(id);
         mensagensPorId.delete(id);
+        if (typeof mensagensSelecionadas !== "undefined") {
+            mensagensSelecionadas.delete(id);
+            atualizarBarraSelecao();
+        }
         atualizarEstadoVazio();
         atualizarIndicadorVisto();
     }
@@ -979,24 +994,197 @@
         }
     }
 
-    let mensagemComMenuAberto = null;
+    const mensagensSelecionadas = new Set();
 
-    function fecharMenusMensagem() {
-        lista.querySelectorAll(".conversa-menu-mensagem").forEach(menu => {
-            menu.hidden = true;
+    function atualizarBarraSelecao() {
+        if (!mensagensSelecionadas.size) {
+            if (cabecalhoConversa) cabecalhoConversa.classList.remove("modo-selecao");
+            if (barraSelecaoMensagens) barraSelecaoMensagens.hidden = true;
+            lista.querySelectorAll(".conversa-mensagem.mensagem-selecionada").forEach(item => {
+                item.classList.remove("mensagem-selecionada");
+            });
+            return;
+        }
+
+        lista.querySelectorAll(".conversa-mensagem").forEach(item => {
+            item.classList.toggle("mensagem-selecionada", mensagensSelecionadas.has(item.dataset.messageId));
         });
-        lista.querySelectorAll(".conversa-mensagem.menu-mensagem-aberto").forEach(item => {
-            item.classList.remove("menu-mensagem-aberto");
-        });
-        mensagemComMenuAberto = null;
+        if (cabecalhoConversa) cabecalhoConversa.classList.add("modo-selecao");
+        if (barraSelecaoMensagens) barraSelecaoMensagens.hidden = false;
+        if (contadorMensagensSelecionadas) {
+            const total = mensagensSelecionadas.size;
+            contadorMensagensSelecionadas.textContent = total === 1 ? "1 selecionada" : total + " selecionadas";
+        }
+        if (botaoApagarMensagens) botaoApagarMensagens.hidden = somenteLeitura;
     }
 
-    function abrirMenuMensagem(item, menu) {
-        fecharMenusMensagem();
-        menu.hidden = false;
-        item.classList.add("menu-mensagem-aberto");
-        mensagemComMenuAberto = item;
+    function encerrarModoSelecao() {
+        mensagensSelecionadas.clear();
+        atualizarBarraSelecao();
+        if (modalAcoesSelecao) modalAcoesSelecao.hidden = true;
     }
+
+    function iniciarSelecaoMensagem(item) {
+        if (!item || !item.dataset.messageId) return;
+        mensagensSelecionadas.add(item.dataset.messageId);
+        atualizarBarraSelecao();
+    }
+
+    function alternarSelecaoMensagem(item) {
+        if (!item || !item.dataset.messageId) return;
+        const id = item.dataset.messageId;
+        if (mensagensSelecionadas.has(id)) {
+            mensagensSelecionadas.delete(id);
+        } else {
+            mensagensSelecionadas.add(id);
+        }
+        atualizarBarraSelecao();
+    }
+
+    function configurarSelecaoMensagem(item) {
+        let temporizadorPressao = null;
+        let pontoInicialPressao = null;
+        let cliqueDaPressaoLonga = false;
+
+        function cancelarPressao() {
+            if (temporizadorPressao !== null) {
+                window.clearTimeout(temporizadorPressao);
+                temporizadorPressao = null;
+            }
+            item.classList.remove("pressao-pendente");
+            pontoInicialPressao = null;
+        }
+
+        item.addEventListener("pointerdown", function(event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            if (event.target.closest("button, a, input, textarea, select")) return;
+            if (mensagensSelecionadas.size) return;
+
+            cancelarPressao();
+            pontoInicialPressao = { x: event.clientX, y: event.clientY };
+            item.classList.add("pressao-pendente");
+
+            temporizadorPressao = window.setTimeout(function() {
+                temporizadorPressao = null;
+                cliqueDaPressaoLonga = true;
+                iniciarSelecaoMensagem(item);
+            }, 400);
+        });
+
+        item.addEventListener("pointermove", function(event) {
+            if (!pontoInicialPressao) return;
+            const deslocamentoX = Math.abs(event.clientX - pontoInicialPressao.x);
+            const deslocamentoY = Math.abs(event.clientY - pontoInicialPressao.y);
+            if (deslocamentoX > 12 || deslocamentoY > 12) cancelarPressao();
+        });
+
+        item.addEventListener("pointerup", cancelarPressao);
+        item.addEventListener("pointercancel", cancelarPressao);
+        item.addEventListener("pointerleave", function(event) {
+            if (event.pointerType === "mouse") cancelarPressao();
+        });
+        item.addEventListener("contextmenu", function(event) {
+            event.preventDefault();
+        });
+        item.addEventListener("click", function(event) {
+            if (event.target.closest("button, a, input, textarea, select")) return;
+            if (cliqueDaPressaoLonga) {
+                cliqueDaPressaoLonga = false;
+                return;
+            }
+            if (mensagensSelecionadas.size) alternarSelecaoMensagem(item);
+        });
+    }
+
+    function abrirModalAcoesSelecao() {
+        if (!mensagensSelecionadas.size || !modalAcoesSelecao) return;
+        const mensagens = Array.from(mensagensSelecionadas)
+            .map(id => mensagensPorId.get(id))
+            .filter(Boolean);
+        const todasSaoMinhas = mensagens.length > 0 && mensagens.every(mensagem => mensagem.sender_id === usuarioAtual.id);
+        const total = mensagens.length;
+        if (textoAcoesSelecao) {
+            textoAcoesSelecao.textContent = total === 1
+                ? "Escolha como deseja apagar a mensagem selecionada."
+                : "Escolha como deseja apagar as " + total + " mensagens selecionadas.";
+        }
+        if (botaoApagarSelecaoMim) botaoApagarSelecaoMim.hidden = somenteLeitura;
+        if (botaoApagarSelecaoTodos) botaoApagarSelecaoTodos.hidden = somenteLeitura || !todasSaoMinhas;
+        modalAcoesSelecao.hidden = false;
+    }
+
+    async function copiarMensagensSelecionadas() {
+        const itens = Array.from(lista.querySelectorAll(".conversa-mensagem"))
+            .filter(item => mensagensSelecionadas.has(item.dataset.messageId));
+        const texto = itens
+            .map(item => mensagensPorId.get(item.dataset.messageId)?.body || "")
+            .filter(Boolean)
+            .join("\\n");
+        if (!texto) return;
+
+        try {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                throw new Error("Cópia não disponível neste navegador.");
+            }
+            await navigator.clipboard.writeText(texto);
+        } catch (erro) {
+            console.error("Não foi possível copiar as mensagens selecionadas:", erro);
+            window.alert("Não foi possível copiar as mensagens. Verifique a permissão de área de transferência do navegador.");
+        }
+    }
+
+    async function apagarMensagensSelecionadas(acao) {
+        if (!mensagensSelecionadas.size || somenteLeitura) return;
+        const ids = Array.from(mensagensSelecionadas);
+        const rotulo = acao === "todos" ? "para todos" : "somente para você";
+        if (!window.confirm("Apagar " + ids.length + (ids.length === 1 ? " mensagem " : " mensagens ") + rotulo + "?")) return;
+
+        if (botaoApagarSelecaoMim) botaoApagarSelecaoMim.disabled = true;
+        if (botaoApagarSelecaoTodos) botaoApagarSelecaoTodos.disabled = true;
+        if (modalAcoesSelecao) modalAcoesSelecao.hidden = true;
+
+        let removidas = 0;
+        let erroExclusao = null;
+        const nomeRpc = acao === "todos" ? "delete_chat_message_for_everyone" : "hide_chat_message";
+
+        for (const id of ids) {
+            const mensagem = mensagensPorId.get(id);
+            if (!mensagem) continue;
+            if (acao === "todos" && mensagem.sender_id !== usuarioAtual.id) continue;
+
+            const { error } = await supabaseClient.rpc(nomeRpc, { p_message_id: id });
+            if (error) {
+                erroExclusao = error;
+                break;
+            }
+            removerMensagemDaTela(id);
+            removidas++;
+        }
+
+        if (botaoApagarSelecaoMim) botaoApagarSelecaoMim.disabled = false;
+        if (botaoApagarSelecaoTodos) botaoApagarSelecaoTodos.disabled = false;
+
+        if (erroExclusao) {
+            console.error("Erro ao apagar mensagens selecionadas:", erroExclusao);
+            window.alert(removidas
+                ? removidas + " mensagem(ns) apagada(s). Não foi possível concluir as demais."
+                : "Não foi possível apagar as mensagens selecionadas.");
+        }
+        if (!mensagensSelecionadas.size) encerrarModoSelecao();
+        else atualizarBarraSelecao();
+    }
+
+    if (botaoCancelarSelecao) botaoCancelarSelecao.addEventListener("click", encerrarModoSelecao);
+    if (botaoCopiarMensagens) botaoCopiarMensagens.addEventListener("click", copiarMensagensSelecionadas);
+    if (botaoApagarMensagens) botaoApagarMensagens.addEventListener("click", abrirModalAcoesSelecao);
+    if (botaoCancelarAcoesSelecao) botaoCancelarAcoesSelecao.addEventListener("click", () => {
+        if (modalAcoesSelecao) modalAcoesSelecao.hidden = true;
+    });
+    if (modalAcoesSelecao) modalAcoesSelecao.addEventListener("click", event => {
+        if (event.target === modalAcoesSelecao) modalAcoesSelecao.hidden = true;
+    });
+    if (botaoApagarSelecaoMim) botaoApagarSelecaoMim.addEventListener("click", () => apagarMensagensSelecionadas("mim"));
+    if (botaoApagarSelecaoTodos) botaoApagarSelecaoTodos.addEventListener("click", () => apagarMensagensSelecionadas("todos"));
 
     function renderizarMensagem(mensagem) {
         if (!mensagem || mensagensRenderizadas.has(mensagem.id) || mensagensOcultasPendentes.has(mensagem.id)) return;
@@ -1050,102 +1238,9 @@
             } else {
                 renderizarAcoesConviteDesafio(marcadorDesafio[1], acoes);
             }
-        } else if (somenteLeitura) {
-            item.append(texto, horario);
         } else {
-            const menu = document.createElement("div");
-            menu.className = "conversa-menu-mensagem";
-            menu.hidden = true;
-
-            function adicionarAcao(rotulo, acao, perigosa) {
-                const botao = document.createElement("button");
-                botao.type = "button";
-                botao.textContent = rotulo;
-                if (perigosa) botao.classList.add("perigosa");
-                botao.addEventListener("click", function(event) {
-                    event.stopPropagation();
-                    fecharMenusMensagem();
-                    if (acao === "todos" && !window.confirm("Apagar esta mensagem para você e para o outro usuário?")) return;
-                    executarAcaoMensagem(mensagem, item, acao);
-                });
-                menu.appendChild(botao);
-            }
-
-            if (mensagem.sender_id === usuarioAtual.id) {
-                adicionarAcao("Apagar para todos", "todos", true);
-            }
-            adicionarAcao("Apagar para mim", "mim", false);
-
-            const botaoSelecionar = document.createElement("button");
-            botaoSelecionar.type = "button";
-            botaoSelecionar.textContent = "Selecionar";
-            menu.appendChild(botaoSelecionar);
-
-            let temporizadorPressao = null;
-            let pontoInicialPressao = null;
-            let menuAbertoPorPressao = false;
-
-            function cancelarPressao() {
-                if (temporizadorPressao !== null) {
-                    window.clearTimeout(temporizadorPressao);
-                    temporizadorPressao = null;
-                }
-                item.classList.remove("pressao-pendente");
-                pontoInicialPressao = null;
-            }
-
-            item.addEventListener("pointerdown", function(event) {
-                if (event.pointerType === "mouse" && event.button !== 0) return;
-                if (event.target.closest("button, a, input, textarea, select")) return;
-
-                cancelarPressao();
-                menuAbertoPorPressao = false;
-                pontoInicialPressao = { x: event.clientX, y: event.clientY };
-                item.classList.add("pressao-pendente");
-
-                temporizadorPressao = window.setTimeout(function() {
-                    temporizadorPressao = null;
-                    menuAbertoPorPressao = true;
-                    abrirMenuMensagem(item, menu);
-                }, 400);
-            });
-
-            item.addEventListener("pointermove", function(event) {
-                if (!pontoInicialPressao) return;
-                const deslocamentoX = Math.abs(event.clientX - pontoInicialPressao.x);
-                const deslocamentoY = Math.abs(event.clientY - pontoInicialPressao.y);
-                if (deslocamentoX > 12 || deslocamentoY > 12) cancelarPressao();
-            });
-
-            item.addEventListener("pointerup", function() {
-                cancelarPressao();
-            });
-
-            item.addEventListener("pointercancel", cancelarPressao);
-            item.addEventListener("pointerleave", function(event) {
-                if (event.pointerType === "mouse") cancelarPressao();
-            });
-            item.addEventListener("contextmenu", function(event) {
-                event.preventDefault();
-            });
-
-            item.addEventListener("click", function(event) {
-                if (event.target.closest(".conversa-menu-mensagem")) return;
-
-                // O clique sintetizado ao terminar a pressão longa não deve fechar o menu recém-aberto.
-                if (menuAbertoPorPressao) {
-                    menuAbertoPorPressao = false;
-                    return;
-                }
-
-                // Um toque normal na própria mensagem fecha o destaque e o painel.
-                if (mensagemComMenuAberto === item) {
-                    cancelarPressao();
-                    fecharMenusMensagem();
-                }
-            });
-
-            item.append(texto, horario, menu);
+            item.append(texto, horario);
+            configurarSelecaoMensagem(item);
         }
         const chaveData = obterChaveDataMensagem(mensagem.created_at);
         item.dataset.dateKey = chaveData || "";
@@ -1170,13 +1265,6 @@
         atualizarIndicadorVisto();
         if (conversaEstavaNoFim) rolarParaFim();
     }
-    document.addEventListener("click", function(event) {
-        if (event.target.closest(".conversa-menu-mensagem")) return;
-        if (mensagemComMenuAberto && !mensagemComMenuAberto.contains(event.target)) {
-            fecharMenusMensagem();
-        }
-    });
-
     async function marcarConversaComoLida() {
         if (!contatoId) return;
         const { error } = await supabaseClient.rpc("mark_conversation_read", {
