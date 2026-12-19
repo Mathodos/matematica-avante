@@ -979,6 +979,26 @@
         }
     }
 
+    let mensagemComMenuAberto = null;
+    let ignorarCliqueAposPressao = false;
+
+    function fecharMenusMensagem() {
+        lista.querySelectorAll(".conversa-menu-mensagem").forEach(menu => {
+            menu.hidden = true;
+        });
+        lista.querySelectorAll(".conversa-mensagem.menu-mensagem-aberto").forEach(item => {
+            item.classList.remove("menu-mensagem-aberto");
+        });
+        mensagemComMenuAberto = null;
+    }
+
+    function abrirMenuMensagem(item, menu) {
+        fecharMenusMensagem();
+        menu.hidden = false;
+        item.classList.add("menu-mensagem-aberto");
+        mensagemComMenuAberto = item;
+    }
+
     function renderizarMensagem(mensagem) {
         if (!mensagem || mensagensRenderizadas.has(mensagem.id) || mensagensOcultasPendentes.has(mensagem.id)) return;
         mensagensRenderizadas.add(mensagem.id);
@@ -1034,22 +1054,9 @@
         } else if (somenteLeitura) {
             item.append(texto, horario);
         } else {
-            const botaoAcoes = document.createElement("button");
-            botaoAcoes.type = "button";
-            botaoAcoes.className = "conversa-acoes-botao";
-            botaoAcoes.setAttribute("aria-label", "Opções da mensagem");
-            botaoAcoes.textContent = "⋯";
-
             const menu = document.createElement("div");
             menu.className = "conversa-menu-mensagem";
             menu.hidden = true;
-
-            botaoAcoes.addEventListener("click", function(event) {
-                event.stopPropagation();
-                const abrir = menu.hidden;
-                lista.querySelectorAll(".conversa-menu-mensagem").forEach(outro => outro.hidden = true);
-                menu.hidden = !abrir;
-            });
 
             function adicionarAcao(rotulo, acao, perigosa) {
                 const botao = document.createElement("button");
@@ -1058,7 +1065,7 @@
                 if (perigosa) botao.classList.add("perigosa");
                 botao.addEventListener("click", function(event) {
                     event.stopPropagation();
-                    menu.hidden = true;
+                    fecharMenusMensagem();
                     if (acao === "todos" && !window.confirm("Apagar esta mensagem para você e para o outro usuário?")) return;
                     executarAcaoMensagem(mensagem, item, acao);
                 });
@@ -1070,7 +1077,59 @@
             }
             adicionarAcao("Apagar para mim", "mim", false);
 
-            item.append(texto, horario, botaoAcoes, menu);
+            let temporizadorPressao = null;
+            let pontoInicialPressao = null;
+            let menuAbertoPorPressao = false;
+
+            function cancelarPressao() {
+                if (temporizadorPressao !== null) {
+                    window.clearTimeout(temporizadorPressao);
+                    temporizadorPressao = null;
+                }
+                item.classList.remove("pressao-pendente");
+                pontoInicialPressao = null;
+            }
+
+            item.addEventListener("pointerdown", function(event) {
+                if (event.pointerType === "mouse" && event.button !== 0) return;
+                if (event.target.closest("button, a, input, textarea, select")) return;
+
+                cancelarPressao();
+                menuAbertoPorPressao = false;
+                pontoInicialPressao = { x: event.clientX, y: event.clientY };
+                item.classList.add("pressao-pendente");
+
+                temporizadorPressao = window.setTimeout(function() {
+                    temporizadorPressao = null;
+                    menuAbertoPorPressao = true;
+                    abrirMenuMensagem(item, menu);
+                }, 500);
+            });
+
+            item.addEventListener("pointermove", function(event) {
+                if (!pontoInicialPressao) return;
+                const deslocamentoX = Math.abs(event.clientX - pontoInicialPressao.x);
+                const deslocamentoY = Math.abs(event.clientY - pontoInicialPressao.y);
+                if (deslocamentoX > 12 || deslocamentoY > 12) cancelarPressao();
+            });
+
+            item.addEventListener("pointerup", function() {
+                cancelarPressao();
+                if (menuAbertoPorPressao) {
+                    ignorarCliqueAposPressao = true;
+                    window.setTimeout(() => { ignorarCliqueAposPressao = false; }, 700);
+                }
+            });
+
+            item.addEventListener("pointercancel", cancelarPressao);
+            item.addEventListener("pointerleave", function(event) {
+                if (event.pointerType === "mouse") cancelarPressao();
+            });
+            item.addEventListener("contextmenu", function(event) {
+                event.preventDefault();
+            });
+
+            item.append(texto, horario, menu);
         }
         const chaveData = obterChaveDataMensagem(mensagem.created_at);
         item.dataset.dateKey = chaveData || "";
@@ -1095,6 +1154,19 @@
         atualizarIndicadorVisto();
         if (conversaEstavaNoFim) rolarParaFim();
     }
+    document.addEventListener("click", function(event) {
+        if (ignorarCliqueAposPressao) {
+            ignorarCliqueAposPressao = false;
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+        if (event.target.closest(".conversa-menu-mensagem")) return;
+        if (mensagemComMenuAberto && !mensagemComMenuAberto.contains(event.target)) {
+            fecharMenusMensagem();
+        }
+    });
+
     async function marcarConversaComoLida() {
         if (!contatoId) return;
         const { error } = await supabaseClient.rpc("mark_conversation_read", {
