@@ -425,3 +425,44 @@
 .modo-escuro .config-form-senha input { border-color: #456184; background: #0b1d3a; color: #f8fafc; }
 .modo-escuro .config-status-conta { color: #c3d0e3; }
 .modo-escuro .config-status-conta.erro { color: #fca5a5; }
+
+
+/* Controle para visualizar os campos de senha */
+.config-senha-campo {
+    position: relative;
+    width: 100%;
+}
+.config-form-senha .config-senha-campo input {
+    padding-right: 48px;
+}
+.config-senha-olho {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+.config-senha-olho svg {
+    width: 19px;
+    height: 19px;
+}
+.config-senha-olho:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+.config-senha-olho [hidden] {
+    display: none !important;
+}
+.modo-escuro .config-senha-olho {
+    color: #c3d0e3;
+}
