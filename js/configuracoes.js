@@ -171,7 +171,7 @@
                 const avatar = document.createElement("div");
                 avatar.className = "config-bloqueado-avatar";
                 const nome = (perfil.display_name || perfil.username || "Usuário").trim();
-                const iniciais = nome.split(/\\s+/).filter(Boolean).slice(0, 2).map(parte => parte[0]).join("").toUpperCase();
+                const iniciais = nome.split(/\s+/).filter(Boolean).slice(0, 2).map(parte => parte[0]).join("").toUpperCase();
                 avatar.textContent = iniciais || "U";
 
                 if (perfil.avatar_path) {
@@ -180,7 +180,7 @@
                     imagem.src = url;
                     imagem.alt = "";
                     imagem.loading = "lazy";
-                    imagem.onerror = () => imagem.remove();
+                    imagem.onerror = () => { imagem.remove(); avatar.textContent = iniciais || "U"; };
                     avatar.textContent = "";
                     avatar.appendChild(imagem);
                 }
