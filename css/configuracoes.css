@@ -338,6 +338,8 @@
     height: 18px;
     flex: 0 0 18px;
     color: #8993a3;
+    position: relative;
+    top: 2px;
     transition: transform 0.2s;
 }
 .config-permissoes-toggle[aria-expanded="true"] .config-permissoes-seta {
