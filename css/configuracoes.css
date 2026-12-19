@@ -102,3 +102,87 @@
     .config-conta-acoes { flex-direction: column; }
     .config-conta-acoes > button { width: 100%; }
 }
+
+
+/* Organização específica do cartão Aparência */
+.config-grupo[aria-labelledby="titulo-aparencia"] {
+    padding: 20px 22px;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-opcao {
+    display: block;
+    padding: 18px 0;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-opcao-texto {
+    margin-bottom: 12px;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-opcao-texto strong {
+    display: block;
+    font-size: 14px;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-opcao-texto > span {
+    display: block;
+    max-width: 100%;
+    line-height: 1.45;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-temas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tema {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 9px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 0;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button {
+    min-width: 0;
+    min-height: 72px;
+    padding: 8px 5px;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button small {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.modo-escuro .config-grupo[aria-labelledby="titulo-aparencia"] .config-opcao-texto strong {
+    color: #f8fafc;
+}
+@media (max-width: 680px) {
+    .config-grupo[aria-labelledby="titulo-aparencia"] {
+        padding: 16px;
+    }
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-opcao {
+        padding: 15px 0;
+    }
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-temas {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-tema {
+        min-height: 42px;
+        justify-content: flex-start;
+        padding: 10px 13px;
+    }
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button {
+        min-height: 68px;
+        padding: 7px 5px;
+    }
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button small {
+        font-size: 10px;
+    }
+}
