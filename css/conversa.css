@@ -198,14 +198,6 @@
     line-height:1.2;
     opacity:.7;
 }
-.modo-escuro .conversa-menu-mensagem {
-    border-color:#29456f;
-    background:#13294b;
-    color:#e2e8f0;
-}
-.modo-escuro .conversa-menu-mensagem button:hover { background:#214d78; }
-.modo-escuro .conversa-menu-mensagem button.perigosa { color:#fda4af; }
-
 /* CARTÃO DE SOLICITAÇÃO PARA PROFESSOR */
 .conversa-mensagem.conversa-mensagem-solicitacao {
     max-width:min(92%,680px);
