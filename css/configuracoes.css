@@ -102,3 +102,9 @@
     .config-conta-acoes { flex-direction: column; }
     .config-conta-acoes > button { width: 100%; }
 }
+
+/* Oculta somente a tela global de carregamento nesta página. */
+html.verificando-sessao:has(body.pagina-configuracoes)::before {
+    display: none;
+    content: none;
+}
