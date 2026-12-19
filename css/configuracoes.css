@@ -515,3 +515,17 @@
     padding: 7px 0;
 }
 
+
+
+/* Campo informativo do e-mail vinculado */
+.config-email-campo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 48px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-weight: 400;
+    cursor: default;
+}
