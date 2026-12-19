@@ -137,6 +137,95 @@
         }
     }
 
+    function mostrarListaBloqueadosVazia(mensagem) {
+        const lista = document.getElementById("listaUsuariosBloqueados");
+        if (!lista) return;
+        lista.replaceChildren();
+        const texto = document.createElement("p");
+        texto.className = "config-lista-bloqueados-vazia";
+        texto.textContent = mensagem;
+        lista.appendChild(texto);
+    }
+
+    async function carregarUsuariosBloqueados() {
+        const lista = document.getElementById("listaUsuariosBloqueados");
+        if (!lista) return;
+
+        try {
+            const { data: { user }, error: erroUsuario } = await supabaseClient.auth.getUser();
+            if (erroUsuario || !user) throw erroUsuario || new Error("Sessão não encontrada.");
+
+            const { data, error } = await supabaseClient.rpc("get_my_blocked_chat_users");
+            if (error) throw error;
+
+            lista.replaceChildren();
+            if (!data || data.length === 0) {
+                mostrarListaBloqueadosVazia("Você não bloqueou nenhum usuário.");
+                return;
+            }
+
+            data.forEach(perfil => {
+                const item = document.createElement("article");
+                item.className = "config-bloqueado-item";
+
+                const avatar = document.createElement("div");
+                avatar.className = "config-bloqueado-avatar";
+                const nome = (perfil.display_name || perfil.username || "Usuário").trim();
+                const iniciais = nome.split(/\\s+/).filter(Boolean).slice(0, 2).map(parte => parte[0]).join("").toUpperCase();
+                avatar.textContent = iniciais || "U";
+
+                if (perfil.avatar_path) {
+                    const url = supabaseClient.storage.from("avatars").getPublicUrl(perfil.avatar_path).data.publicUrl;
+                    const imagem = document.createElement("img");
+                    imagem.src = url;
+                    imagem.alt = "";
+                    imagem.loading = "lazy";
+                    imagem.onerror = () => imagem.remove();
+                    avatar.textContent = "";
+                    avatar.appendChild(imagem);
+                }
+
+                const identificacao = document.createElement("div");
+                identificacao.className = "config-bloqueado-identificacao";
+                const nomeElemento = document.createElement("strong");
+                nomeElemento.textContent = nome;
+                const usuarioElemento = document.createElement("span");
+                usuarioElemento.textContent = perfil.username ? "@" + perfil.username : "Conta";
+                identificacao.append(nomeElemento, usuarioElemento);
+
+                const botao = document.createElement("button");
+                botao.type = "button";
+                botao.className = "config-desbloquear";
+                botao.textContent = "Desbloquear";
+                botao.addEventListener("click", async () => {
+                    if (!window.confirm("Desbloquear " + nome + "? A amizade não será restaurada automaticamente.")) return;
+                    botao.disabled = true;
+                    try {
+                        const { error: erroDesbloqueio } = await supabaseClient.rpc(
+                            "unblock_chat_user",
+                            { p_contact_id: perfil.user_id }
+                        );
+                        if (erroDesbloqueio) throw erroDesbloqueio;
+                        item.remove();
+                        if (!lista.querySelector(".config-bloqueado-item")) {
+                            mostrarListaBloqueadosVazia("Você não bloqueou nenhum usuário.");
+                        }
+                    } catch (erro) {
+                        console.error("Erro ao desbloquear usuário:", erro);
+                        window.alert(erro.message || "Não foi possível desbloquear este usuário.");
+                        botao.disabled = false;
+                    }
+                });
+
+                item.append(avatar, identificacao, botao);
+                lista.appendChild(item);
+            });
+        } catch (erro) {
+            console.error("Erro ao carregar usuários bloqueados:", erro);
+            mostrarListaBloqueadosVazia("Não foi possível carregar os usuários bloqueados.");
+        }
+    }
+
     async function carregarConfiguracoes() {
         try {
             const { data: { user }, error: erroUsuario } = await supabaseClient.auth.getUser();
@@ -283,5 +372,6 @@
     }
 
     carregarConfiguracoes();
+    carregarUsuariosBloqueados();
     if (window.lucide) lucide.createIcons();
 })();
