@@ -353,6 +353,11 @@
 #botaoUsuariosBloqueados .config-permissoes-seta {
     top: 0;
 }
+
+/* Centraliza verticalmente a seta das permissões de amizade */
+#botaoPermissoesAmizade .config-permissoes-seta {
+    top: 0;
+}
 .config-permissoes-toggle:focus-visible {
     outline: 3px solid #93c5fd;
     outline-offset: 5px;
