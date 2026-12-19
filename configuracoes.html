@@ -7,7 +7,7 @@
     <title>Configurações - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-conta-acoes-1">
+    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-conta-acoes-2">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -122,12 +122,11 @@
                 <div class="config-opcao-texto"><strong>E-mail vinculado</strong><span id="emailContaValor" class="config-email-valor" hidden></span></div>
                 <button id="botaoConsultarEmail" type="button" class="config-botao-secundario">Consultar e-mail</button>
             </div>
-            <div class="config-conta-botoes">
+            <div class="config-conta-botoes config-conta-acoes-simples">
                 <div class="config-conta-botao-item">
-                    <button id="botaoAlterarSenha" type="button" class="config-botao-secundario" aria-expanded="false" aria-controls="formularioAlterarSenha">Alterar senha</button>
+                    <button id="botaoAlterarSenha" type="button" aria-expanded="false" aria-controls="formularioAlterarSenha">Alterar senha</button>
                 </div>
-            </div>
-            <form id="formularioAlterarSenha" class="config-form-senha" hidden>
+                <form id="formularioAlterarSenha" class="config-form-senha" hidden>
                 <label for="novaSenhaConta">Nova senha</label>
                 <div class="config-senha-campo">
                     <input id="novaSenhaConta" type="password" autocomplete="new-password" required>
@@ -141,14 +140,15 @@
                     <input id="confirmarNovaSenhaConta" type="password" autocomplete="new-password" required>
                 </div>
                 <button id="botaoSalvarNovaSenha" type="submit" class="config-botao-secundario">Salvar nova senha</button>
-            </form>
-            <p id="statusConta" class="config-status-conta" role="status" aria-live="polite" hidden></p>
-            <div class="config-conta-botoes config-conta-botoes-finais">
+                </form>
+                <p id="statusConta" class="config-status-conta" role="status" aria-live="polite" hidden></p>
                 <div class="config-conta-botao-item">
-                    <button id="botaoSairConfiguracoes" type="button" class="config-botao-secundario">
+                    <button id="botaoSairConfiguracoes" type="button">
                         <i data-lucide="log-out"></i> Sair
                     </button>
                 </div>
+            </div>
+            <div class="config-conta-botoes-finais">
                 <div class="config-conta-botao-item">
                     <button id="botaoExcluirConta" type="button" class="config-botao-perigoso">
                         Excluir a conta
