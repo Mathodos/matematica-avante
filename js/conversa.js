@@ -520,8 +520,6 @@
         const altura = Math.min(campo.scrollHeight, alturaMaxima);
         campo.style.height = altura + "px";
         campo.style.overflowY = campo.scrollHeight > alturaMaxima ? "auto" : "hidden";
-        // Mantém somente 5px entre o topo da barra e a área das mensagens.
-        containerConversa.style.setProperty("--altura-formulario", formulario.offsetHeight + "px");
     }
 
     campo.addEventListener("input", ajustarAlturaCampoMensagem);
