@@ -598,3 +598,6 @@
     -webkit-user-select: none;
     user-select: none;
 }
+
+/* Impede o menu nativo de copiar/abrir link ao pressionar o nome do contato. */
+.conversa-nome-link { -webkit-touch-callout:none; }
