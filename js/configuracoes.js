@@ -327,7 +327,8 @@
 
     const botaoSairConfiguracoes = document.getElementById("botaoSairConfiguracoes");
     const botaoExcluirConta = document.getElementById("botaoExcluirConta");
-    const campoEmailConta = document.getElementById("campoEmailConta");
+    const botaoConsultarEmail = document.getElementById("botaoConsultarEmail");
+    const emailContaValor = document.getElementById("emailContaValor");
     const botaoAlterarSenha = document.getElementById("botaoAlterarSenha");
     const formularioAlterarSenha = document.getElementById("formularioAlterarSenha");
     const statusConta = document.getElementById("statusConta");
@@ -340,14 +341,20 @@
     }
 
     async function carregarEmailVinculado() {
-        if (!campoEmailConta) return;
+        if (!botaoConsultarEmail || !emailContaValor) return;
         try {
             const { data: { user }, error } = await supabaseClient.auth.getUser();
             if (error || !user) throw error || new Error("Sessão não encontrada.");
-            campoEmailConta.textContent = user.email || "Nenhum e-mail disponível.";
+            emailContaValor.textContent = user.email || "Nenhum e-mail disponível.";
+            botaoConsultarEmail.disabled = false;
+            botaoConsultarEmail.addEventListener("click", () => {
+                const visivel = !emailContaValor.hidden;
+                emailContaValor.hidden = visivel;
+                botaoConsultarEmail.textContent = visivel ? "Consultar e-mail" : "Ocultar e-mail";
+            });
         } catch (erro) {
             console.error("Erro ao consultar e-mail vinculado:", erro);
-            campoEmailConta.textContent = "Não foi possível carregar o e-mail.";
+            botaoConsultarEmail.disabled = true;
             mostrarStatusConta("Não foi possível consultar o e-mail vinculado.", true);
         }
     }
