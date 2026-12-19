@@ -504,7 +504,10 @@
     }
 
     // Captura o viewport antes de o Android redimensioná-lo para abrir o teclado.
-    campo.addEventListener("pointerdown", prepararAberturaTeclado, { passive: true });
+    campo.addEventListener("pointerdown", function() {
+        encerrarModoSelecao();
+        prepararAberturaTeclado();
+    }, { passive: true });
     campo.addEventListener("touchstart", prepararAberturaTeclado, { passive: true });
 
     campo.addEventListener("focus", function() {
