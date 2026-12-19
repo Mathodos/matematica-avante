@@ -26,9 +26,9 @@
         </section>
 
         <section class="config-grupo" aria-labelledby="titulo-aparencia">
-            <div class="config-grupo-titulo"><i data-lucide="palette"></i><div><h2 id="titulo-aparencia">Aparência</h2><p>Personalize a apresentação do site.</p></div></div>
+            <div class="config-grupo-titulo"><i data-lucide="palette"></i><div><h2 id="titulo-aparencia">Aparência</h2><p>Ajuste tema e texto.</p></div></div>
             <div class="config-opcao">
-                <div class="config-opcao-texto"><strong>Tema</strong><span>Escolha um tema fixo ou acompanhe automaticamente a aparência do seu dispositivo.</span></div>
+                <div class="config-opcao-texto"><strong>Tema</strong><span>Escolha claro, escuro ou padrão do dispositivo.</span></div>
                 <div class="config-temas" role="group" aria-label="Tema do site">
                     <button type="button" class="config-tema" data-theme-choice="claro"><i data-lucide="sun"></i> Claro</button>
                     <button type="button" class="config-tema" data-theme-choice="escuro"><i data-lucide="moon"></i> Escuro</button>
@@ -36,7 +36,7 @@
                 </div>
             </div>
             <div class="config-opcao config-opcao-coluna">
-                <div class="config-opcao-texto"><strong>Tamanho do texto</strong><span>Selecione uma das cinco opções. A alteração será aplicada nas páginas do site.</span></div>
+                <div class="config-opcao-texto"><strong>Tamanho do texto</strong><span>Defina o tamanho do texto.</span></div>
                 <div class="config-tamanhos" role="group" aria-label="Tamanho do texto">
                     <button type="button" data-text-size="1"><span>A</span><small>Muito pequeno</small></button>
                     <button type="button" data-text-size="2"><span>A</span><small>Pequeno</small></button>
@@ -48,21 +48,21 @@
         </section>
 
         <section class="config-grupo" aria-labelledby="titulo-notificacoes">
-            <div class="config-grupo-titulo"><i data-lucide="bell"></i><div><h2 id="titulo-notificacoes">Notificações</h2><p>Controle os avisos exibidos pela plataforma.</p></div></div>
+            <div class="config-grupo-titulo"><i data-lucide="bell"></i><div><h2 id="titulo-notificacoes">Notificações</h2><p>Escolha quais avisos receber.</p></div></div>
             <div class="config-opcao">
-                <div class="config-opcao-texto"><strong>Notificações do site</strong><span>Ative para receber avisos e atualizações dentro do Matemática Avante.</span></div>
+                <div class="config-opcao-texto"><strong>Notificações do site</strong><span>Receba avisos dentro da plataforma.</span></div>
                 <label class="config-switch"><input id="configNotificacoes" type="checkbox"><span></span><b class="sr-only">Ativar notificações do site</b></label>
             </div>
             <div class="config-opcao">
-                <div class="config-opcao-texto"><strong>Notificações no dispositivo</strong><span>Receba mensagens, solicitações e comunicados na barra de notificações do celular ou computador, mesmo com o site fechado.</span></div>
+                <div class="config-opcao-texto"><strong>Notificações no dispositivo</strong><span>Receba avisos no dispositivo, mesmo com o site fechado.</span></div>
                 <label class="config-switch"><input id="configPushNotifications" type="checkbox"><span></span><b class="sr-only">Ativar notificações no dispositivo</b></label>
             </div>
         </section>
 
         <section class="config-grupo" aria-labelledby="titulo-privacidade">
-            <div class="config-grupo-titulo"><i data-lucide="shield-check"></i><div><h2 id="titulo-privacidade">Privacidade e amizades</h2><p>Defina quem pode interagir com sua conta.</p></div></div>
+            <div class="config-grupo-titulo"><i data-lucide="shield-check"></i><div><h2 id="titulo-privacidade">Privacidade e amizades</h2><p>Controle quem pode interagir com você.</p></div></div>
             <div class="config-opcao config-opcao-coluna">
-                <div class="config-opcao-texto"><strong>Quem pode enviar solicitações de amizade?</strong><span>Ative os tipos de conta dos quais você aceita solicitações.</span></div>
+                <div class="config-opcao-texto"><strong>Quem pode enviar solicitações de amizade?</strong><span>Escolha quem pode enviar pedidos.</span></div>
                 <div class="config-permissoes">
                     <label class="config-permissao"><span><i data-lucide="graduation-cap"></i><span><strong>Alunos</strong><small>Contas do tipo aluno</small></span></span><input id="configAmizadeAluno" type="checkbox"><span class="config-switch-visual"></span></label>
                     <label class="config-permissao"><span><i data-lucide="book-open-check"></i><span><strong>Professores</strong><small>Contas do tipo professor</small></span></span><input id="configAmizadeProfessor" type="checkbox"><span class="config-switch-visual"></span></label>
@@ -70,23 +70,23 @@
                 </div>
             </div>
             <div class="config-opcao">
-                <div class="config-opcao-texto"><strong>Mostrar meu status online</strong><span>Permite que outros usuários vejam quando você estiver online, quando o indicador de presença estiver disponível.</span></div>
+                <div class="config-opcao-texto"><strong>Mostrar meu status online</strong><span>Permite que outros usuários vejam quando você está online.</span></div>
                 <label class="config-switch"><input id="configStatusOnline" type="checkbox"><span></span><b class="sr-only">Mostrar meu status online</b></label>
             </div>
         </section>
 
         <section class="config-grupo" aria-labelledby="titulo-idioma">
-            <div class="config-grupo-titulo"><i data-lucide="languages"></i><div><h2 id="titulo-idioma">Idioma</h2><p>Defina o idioma da interface.</p></div></div>
+            <div class="config-grupo-titulo"><i data-lucide="languages"></i><div><h2 id="titulo-idioma">Idioma</h2><p>Idioma da interface.</p></div></div>
             <div class="config-opcao">
-                <div class="config-opcao-texto"><strong>Idioma da plataforma</strong><span>Outros idiomas serão disponibilizados quando a tradução de todas as páginas estiver pronta.</span></div>
+                <div class="config-opcao-texto"><strong>Idioma da plataforma</strong><span>Outros idiomas serão adicionados futuramente.</span></div>
                 <select id="configIdioma" aria-label="Idioma da plataforma"><option value="pt-BR">Português (Brasil)</option></select>
             </div>
         </section>
 
         <section class="config-grupo" aria-labelledby="titulo-dados">
-            <div class="config-grupo-titulo"><i data-lucide="database"></i><div><h2 id="titulo-dados">Dados e armazenamento</h2><p>Remova arquivos temporários guardados neste navegador.</p></div></div>
+            <div class="config-grupo-titulo"><i data-lucide="database"></i><div><h2 id="titulo-dados">Dados e armazenamento</h2><p>Gerencie o armazenamento local.</p></div></div>
             <div class="config-opcao">
-                <div class="config-opcao-texto"><strong>Limpar cache local</strong><span>Remove caches temporários do site. Sua conta, mensagens e progresso não serão apagados.</span></div>
+                <div class="config-opcao-texto"><strong>Limpar cache local</strong><span>Apaga arquivos temporários, sem afetar sua conta ou progresso.</span></div>
                 <button id="botaoLimparCache" type="button" class="config-botao-secundario"><i data-lucide="trash-2"></i> Limpar cache</button>
             </div>
         </section>
@@ -96,13 +96,13 @@
                 <i data-lucide="user-round-cog"></i>
                 <div>
                     <h2 id="titulo-conta">Conta</h2>
-                    <p>Gerencie sua sessão e a exclusão da sua conta.</p>
+                    <p>Gerencie sua conta.</p>
                 </div>
             </div>
             <div class="config-opcao config-conta-acoes">
                 <div class="config-opcao-texto">
                     <strong>Encerrar sessão</strong>
-                    <span>Saia da sua conta neste dispositivo.</span>
+                    <span>Encerre sua sessão neste dispositivo.</span>
                 </div>
                 <button id="botaoSairConfiguracoes" type="button" class="config-botao-secundario">
                     <i data-lucide="log-out"></i> Sair
@@ -111,7 +111,7 @@
             <div class="config-opcao config-conta-acoes">
                 <div class="config-opcao-texto">
                     <strong>Excluir a conta</strong>
-                    <span>Solicite a exclusão. A conta só será desativada depois da confirmação enviada ao seu e-mail. Após confirmar, haverá 30 dias para recuperação.</span>
+                    <span>A desativação ocorre após confirmação por e-mail. Você terá 30 dias para recuperar a conta.</span>
                 </div>
                 <button id="botaoExcluirConta" type="button" class="config-botao-perigoso">
                     <i data-lucide="user-round-x"></i> Excluir a conta
