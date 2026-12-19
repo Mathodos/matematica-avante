@@ -1102,7 +1102,7 @@
                     temporizadorPressao = null;
                     menuAbertoPorPressao = true;
                     abrirMenuMensagem(item, menu);
-                }, 500);
+                }, 400);
             });
 
             item.addEventListener("pointermove", function(event) {
