@@ -591,3 +591,14 @@
         border-color:#29456f;
     }
 }
+
+/* Evita seleção geral da interface; a cópia continua disponível pelo modo de seleção das mensagens. */
+.pagina-conversa,
+.pagina-conversa * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+.conversa-texto {
+    -webkit-user-select: text;
+    user-select: text;
+}
