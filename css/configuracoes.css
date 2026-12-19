@@ -515,3 +515,26 @@
     padding: 7px 0;
 }
 
+
+
+/* Seta expansível do botão Alterar senha */
+.config-botao-alterar-senha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+}
+.config-seta-alterar-senha {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    color: #8993a3;
+    transition: transform 0.2s;
+}
+.config-botao-alterar-senha[aria-expanded="true"] .config-seta-alterar-senha {
+    transform: rotate(180deg);
+}
+.modo-escuro .config-seta-alterar-senha {
+    color: #aab5c4;
+}
