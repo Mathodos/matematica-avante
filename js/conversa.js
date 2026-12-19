@@ -513,6 +513,16 @@
     }, { passive: true });
     campo.addEventListener("touchstart", prepararAberturaTeclado, { passive: true });
     
+    // Mantém a área das mensagens exatamente 5px acima da barra de digitação.
+    function atualizarLimiteMensagens() {
+        if (formulario.hidden || lista.hidden) return;
+        const limiteMensagens = lista.getBoundingClientRect().bottom;
+        const topoFormulario = formulario.getBoundingClientRect().top;
+        const corte = Math.max(0, limiteMensagens - (topoFormulario - 5));
+        lista.style.setProperty("--teclado-corte", corte + "px");
+        lista.classList.add("teclado-aberto");
+    }
+
     // Ajusta a altura do campo conforme o texto, até o limite visual de 130px.
     function ajustarAlturaCampoMensagem() {
         campo.style.height = "auto";
@@ -520,6 +530,7 @@
         const altura = Math.min(campo.scrollHeight, alturaMaxima);
         campo.style.height = altura + "px";
         campo.style.overflowY = campo.scrollHeight > alturaMaxima ? "auto" : "hidden";
+        atualizarLimiteMensagens();
     }
 
     campo.addEventListener("input", ajustarAlturaCampoMensagem);
@@ -548,8 +559,6 @@
             frameAjusteTeclado = null;
         }
         document.documentElement.style.setProperty("--teclado-inset", "0px");
-        lista.classList.remove("teclado-aberto");
-        lista.style.removeProperty("--teclado-corte");
         lista.style.paddingBottom = "";
         ajustePosicaoTecladoRealizado = false;
         conversaEstavaNoFimAoFocar = false;
@@ -656,12 +665,7 @@
                 tecladoFoiDetectado = true;
                 ajustarPosicaoConversaComTeclado();
 
-                const topoFormulario = formulario.getBoundingClientRect().top;
-                const limiteMensagens = lista.getBoundingClientRect().bottom;
-                const corte = Math.max(0, limiteMensagens - (topoFormulario - 5));
-
-                lista.style.setProperty("--teclado-corte", corte + "px");
-                lista.classList.add("teclado-aberto");
+                atualizarLimiteMensagens();
                 return;
             }
 
@@ -673,8 +677,7 @@
                 window.cancelAnimationFrame(frameAjusteTeclado);
                 frameAjusteTeclado = null;
             }
-            lista.classList.remove("teclado-aberto");
-            lista.style.removeProperty("--teclado-corte");
+            atualizarLimiteMensagens();
             lista.style.paddingBottom = "";
             ajustePosicaoTecladoRealizado = false;
         });
@@ -1328,6 +1331,7 @@
         estado.hidden = true;
         lista.hidden = false;
         formulario.hidden = false;
+        atualizarLimiteMensagens();
         rolarParaFim();
     }
 
