@@ -334,10 +334,14 @@
     font-weight: 700;
 }
 .config-permissoes-seta {
-    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
     color: #8993a3;
-    font-size: 17px;
-    line-height: 1;
+    transition: transform 0.2s;
+}
+.config-permissoes-toggle[aria-expanded="true"] .config-permissoes-seta {
+    transform: rotate(180deg);
 }
 .config-permissoes-toggle:focus-visible {
     outline: 3px solid #93c5fd;
