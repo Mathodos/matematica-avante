@@ -102,3 +102,216 @@
     .config-conta-acoes { flex-direction: column; }
     .config-conta-acoes > button { width: 100%; }
 }
+
+
+/* Reformulação visual da página de configurações */
+.config-cabecalho {
+    padding: 14px clamp(16px, 3vw, 30px);
+    background: linear-gradient(110deg, #102d63, #1e3a8a 58%, #2854a5);
+    box-shadow: 0 5px 20px rgba(15, 38, 79, .16);
+}
+.config-cabecalho h1 {
+    font-size: clamp(20px, 2.4vw, 25px);
+    font-weight: 750;
+    letter-spacing: -.025em;
+}
+.config-voltar {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    transition: background .18s ease, transform .18s ease;
+}
+.config-voltar:hover { background: rgba(255,255,255,.23); }
+.config-voltar:active { transform: scale(.96); }
+
+.config-container {
+    width: min(900px, calc(100% - 36px));
+    margin: 36px auto 64px;
+}
+.config-introducao {
+    position: relative;
+    margin: 0 0 26px;
+    padding: 25px 28px 26px;
+    overflow: hidden;
+    border: 1px solid #d7e4f7;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #ffffff 0%, #f0f6ff 100%);
+}
+.config-introducao::after {
+    content: "";
+    position: absolute;
+    top: -52px;
+    right: -30px;
+    width: 190px;
+    height: 190px;
+    border: 24px solid rgba(59, 110, 190, .07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.config-sobrelinha {
+    display: inline-block;
+    margin-bottom: 3px;
+    color: #315da7;
+    font-size: 10px;
+    letter-spacing: .16em;
+}
+.config-introducao h2 {
+    margin: 7px 0 9px;
+    font-size: clamp(23px, 3vw, 29px);
+    letter-spacing: -.035em;
+}
+.config-introducao p {
+    max-width: 610px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+}
+.config-grupo {
+    margin: 17px 0;
+    padding: 23px 25px;
+    border: 1px solid #dce6f3;
+    border-radius: 17px;
+    box-shadow: 0 4px 16px rgba(26, 54, 93, .045);
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+.config-grupo:hover {
+    border-color: #c8d8ed;
+    box-shadow: 0 7px 22px rgba(26, 54, 93, .075);
+}
+.config-grupo-titulo {
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 17px;
+}
+.config-grupo-titulo > svg {
+    box-sizing: content-box;
+    width: 21px;
+    height: 21px;
+    margin: 0;
+    padding: 10px;
+    border-radius: 12px;
+    background: #edf4ff;
+    color: #28539a;
+}
+.config-grupo-titulo h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    letter-spacing: -.015em;
+}
+.config-grupo-titulo p { margin: 0; }
+.config-opcao { gap: 24px; padding: 19px 0; }
+.config-opcao-texto { gap: 6px; }
+.config-opcao-texto strong { font-size: 14px; }
+.config-opcao-texto > span { max-width: 590px; font-size: 12.5px; line-height: 1.6; }
+.config-temas { flex-wrap: wrap; gap: 7px; }
+.config-tema {
+    min-height: 40px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.config-tema:hover, .config-botao-secundario:hover {
+    border-color: #7897c5;
+    transform: translateY(-1px);
+}
+.config-tamanhos { gap: 9px; }
+.config-tamanhos button {
+    min-height: 72px;
+    border-radius: 11px;
+    transition: border-color .18s ease, background .18s ease;
+}
+.config-tamanhos button:hover { border-color: #8ba8d2; }
+.config-tamanhos button span { line-height: 1; }
+.config-tamanhos button small { color: inherit; opacity: .78; }
+.config-switch { width: 46px; height: 26px; }
+.config-switch > span::before { width: 18px; height: 18px; }
+.config-switch input:checked + span::before { transform: translateX(18px); }
+.config-permissoes { gap: 9px; }
+.config-permissao {
+    min-height: 70px;
+    padding: 12px 13px;
+    border-radius: 11px;
+    background: #fbfdff;
+    transition: border-color .18s ease, background .18s ease;
+}
+.config-permissao:hover { border-color: #9bb4d8; background: #f5f9ff; }
+.config-permissao > span:first-child > svg { padding: 7px; box-sizing: content-box; border-radius: 9px; background: #edf4ff; }
+#configIdioma {
+    min-height: 41px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+.config-botao-secundario, .config-botao-perigoso {
+    min-height: 40px;
+    border-radius: 9px;
+    font-size: 12px;
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.config-botao-perigoso:hover { background: #ffe4e6; border-color: #991b1b; }
+.config-status {
+    margin: 18px 4px;
+    padding: 10px 13px;
+    border-left: 3px solid #8aa9d8;
+    border-radius: 0 8px 8px 0;
+    background: rgba(226, 237, 252, .55);
+    line-height: 1.5;
+}
+.config-cabecalho button:focus-visible,
+.config-voltar:focus-visible,
+.config-tema:focus-visible,
+.config-tamanhos button:focus-visible,
+.config-botao-secundario:focus-visible,
+.config-botao-perigoso:focus-visible,
+#configIdioma:focus-visible {
+    outline: 3px solid #8bb8f2;
+    outline-offset: 3px;
+}
+
+.modo-escuro .config-introducao {
+    border-color: #29466d;
+    background: linear-gradient(120deg, #13294b, #17345d);
+}
+.modo-escuro .config-introducao::after { border-color: rgba(147, 180, 255, .07); }
+.modo-escuro .config-sobrelinha { color: #a9c7ff; }
+.modo-escuro .config-grupo { box-shadow: 0 5px 18px rgba(0,0,0,.12); }
+.modo-escuro .config-grupo:hover { border-color: #52729c; }
+.modo-escuro .config-grupo-titulo > svg,
+.modo-escuro .config-permissao > span:first-child > svg {
+    background: #1c3b66;
+    color: #b8d1ff;
+}
+.modo-escuro .config-permissao { background: #102443; }
+.modo-escuro .config-permissao:hover { background: #18345a; border-color: #6484b2; }
+.modo-escuro .config-status { background: rgba(11,29,58,.55); border-color: #648bc5; color: #d5e2f4; }
+.modo-escuro .config-botao-perigoso:hover { background: #5b2428; }
+
+@media (max-width: 680px) {
+    .config-container { width: min(100% - 24px, 560px); margin: 20px auto 42px; }
+    .config-introducao { margin-bottom: 18px; padding: 21px 19px; border-radius: 15px; }
+    .config-introducao::after { width: 130px; height: 130px; top: -38px; right: -38px; border-width: 17px; }
+    .config-introducao p { max-width: 100%; font-size: 13px; }
+    .config-grupo { margin: 13px 0; padding: 17px 16px; border-radius: 14px; }
+    .config-grupo-titulo { gap: 11px; padding-bottom: 14px; }
+    .config-grupo-titulo > svg { width: 19px; height: 19px; padding: 8px; }
+    .config-opcao { gap: 14px; padding: 16px 0; }
+    .config-temas { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); width: 100%; margin-top: 3px; }
+    .config-tema { justify-content: center; min-width: 0; padding: 9px 7px; font-size: 11px; }
+    .config-tema:last-child { grid-column: 1 / -1; }
+    .config-tamanhos { gap: 5px; margin-top: 12px; }
+    .config-tamanhos button { min-height: 65px; }
+    .config-tamanhos button small { font-size: 9px; line-height: 1.2; }
+    .config-permissoes { gap: 8px; }
+    .config-permissao { min-height: 64px; }
+    #configIdioma { max-width: 100%; width: 100%; }
+    .config-conta-acoes { align-items: stretch; }
+    .config-conta-acoes > button { width: 100%; }
+    .config-status { margin: 15px 2px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .config-voltar, .config-grupo, .config-tema, .config-botao-secundario,
+    .config-permissao, .config-tamanhos button, .config-botao-perigoso {
+        transition: none;
+    }
+}
