@@ -335,8 +335,8 @@
 }
 .config-permissoes-seta {
     flex: 0 0 auto;
-    color: #1e3a8a;
-    font-size: 17px;
+    color: #8993a3;
+    font-size: 13px;
     line-height: 1;
 }
 .config-permissoes-toggle:focus-visible {
@@ -361,7 +361,7 @@
     color: #f8fafc;
 }
 .modo-escuro .config-permissoes-seta {
-    color: #93c5fd;
+    color: #aab5c4;
 }
 .modo-escuro .config-permissoes-descricao {
     color: #c3d0e3;
