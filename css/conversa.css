@@ -558,3 +558,36 @@
         padding:12px;
     }
 }
+
+
+/* No celular, a barra de seleção fica sobre o cabeçalho sem removê-lo do layout. */
+@media(max-width:600px) {
+    .conversa-cabecalho.modo-selecao {
+        position:relative;
+        padding:12px;
+        background:#fff;
+        border-color:#e5eaf3;
+    }
+    .conversa-cabecalho.modo-selecao > .chat-voltar {
+        display:flex !important;
+    }
+    .conversa-cabecalho.modo-selecao > .conversa-identidade {
+        display:flex !important;
+    }
+    .conversa-cabecalho.modo-selecao > .conversa-opcoes-wrapper {
+        display:block !important;
+    }
+    .conversa-cabecalho.modo-selecao .conversa-barra-selecao {
+        position:absolute;
+        inset:0;
+        z-index:30;
+        width:100%;
+        min-height:70px;
+        padding:12px;
+        background:#1e3a8a;
+    }
+    .modo-escuro .conversa-cabecalho.modo-selecao {
+        background:#13294b;
+        border-color:#29456f;
+    }
+}
