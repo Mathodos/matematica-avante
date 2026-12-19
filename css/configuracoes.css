@@ -515,25 +515,3 @@
     padding: 7px 0;
 }
 
-
-/* Botões de ação diretamente no cartão Conta, separados por divisórias */
-.config-grupo[aria-labelledby="titulo-conta"] .config-conta-botoes {
-    display: flex;
-    flex-direction: column;
-}
-.config-grupo[aria-labelledby="titulo-conta"] .config-conta-botao-item {
-    padding: 10px 0;
-}
-.config-grupo[aria-labelledby="titulo-conta"] .config-conta-botao-item + .config-conta-botao-item {
-    border-top: 1px solid #29466d;
-}
-.config-grupo[aria-labelledby="titulo-conta"] .config-conta-botao-item button {
-    width: 100%;
-    min-height: 48px;
-    justify-content: center;
-}
-
-.config-grupo[aria-labelledby="titulo-conta"] .config-conta-botoes-finais .config-conta-botao-item:first-child {
-    border-top: 1px solid #29466d;
-}
-
