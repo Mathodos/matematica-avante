@@ -62,6 +62,10 @@
 .modo-escuro .conversa-separador-data span { background:#193b63; border-color:#31557f; color:#c5d5e8; }
 .modo-escuro .conversa-formulario { background:#13294b; border-color:#29456f; }
 .modo-escuro .conversa-formulario textarea { color:#e2e8f0; }
+@media(max-width:600px) {
+    .conversa-barra-selecao { min-height:63px; }
+}
+
 @media(max-width:520px) {
     .conversa-container { padding:0 10px 66px; }
     .conversa-mensagens { padding-top:0; padding-bottom:110px; }
@@ -77,7 +81,7 @@
 .conversa-barra-selecao {
     box-sizing:border-box;
     width:100%;
-    min-height:60px;
+    min-height:75px;
     display:flex;
     align-items:center;
     gap:12px;
