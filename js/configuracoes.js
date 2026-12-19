@@ -278,6 +278,18 @@
             campos.push.disabled = false;
         }
     });
+    const botaoPermissoesAmizade = document.getElementById("botaoPermissoesAmizade");
+    const painelPermissoesAmizade = document.getElementById("painelPermissoesAmizade");
+
+    if (botaoPermissoesAmizade && painelPermissoesAmizade) {
+        botaoPermissoesAmizade.addEventListener("click", () => {
+            const expandido = botaoPermissoesAmizade.getAttribute("aria-expanded") === "true";
+            botaoPermissoesAmizade.setAttribute("aria-expanded", String(!expandido));
+            painelPermissoesAmizade.hidden = expandido;
+            botaoPermissoesAmizade.querySelector(".config-permissoes-seta").textContent = expandido ? "▲" : "▼";
+        });
+    }
+
     campos.student.addEventListener("change", () => salvarAlteracoes({ allow_friend_requests_from_student: campos.student.checked }));
     campos.teacher.addEventListener("change", () => salvarAlteracoes({ allow_friend_requests_from_teacher: campos.teacher.checked }));
     campos.dev.addEventListener("change", () => salvarAlteracoes({ allow_friend_requests_from_dev: campos.dev.checked }));
