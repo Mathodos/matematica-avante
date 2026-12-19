@@ -524,13 +524,45 @@
     }
 
     // Ajusta a altura do campo conforme o texto, até o limite visual de 130px.
+    // Se a mensagem mais recente estava visível antes da expansão, mantém-na visível.
     function ajustarAlturaCampoMensagem() {
+        const ultimaMensagem = lista.querySelector(".conversa-mensagem:last-of-type");
+        const formularioVisivel = !formulario.hidden && !lista.hidden && Boolean(ultimaMensagem);
+        const topoFormularioAntes = formularioVisivel
+            ? formulario.getBoundingClientRect().top
+            : null;
+        let ultimaMensagemEstavaVisivel = false;
+
+        if (formularioVisivel) {
+            const limiteLista = lista.getBoundingClientRect();
+            const limiteVisivel = Math.min(limiteLista.bottom, topoFormularioAntes - 5);
+            const mensagemAntes = ultimaMensagem.getBoundingClientRect();
+            ultimaMensagemEstavaVisivel = mensagemAntes.bottom > limiteLista.top &&
+                mensagemAntes.top < limiteVisivel;
+        }
+
         campo.style.height = "auto";
         const alturaMaxima = 130;
         const altura = Math.min(campo.scrollHeight, alturaMaxima);
         campo.style.height = altura + "px";
         campo.style.overflowY = campo.scrollHeight > alturaMaxima ? "auto" : "hidden";
         atualizarLimiteMensagens();
+
+        if (!ultimaMensagemEstavaVisivel) return;
+
+        requestAnimationFrame(function() {
+            const topoFormularioDepois = formulario.getBoundingClientRect().top;
+            if (topoFormularioAntes === null || topoFormularioDepois >= topoFormularioAntes) return;
+
+            const mensagemDepois = ultimaMensagem.getBoundingClientRect();
+            const limiteInferior = topoFormularioDepois - 5;
+            const deslocamento = mensagemDepois.bottom - limiteInferior;
+
+            if (deslocamento > 0) {
+                lista.scrollTop += deslocamento;
+                atualizarLimiteMensagens();
+            }
+        });
     }
 
     campo.addEventListener("input", ajustarAlturaCampoMensagem);
