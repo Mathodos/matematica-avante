@@ -7,7 +7,7 @@
     <title>Configurações - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-email-campo-1">
+    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-card-conta-2">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -119,8 +119,8 @@
                 </div>
             </div>
             <div class="config-opcao config-conta-acoes">
-                <div class="config-opcao-texto"><strong>E-mail vinculado</strong></div>
-                <div id="campoEmailConta" class="config-botao-secundario config-email-campo" aria-live="polite">Consultar e-mail</div>
+                <div class="config-opcao-texto"><strong>E-mail vinculado</strong><span id="emailContaValor" class="config-email-valor" hidden></span></div>
+                <button id="botaoConsultarEmail" type="button" class="config-botao-secundario">Consultar e-mail</button>
             </div>
             <div class="config-opcao config-conta-acoes">
                 <div class="config-opcao-texto"></div>
