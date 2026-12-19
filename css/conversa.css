@@ -598,7 +598,3 @@
     -webkit-user-select: none;
     user-select: none;
 }
-.conversa-texto {
-    -webkit-user-select: text;
-    user-select: text;
-}
