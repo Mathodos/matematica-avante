@@ -418,7 +418,12 @@
             botaoVisualizarSenha.setAttribute("aria-label", mostrar ? "Ocultar senhas" : "Mostrar senhas");
             botaoVisualizarSenha.setAttribute("aria-pressed", String(mostrar));
 
-
+            const iconeOlho = botaoVisualizarSenha.querySelector(".config-senha-icone-visivel");
+            const iconeOlhoRiscado = botaoVisualizarSenha.querySelector(".config-senha-icone-oculto");
+            if (iconeOlho && iconeOlhoRiscado) {
+                iconeOlho.hidden = mostrar;
+                iconeOlhoRiscado.hidden = !mostrar;
+            }
         });
     }
 
