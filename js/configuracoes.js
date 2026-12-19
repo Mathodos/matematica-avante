@@ -286,7 +286,7 @@
             const expandido = botaoPermissoesAmizade.getAttribute("aria-expanded") === "true";
             botaoPermissoesAmizade.setAttribute("aria-expanded", String(!expandido));
             painelPermissoesAmizade.hidden = expandido;
-            botaoPermissoesAmizade.querySelector(".config-permissoes-seta").textContent = expandido ? "⌃" : "⌄";
+            botaoPermissoesAmizade.querySelector(".config-permissoes-seta").textContent = expandido ? "⌄" : "⌃";
         });
     }
 
