@@ -63,7 +63,7 @@
 .modo-escuro .conversa-formulario { background:#13294b; border-color:#29456f; }
 .modo-escuro .conversa-formulario textarea { color:#e2e8f0; }
 @media(max-width:600px) {
-    .conversa-barra-selecao { min-height:63px; }
+    .conversa-barra-selecao { min-height:73px; }
 }
 
 @media(max-width:520px) {
@@ -81,7 +81,7 @@
 .conversa-barra-selecao {
     box-sizing:border-box;
     width:100%;
-    min-height:75px;
+    min-height:81px;
     display:flex;
     align-items:center;
     gap:12px;
