@@ -400,6 +400,25 @@
         });
     }
 
+
+    document.querySelectorAll(".config-senha-olho[data-campo-senha]").forEach(botao => {
+        botao.addEventListener("click", () => {
+            const campo = document.getElementById(botao.dataset.campoSenha);
+            if (!campo) return;
+
+            const mostrar = campo.type === "password";
+            campo.type = mostrar ? "text" : "password";
+            botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+            botao.setAttribute("aria-pressed", String(mostrar));
+
+            const icones = botao.querySelectorAll("[data-lucide]");
+            if (icones.length >= 2) {
+                icones[0].hidden = mostrar;
+                icones[1].hidden = !mostrar;
+            }
+        });
+    });
+
     carregarEmailVinculado();
 
     if (botaoSairConfiguracoes) {
