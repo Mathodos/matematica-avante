@@ -83,10 +83,10 @@
 }
 .conversa-menu-mensagem {
     position:absolute;
-    top:28px;
-    right:6px;
+    top:50%;
     z-index:20;
     min-width:155px;
+    max-width:calc(100vw - 24px);
     display:flex;
     flex-direction:column;
     gap:2px;
@@ -96,13 +96,16 @@
     background:#fff;
     color:#1e293b;
     box-shadow:0 5px 18px rgba(15,35,65,.2);
+    transform:translateY(-50%);
 }
 .conversa-menu-mensagem[hidden] { display:none; }
 
-/* Mensagens recebidas abrem o menu para dentro da conversa, à direita. */
+/* O painel fica fora do balão, no lado oposto ao alinhamento da mensagem. */
+.conversa-mensagem.enviada .conversa-menu-mensagem {
+    right:calc(100% + 8px);
+}
 .conversa-mensagem.recebida .conversa-menu-mensagem {
-    left:6px;
-    right:auto;
+    left:calc(100% + 8px);
 }
 .conversa-menu-mensagem button {
     width:100%;
