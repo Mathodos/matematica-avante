@@ -7,7 +7,7 @@
     <title>Configurações - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-conta-seguranca-1">
+    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-olho-senha-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -128,9 +128,21 @@
             </div>
             <form id="formularioAlterarSenha" class="config-form-senha" hidden>
                 <label for="novaSenhaConta">Nova senha</label>
-                <input id="novaSenhaConta" type="password" autocomplete="new-password" required>
+                <div class="config-senha-campo">
+                    <input id="novaSenhaConta" type="password" autocomplete="new-password" required>
+                    <button type="button" class="config-senha-olho" data-campo-senha="novaSenhaConta" aria-label="Mostrar senha" aria-pressed="false">
+                        <i data-lucide="eye"></i>
+                        <i data-lucide="eye-off" hidden></i>
+                    </button>
+                </div>
                 <label for="confirmarNovaSenhaConta">Confirmar nova senha</label>
-                <input id="confirmarNovaSenhaConta" type="password" autocomplete="new-password" required>
+                <div class="config-senha-campo">
+                    <input id="confirmarNovaSenhaConta" type="password" autocomplete="new-password" required>
+                    <button type="button" class="config-senha-olho" data-campo-senha="confirmarNovaSenhaConta" aria-label="Mostrar senha" aria-pressed="false">
+                        <i data-lucide="eye"></i>
+                        <i data-lucide="eye-off" hidden></i>
+                    </button>
+                </div>
                 <button id="botaoSalvarNovaSenha" type="submit" class="config-botao-secundario">Salvar nova senha</button>
             </form>
             <p id="statusConta" class="config-status-conta" role="status" aria-live="polite" hidden></p>
@@ -169,6 +181,6 @@
 
     <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
     <script src="js/notificacoes-push.js?v=20261205-sw-ready1"></script>
-    <script src="js/configuracoes.js?v=20261219-conta-seguranca-1"></script>
+    <script src="js/configuracoes.js?v=20261219-olho-senha-1"></script>
 </body>
 </html>
