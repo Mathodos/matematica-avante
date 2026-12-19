@@ -1129,6 +1129,22 @@
                 event.preventDefault();
             });
 
+            item.addEventListener("click", function(event) {
+                if (event.target.closest(".conversa-menu-mensagem")) return;
+
+                // O clique sintetizado ao terminar a pressão longa não deve fechar o menu recém-aberto.
+                if (menuAbertoPorPressao) {
+                    menuAbertoPorPressao = false;
+                    return;
+                }
+
+                // Um toque normal na própria mensagem fecha o destaque e o painel.
+                if (mensagemComMenuAberto === item) {
+                    cancelarPressao();
+                    fecharMenusMensagem();
+                }
+            });
+
             item.append(texto, horario, menu);
         }
         const chaveData = obterChaveDataMensagem(mensagem.created_at);
