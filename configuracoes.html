@@ -7,7 +7,7 @@
     <title>Configurações - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-status-cache-1">
+    <link rel="stylesheet" href="css/configuracoes.css?v=20261219-bloqueados-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -72,6 +72,15 @@
             <div class="config-opcao">
                 <div class="config-opcao-texto"><strong>Mostrar meu status online</strong><span>Permite que outros usuários vejam quando você está online.</span></div>
                 <label class="config-switch"><input id="configStatusOnline" type="checkbox"><span></span><b class="sr-only">Mostrar meu status online</b></label>
+            </div>
+            <div class="config-opcao config-opcao-coluna">
+                <div class="config-opcao-texto">
+                    <strong>Usuários bloqueados</strong>
+                    <span>Veja quem você bloqueou e desbloqueie quando quiser. Desbloquear não restaura a amizade.</span>
+                </div>
+                <div id="listaUsuariosBloqueados" class="config-lista-bloqueados" aria-live="polite">
+                    <p class="config-lista-bloqueados-vazia">Carregando usuários bloqueados...</p>
+                </div>
             </div>
         </section>
 
@@ -143,6 +152,6 @@
 
     <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
     <script src="js/notificacoes-push.js?v=20261205-sw-ready1"></script>
-    <script src="js/configuracoes.js?v=20261219-status-cache-1"></script>
+    <script src="js/configuracoes.js?v=20261219-bloqueados-1"></script>
 </body>
 </html>
