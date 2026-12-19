@@ -118,24 +118,6 @@
     outline:2px solid #4169e1;
     box-shadow:0 0 0 4px rgba(65,105,225,.16);
 }
-.conversa-mensagem.mensagem-selecionada::after {
-    content:"✓";
-    position:absolute;
-    top:-8px;
-    right:-8px;
-    z-index:2;
-    width:21px;
-    height:21px;
-    display:grid;
-    place-items:center;
-    border:2px solid #fff;
-    border-radius:50%;
-    background:#4169e1;
-    color:#fff;
-    font-size:12px;
-    font-weight:800;
-    line-height:1;
-}
 .modo-escuro .conversa-mensagem.mensagem-selecionada {
     outline-color:#8bb5ff;
     box-shadow:0 0 0 4px rgba(139,181,255,.2);
