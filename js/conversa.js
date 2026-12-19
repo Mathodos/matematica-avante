@@ -555,11 +555,21 @@
             const topoFormularioDepois = formulario.getBoundingClientRect().top;
             if (topoFormularioAntes === null || topoFormularioDepois >= topoFormularioAntes) return;
 
-            // Desloca a lista exatamente o quanto a caixa de digitação subiu.
-            // Assim a última mensagem acompanha a nova borda inferior, mesmo sem estar encoberta.
+            // Cria espaço rolável antes de deslocar: a lista normalmente já está
+            // no scroll máximo, então apenas alterar scrollTop seria ignorado pelo navegador.
             const deslocamento = topoFormularioAntes - topoFormularioDepois;
-            lista.scrollTop += deslocamento;
-            atualizarLimiteMensagens();
+            const paddingAtual = parseFloat(window.getComputedStyle(lista).paddingBottom) ||
+                paddingInferiorOriginalMensagens;
+            const paddingNovo = Math.max(
+                paddingInferiorOriginalMensagens,
+                paddingAtual + deslocamento
+            );
+            lista.style.paddingBottom = paddingNovo + "px";
+
+            requestAnimationFrame(function() {
+                lista.scrollTop += deslocamento;
+                atualizarLimiteMensagens();
+            });
         });
     }
 
