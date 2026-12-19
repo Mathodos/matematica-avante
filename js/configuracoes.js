@@ -401,24 +401,31 @@
     }
 
 
-    document.querySelectorAll(".config-senha-olho[data-campo-senha]").forEach(botao => {
-        botao.addEventListener("click", () => {
-            const campo = document.getElementById(botao.dataset.campoSenha);
-            if (!campo) return;
+    const botaoVisualizarSenha = document.querySelector(".config-senha-olho");
+    if (botaoVisualizarSenha) {
+        botaoVisualizarSenha.addEventListener("click", () => {
+            const camposSenha = [
+                document.getElementById("novaSenhaConta"),
+                document.getElementById("confirmarNovaSenhaConta")
+            ].filter(Boolean);
+            if (!camposSenha.length) return;
 
-            const mostrar = campo.type === "password";
-            campo.type = mostrar ? "text" : "password";
-            botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
-            botao.setAttribute("aria-pressed", String(mostrar));
+            const mostrar = camposSenha[0].type === "password";
+            camposSenha.forEach(campo => {
+                campo.type = mostrar ? "text" : "password";
+            });
 
-            const iconeOlho = botao.querySelector(".config-senha-icone-visivel");
-            const iconeOlhoRiscado = botao.querySelector(".config-senha-icone-oculto");
+            botaoVisualizarSenha.setAttribute("aria-label", mostrar ? "Ocultar senhas" : "Mostrar senhas");
+            botaoVisualizarSenha.setAttribute("aria-pressed", String(mostrar));
+
+            const iconeOlho = botaoVisualizarSenha.querySelector(".config-senha-icone-visivel");
+            const iconeOlhoRiscado = botaoVisualizarSenha.querySelector(".config-senha-icone-oculto");
             if (iconeOlho && iconeOlhoRiscado) {
                 iconeOlho.hidden = mostrar;
                 iconeOlhoRiscado.hidden = !mostrar;
             }
         });
-    });
+    }
 
     carregarEmailVinculado();
 
