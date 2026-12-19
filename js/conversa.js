@@ -766,31 +766,6 @@
         atualizarIndicadorVisto();
     }
 
-    async function executarAcaoMensagem(mensagem, item, acao) {
-        const botoes = item.querySelectorAll("button");
-        botoes.forEach(botao => botao.disabled = true);
-
-        const nomeRpc = acao === "todos"
-            ? "delete_chat_message_for_everyone"
-            : "hide_chat_message";
-        const { error } = await supabaseClient.rpc(nomeRpc, {
-            p_message_id: mensagem.id
-        });
-
-        if (error) {
-            console.error("Erro ao apagar mensagem:", error);
-            botoes.forEach(botao => botao.disabled = false);
-            window.alert(
-                acao === "todos"
-                    ? "Não foi possível apagar a mensagem para todos."
-                    : "Não foi possível ocultar a mensagem."
-            );
-            return;
-        }
-
-        removerMensagemDaTela(mensagem.id);
-    }
-
     async function renderizarAcoesConviteDesafio(challengeId, container) {
         container.replaceChildren();
 
