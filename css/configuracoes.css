@@ -439,9 +439,8 @@
     position: absolute;
     top: 50%;
     right: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     width: 34px;
     height: 34px;
     padding: 0;
@@ -452,23 +451,20 @@
     cursor: pointer;
     transform: translateY(-50%);
 }
-.config-senha-olho svg {
+.config-senha-olho > span {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+.config-senha-olho > span[hidden] {
+    display: none !important;
+}
+.config-senha-olho svg {
     display: block;
     width: 19px;
     height: 19px;
-    transform: translate(-50%, -50%);
-}
-.config-senha-olho .config-senha-icone-oculto {
-    display: none !important;
-}
-.config-senha-olho[aria-pressed="true"] .config-senha-icone-visivel {
-    display: none !important;
-}
-.config-senha-olho[aria-pressed="true"] .config-senha-icone-oculto {
-    display: block !important;
+    margin: 0;
 }
 .config-senha-olho:focus-visible {
     outline: 2px solid #60a5fa;
