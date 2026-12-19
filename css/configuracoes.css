@@ -320,7 +320,7 @@
     justify-content: space-between;
     gap: 14px;
     width: 100%;
-    padding: 0;
+    padding: 0 8px 0 0;
     border: 0;
     background: transparent;
     color: inherit;
