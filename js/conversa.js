@@ -498,7 +498,7 @@
 
         const limiteInferior = containerConversa.getBoundingClientRect().bottom;
         const topoFormulario = formulario.getBoundingClientRect().top;
-        const reserva = Math.max(0, limiteInferior - topoFormulario + 5);
+        const reserva = Math.max(0, limiteInferior - topoFormulario);
         containerConversa.style.paddingBottom = reserva + "px";
     }
 
