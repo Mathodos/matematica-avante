@@ -411,10 +411,11 @@
             botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
             botao.setAttribute("aria-pressed", String(mostrar));
 
-            const icones = botao.querySelectorAll("[data-lucide]");
-            if (icones.length >= 2) {
-                icones[0].hidden = mostrar;
-                icones[1].hidden = !mostrar;
+            const iconeOlho = botao.querySelector(".config-senha-icone-visivel");
+            const iconeOlhoRiscado = botao.querySelector(".config-senha-icone-oculto");
+            if (iconeOlho && iconeOlhoRiscado) {
+                iconeOlho.hidden = mostrar;
+                iconeOlhoRiscado.hidden = !mostrar;
             }
         });
     });
