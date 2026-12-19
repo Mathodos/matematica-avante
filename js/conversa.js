@@ -524,9 +524,10 @@
     }
 
     // Ajusta a altura do campo conforme o texto, até o limite visual de 130px.
-    // Se a mensagem mais recente estava visível antes da expansão, mantém-na visível.
+    // Se a última mensagem estava visível, acompanha toda a subida da borda inferior da área.
     function ajustarAlturaCampoMensagem() {
-        const ultimaMensagem = lista.querySelector(".conversa-mensagem:last-of-type");
+        const mensagens = lista.querySelectorAll(".conversa-mensagem");
+        const ultimaMensagem = mensagens[mensagens.length - 1];
         const formularioVisivel = !formulario.hidden && !lista.hidden && Boolean(ultimaMensagem);
         const topoFormularioAntes = formularioVisivel
             ? formulario.getBoundingClientRect().top
@@ -554,14 +555,11 @@
             const topoFormularioDepois = formulario.getBoundingClientRect().top;
             if (topoFormularioAntes === null || topoFormularioDepois >= topoFormularioAntes) return;
 
-            const mensagemDepois = ultimaMensagem.getBoundingClientRect();
-            const limiteInferior = topoFormularioDepois - 5;
-            const deslocamento = mensagemDepois.bottom - limiteInferior;
-
-            if (deslocamento > 0) {
-                lista.scrollTop += deslocamento;
-                atualizarLimiteMensagens();
-            }
+            // Desloca a lista exatamente o quanto a caixa de digitação subiu.
+            // Assim a última mensagem acompanha a nova borda inferior, mesmo sem estar encoberta.
+            const deslocamento = topoFormularioAntes - topoFormularioDepois;
+            lista.scrollTop += deslocamento;
+            atualizarLimiteMensagens();
         });
     }
 
