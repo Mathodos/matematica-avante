@@ -1273,6 +1273,7 @@
         });
 
         const entradas = Array.from(grupos.entries()).sort((a, b) => b[1].total - a[1].total);
+        const totalReacoes = Array.from(reacoes.values()).length;
         const emojisDiferentes = entradas.map(([emoji]) => emoji);
         const minhaEntrada = entradas.find(([, grupo]) => grupo.minha);
         const emojiPrincipal = entradas[0][0];
