@@ -658,7 +658,7 @@
 .conversa-reacoes {
     position:absolute;
     left:12px;
-    bottom:-11px;
+    bottom:-13px;
     z-index:2;
     display:flex;
     align-items:center;
@@ -671,6 +671,19 @@
     border-radius:999px;
     background:#fff;
     box-shadow:0 2px 7px rgba(15,23,42,.16);
+}
+.conversa-reacoes::after {
+    content:"";
+    position:absolute;
+    left:14px;
+    bottom:-4px;
+    width:8px;
+    height:8px;
+    border-right:1px solid #dbe4f0;
+    border-bottom:1px solid #dbe4f0;
+    border-radius:0 0 3px 0;
+    background:#fff;
+    transform:rotate(45deg);
 }
 .conversa-mensagem.enviada .conversa-reacoes {
     right:12px;
@@ -704,6 +717,7 @@
 .modo-escuro .conversa-reacao-rapida:hover,
 .modo-escuro .conversa-reacao-mais { background:#214d78; }
 .modo-escuro .conversa-reacoes { border-color:#365985; background:#13294b; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+.modo-escuro .conversa-reacoes::after { border-color:#365985; background:#13294b; }
 .modo-escuro .conversa-reacao-contagem { color:#e2e8f0; }
 .modo-escuro .conversa-reacao-contagem.minha-reacao { background:#244d85; color:#fff; }
 
