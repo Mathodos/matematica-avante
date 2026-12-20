@@ -1262,7 +1262,7 @@
             botao.type = "button";
             botao.className = "conversa-reacao-contagem";
             if (grupo.minha) botao.classList.add("minha-reacao");
-            botao.textContent = emoji + " " + grupo.total;
+            botao.textContent = grupo.total >= 2 ? emoji + " " + grupo.total : emoji;
             botao.title = grupo.minha ? "Sua reação. Toque para remover." : "Reagir com " + emoji;
             botao.setAttribute("aria-label", emoji + ", " + grupo.total + (grupo.total === 1 ? " reação" : " reações"));
             botao.addEventListener("click", event => {
