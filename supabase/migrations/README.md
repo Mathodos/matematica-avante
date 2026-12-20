@@ -204,3 +204,10 @@ A saudação automática de `@matematicaavante` agora entra em uma fila privada 
 - `20261220122958` `backfill_mat_avante_welcome_cooldowns`
 
 A saudação pode ser enviada novamente na mesma conversa, no máximo uma vez a cada 2 horas. O intervalo é contado a partir do último envio automático; uma nova mensagem recebida após o prazo agenda a próxima saudação com atraso aproximado de 2 segundos. Mensagens enviadas pelo próprio perfil de atendimento não iniciam o agendamento. Os horários de envio já existentes foram usados para inicializar o controle e evitar uma saudação imediata após a atualização.
+
+
+## Atendimento automático — menus de suporte
+
+- `20261220123907` `activate_mat_avante_support_menu`
+
+As cinco opções principais da saudação agora registram a escolha do usuário e geram uma resposta persistente do perfil `@matematicaavante`. Cada resposta apresenta subopções específicas para plataforma, conta, Premium, professores ou contato administrativo. Nesta etapa, as subopções são apenas informativas e permanecem desativadas. A escolha principal é identificada por uma RPC autenticada, restrita à conversa ativa com o perfil de atendimento; ela não reinicia o intervalo de duas horas da saudação.
