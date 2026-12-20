@@ -1466,6 +1466,33 @@
         let pontoInicialPressao = null;
         let cliqueDaPressaoLonga = false;
         let ultimoToqueEm = 0;
+        let quantidadeToquesRapidos = 0;
+        let temporizadorToquesRapidos = null;
+
+        function finalizarSequenciaToques() {
+            if (temporizadorToquesRapidos !== null) {
+                window.clearTimeout(temporizadorToquesRapidos);
+                temporizadorToquesRapidos = null;
+            }
+            const paresCompletos = Math.floor(quantidadeToquesRapidos / 2);
+            quantidadeToquesRapidos = 0;
+            ultimoToqueEm = 0;
+
+            // Dois toques formam uma alternância. Pares em quantidade par
+            // anulam-se, então apenas uma quantidade ímpar altera a reação.
+            if (paresCompletos % 2 === 1) {
+                alternarReacao(item.dataset.messageId, "❤️");
+            }
+        }
+
+        function cancelarSequenciaToques() {
+            if (temporizadorToquesRapidos !== null) {
+                window.clearTimeout(temporizadorToquesRapidos);
+                temporizadorToquesRapidos = null;
+            }
+            quantidadeToquesRapidos = 0;
+            ultimoToqueEm = 0;
+        }
 
         function cancelarPressao() {
             if (temporizadorPressao !== null) {
@@ -1482,11 +1509,16 @@
             cliqueDaPressaoLonga = false;
             if (mensagensSelecionadas.size) return;
 
-            if (event.pointerType === "touch" && ultimoToqueEm && Date.now() - ultimoToqueEm <= 300) {
-                ultimoToqueEm = 0;
-                cancelarPressao();
-                alternarReacao(item.dataset.messageId, "❤️");
-                return;
+            if (event.pointerType === "touch" && quantidadeToquesRapidos) {
+                const intervaloDesdeUltimoToque = Date.now() - ultimoToqueEm;
+                if (intervaloDesdeUltimoToque <= 300) {
+                    if (temporizadorToquesRapidos !== null) {
+                        window.clearTimeout(temporizadorToquesRapidos);
+                        temporizadorToquesRapidos = null;
+                    }
+                } else {
+                    finalizarSequenciaToques();
+                }
             }
 
             cancelarPressao();
@@ -1514,10 +1546,16 @@
             cancelarPressao();
             if (event.pointerType === "touch" && toqueValido) {
                 ultimoToqueEm = Date.now();
+                quantidadeToquesRapidos += 1;
+                if (temporizadorToquesRapidos !== null) {
+                    window.clearTimeout(temporizadorToquesRapidos);
+                }
+                // Aguarda o fim da sequência; a janela entre toques continua sendo 300ms.
+                temporizadorToquesRapidos = window.setTimeout(finalizarSequenciaToques, 350);
             }
         });
         item.addEventListener("pointercancel", function() {
-            ultimoToqueEm = 0;
+            cancelarSequenciaToques();
             cancelarPressao();
         });
         item.addEventListener("pointerleave", function(event) {
