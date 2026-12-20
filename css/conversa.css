@@ -656,7 +656,7 @@
 }
 .conversa-reacoes {
     position:absolute;
-    left:18px;
+    left:0;
     bottom:-23px;
     z-index:2;
     display:flex;
@@ -673,7 +673,7 @@
 }
 
 .conversa-mensagem.enviada .conversa-reacoes {
-    right:6px;
+    right:0;
     left:auto;
 }
 .conversa-reacoes[hidden] { display:none !important; }
