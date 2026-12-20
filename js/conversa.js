@@ -1154,8 +1154,8 @@
 
     function abrirSeletorEmojis(messageId) {
         if (!messageId || somenteLeitura || !seletorEmojis) return;
-        mensagemAlvoReacao = messageId;
         fecharPainelReacoes();
+        mensagemAlvoReacao = messageId;
         categoriaEmojiAtiva = "Recentes";
         if (pesquisaEmojis) pesquisaEmojis.value = "";
         renderizarCategoriasEmojis();
