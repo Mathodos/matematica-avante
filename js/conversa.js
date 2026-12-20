@@ -1273,41 +1273,41 @@
         });
 
         const entradas = Array.from(grupos.entries()).sort((a, b) => b[1].total - a[1].total);
-        const totalReacoes = Array.from(reacoes.values()).length;
-        const emojisExibidos = entradas.length >= 3 ? entradas.slice(0, 1) : entradas;
+        const emojisDiferentes = entradas.map(([emoji]) => emoji);
+        const minhaEntrada = entradas.find(([, grupo]) => grupo.minha);
+        const emojiPrincipal = entradas[0][0];
+        const emojiAcionado = minhaEntrada ? minhaEntrada[0] : emojiPrincipal;
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "conversa-reacao-contagem";
 
-        if (entradas.length >= 3) {
-            const [emojiPrincipal, grupoPrincipal] = entradas[0];
-            const botao = document.createElement("button");
-            botao.type = "button";
-            botao.className = "conversa-reacao-contagem";
-            if (emojiPrincipal === emojiAnimado) botao.classList.add("conversa-reacao-surgindo");
-            if (grupoPrincipal.minha) botao.classList.add("minha-reacao");
-            botao.textContent = emojiPrincipal + " +" + (totalReacoes - grupoPrincipal.total);
-            botao.title = totalReacoes + (totalReacoes === 1 ? " pessoa reagiu" : " pessoas reagiram") + ". Toque para ver/remover sua reação.";
-            botao.setAttribute("aria-label", emojiPrincipal + " e mais " + (totalReacoes - grupoPrincipal.total) + "; " + totalReacoes + (totalReacoes === 1 ? " reação no total" : " reações no total"));
-            botao.addEventListener("click", event => {
-                event.stopPropagation();
-                alternarReacao(messageId, emojiPrincipal);
-            });
-            area.appendChild(botao);
-        } else {
-            emojisExibidos.forEach(([emoji, grupo]) => {
-                const botao = document.createElement("button");
-                botao.type = "button";
-                botao.className = "conversa-reacao-contagem";
-                if (emoji === emojiAnimado) botao.classList.add("conversa-reacao-surgindo");
-                if (grupo.minha) botao.classList.add("minha-reacao");
-                botao.textContent = grupo.total >= 2 ? emoji + " " + grupo.total : emoji;
-                botao.title = grupo.minha ? "Sua reação. Toque para remover." : "Reagir com " + emoji;
-                botao.setAttribute("aria-label", emoji + ", " + grupo.total + (grupo.total === 1 ? " reação" : " reações"));
-                botao.addEventListener("click", event => {
-                    event.stopPropagation();
-                    alternarReacao(messageId, emoji);
-                });
-                area.appendChild(botao);
-            });
+        if (emojiAnimado && emojisDiferentes.includes(emojiAnimado)) {
+            botao.classList.add("conversa-reacao-surgindo");
         }
+        if (minhaEntrada) botao.classList.add("minha-reacao");
+
+        if (entradas.length === 1) {
+            const [emoji, grupo] = entradas[0];
+            botao.textContent = grupo.total >= 2 ? emoji + " " + grupo.total : emoji;
+            botao.title = grupo.minha
+                ? "Sua reação. Toque para remover."
+                : "Reagir com " + emoji;
+            botao.setAttribute("aria-label", emoji + ", " + grupo.total + (grupo.total === 1 ? " reação" : " reações"));
+        } else if (entradas.length === 2) {
+            botao.textContent = emojisDiferentes.join(" ");
+            botao.title = "Duas reações diferentes. Toque para alternar sua reação.";
+            botao.setAttribute("aria-label", emojisDiferentes.join(" e ") + "; " + totalReacoes + (totalReacoes === 1 ? " reação no total" : " reações no total"));
+        } else {
+            botao.textContent = emojiPrincipal + " " + totalReacoes;
+            botao.title = totalReacoes + (totalReacoes === 1 ? " pessoa reagiu" : " pessoas reagiram") + ". Toque para alternar sua reação.";
+            botao.setAttribute("aria-label", emojiPrincipal + "; " + totalReacoes + (totalReacoes === 1 ? " reação no total" : " reações no total"));
+        }
+
+        botao.addEventListener("click", event => {
+            event.stopPropagation();
+            alternarReacao(messageId, emojiAcionado);
+        });
+        area.appendChild(botao);
         area.hidden = false;
     }
 
