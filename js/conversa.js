@@ -1156,13 +1156,12 @@
         if (!messageId || somenteLeitura || !seletorEmojis) return;
         fecharPainelReacoes();
         mensagemAlvoReacao = messageId;
-        categoriaEmojiAtiva = "Recentes";
+        categoriaEmojiAtiva = emojisRecentes.length ? "Recentes" : "Smileys";
         if (pesquisaEmojis) pesquisaEmojis.value = "";
         renderizarCategoriasEmojis();
         renderizarGradeEmojis();
         seletorEmojis.hidden = false;
         document.body.classList.add("seletor-emojis-aberto");
-        window.setTimeout(() => pesquisaEmojis?.focus(), 60);
     }
 
     function fecharSeletorEmoji() {
@@ -1349,6 +1348,12 @@
 
     if (pesquisaEmojis) pesquisaEmojis.addEventListener("input", renderizarGradeEmojis);
     if (fecharSeletorEmojis) fecharSeletorEmojis.addEventListener("click", fecharSeletorEmoji);
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            fecharSeletorEmoji();
+            fecharPainelReacoes();
+        }
+    });
     if (seletorEmojis) seletorEmojis.addEventListener("click", event => {
         if (event.target === seletorEmojis) fecharSeletorEmoji();
     });
