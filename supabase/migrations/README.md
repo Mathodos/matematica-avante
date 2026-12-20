@@ -211,3 +211,8 @@ A saudação pode ser enviada novamente na mesma conversa, no máximo uma vez a 
 - `20261220123907` `activate_mat_avante_support_menu`
 
 As cinco opções principais da saudação agora registram a escolha do usuário e geram uma resposta persistente do perfil `@matematicaavante`. Cada resposta apresenta subopções específicas para plataforma, conta, Premium, professores ou contato administrativo. Nesta etapa, as subopções são apenas informativas e permanecem desativadas. A escolha principal é identificada por uma RPC autenticada, restrita à conversa ativa com o perfil de atendimento; ela não reinicia o intervalo de duas horas da saudação.
+
+
+- `20261220124022` `harden_mat_avante_support_menu_rpc`
+
+A RPC pública de seleção foi ajustada para atuar como `SECURITY INVOKER` e chamar um helper `SECURITY DEFINER` no schema privado. O helper valida a sessão e limita as inserções à conversa ativa do próprio usuário com `@matematicaavante`. A função privada não fica exposta como endpoint da API.
