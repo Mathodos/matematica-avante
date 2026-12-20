@@ -184,6 +184,39 @@
     line-height:1.2;
     opacity:.7;
 }
+
+/* CARTÃO INICIAL DO ATENDIMENTO AUTOMÁTICO */
+.conversa-mensagem.conversa-mensagem-atendimento {
+    width:100%; max-width:min(92%,680px); padding:14px;
+    border:1px solid #bfd2f3; background:#f8fbff;
+}
+.conversa-atendimento-cartao { display:flex; flex-direction:column; gap:9px; }
+.conversa-atendimento-titulo { color:#1e3a8a; font-size:14px; font-weight:800; }
+.conversa-atendimento-saudacao,
+.conversa-atendimento-instrucao { margin:0; line-height:1.5; }
+.conversa-atendimento-opcoes { display:flex; flex-direction:column; gap:7px; margin-top:3px; }
+.conversa-atendimento-opcao,
+.conversa-atendimento-opcao:disabled {
+    width:100%; min-height:40px; padding:9px 11px;
+    border:1px solid #c7d7ef; border-radius:10px;
+    background:#fff; color:#1e3a8a; font:inherit;
+    font-size:13px; font-weight:650; line-height:1.35;
+    text-align:left; opacity:1; cursor:default;
+    -webkit-text-fill-color:#1e3a8a;
+}
+.modo-escuro .conversa-mensagem.conversa-mensagem-atendimento {
+    background:#13294b; border-color:#365985;
+}
+.modo-escuro .conversa-atendimento-titulo { color:#c5d9ff; }
+.modo-escuro .conversa-atendimento-opcao,
+.modo-escuro .conversa-atendimento-opcao:disabled {
+    background:#193b63; border-color:#365985; color:#dbeafe;
+    -webkit-text-fill-color:#dbeafe;
+}
+@media(max-width:520px) {
+    .conversa-mensagem.conversa-mensagem-atendimento { max-width:96%; }
+}
+
 /* CARTÃO DE SOLICITAÇÃO PARA PROFESSOR */
 .conversa-mensagem.conversa-mensagem-solicitacao {
     max-width:min(92%,680px);
