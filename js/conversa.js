@@ -1643,8 +1643,8 @@
             }
         } else {
             item.append(texto, horario);
-            configurarSelecaoMensagem(item);
         }
+        configurarSelecaoMensagem(item);
         const areaReacoes = document.createElement("div");
         areaReacoes.className = "conversa-reacoes";
         areaReacoes.hidden = true;
