@@ -650,19 +650,40 @@
 .conversa-reacao-mais:hover { background:#eef2f8; transform:scale(1.12); }
 .conversa-reacao-mais { background:#edf1f7; }
 .conversa-reacao-mais svg { width:21px; height:21px; stroke-width:2.5; }
+/* A reação fica em uma cápsula flutuante, presa à borda inferior da mensagem. */
+.conversa-mensagem:has(.conversa-reacoes:not([hidden])) {
+    z-index:2;
+    margin-bottom:8px;
+}
 .conversa-reacoes {
+    position:absolute;
+    left:12px;
+    bottom:-11px;
+    z-index:2;
     display:flex;
+    align-items:center;
     flex-wrap:wrap;
-    gap:5px;
-    margin-top:7px;
+    gap:2px;
+    max-width:calc(100vw - 44px);
+    margin:0;
+    padding:2px 6px;
+    border:1px solid #dbe4f0;
+    border-radius:999px;
+    background:#fff;
+    box-shadow:0 2px 7px rgba(15,23,42,.16);
+}
+.conversa-mensagem.enviada .conversa-reacoes {
+    right:12px;
+    left:auto;
 }
 .conversa-reacoes[hidden] { display:none !important; }
 .conversa-reacao-contagem {
-    min-height:27px;
-    padding:3px 8px;
-    border:1px solid #dbe4f0;
+    min-width:28px;
+    min-height:25px;
+    padding:2px 5px;
+    border:0;
     border-radius:999px;
-    background:#f7f9fc;
+    background:transparent;
     color:#334155;
     font:inherit;
     font-size:13px;
@@ -670,7 +691,6 @@
     cursor:pointer;
 }
 .conversa-reacao-contagem.minha-reacao {
-    border-color:#7396e8;
     background:#eaf0ff;
     color:#1e3a8a;
 }
@@ -683,8 +703,9 @@
 .modo-escuro .conversa-reacao-mais { color:#e2e8f0; }
 .modo-escuro .conversa-reacao-rapida:hover,
 .modo-escuro .conversa-reacao-mais { background:#214d78; }
-.modo-escuro .conversa-reacao-contagem { border-color:#365985; background:#193b63; color:#e2e8f0; }
-.modo-escuro .conversa-reacao-contagem.minha-reacao { border-color:#8bb5ff; background:#244d85; color:#fff; }
+.modo-escuro .conversa-reacoes { border-color:#365985; background:#13294b; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+.modo-escuro .conversa-reacao-contagem { color:#e2e8f0; }
+.modo-escuro .conversa-reacao-contagem.minha-reacao { background:#244d85; color:#fff; }
 
 .conversa-seletor-emojis {
     position:fixed;
