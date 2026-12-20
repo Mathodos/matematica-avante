@@ -651,9 +651,10 @@
 .conversa-painel-reacoes .conversa-reacao-rapida[aria-pressed="true"] {
     position:relative;
     z-index:1;
-    background:radial-gradient(circle 14px at center, #bfdbfe 99%, transparent 100%) !important;
-    outline:0;
-    box-shadow:none !important;
+    background:#bfdbfe !important;
+    outline:1px solid #2563eb;
+    outline-offset:0;
+    box-shadow:0 0 0 1px rgba(37,99,235,.18) !important;
     transform:none;
 }
 .conversa-reacao-mais { background:#edf1f7; }
@@ -746,9 +747,10 @@
 .modo-escuro .conversa-reacao-mais { background:#214d78; }
 .modo-escuro .conversa-painel-reacoes .conversa-reacao-rapida.selecionada,
 .modo-escuro .conversa-painel-reacoes .conversa-reacao-rapida[aria-pressed="true"] {
-    background:radial-gradient(circle 14px at center, #244d85 99%, transparent 100%) !important;
-    outline:0;
-    box-shadow:none !important;
+    background:#244d85 !important;
+    outline:1px solid #93c5fd;
+    outline-offset:0;
+    box-shadow:0 0 0 1px rgba(147,197,253,.18) !important;
     transform:none;
 }
 .modo-escuro .conversa-reacoes .conversa-reacao-contagem {
