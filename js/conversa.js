@@ -1250,6 +1250,32 @@
         }
     });
 
+    const BOT_ATENDIMENTO_ID = "3e738962-1b4a-4380-a998-8e6fdbf9b291";
+
+    async function selecionarAssuntoAtendimento(topico, botaoSelecionado, containerOpcoes) {
+        if (!usuarioAtual || contatoId !== BOT_ATENDIMENTO_ID || !botaoSelecionado || botaoSelecionado.disabled) return;
+        const cartao = botaoSelecionado.closest(".conversa-atendimento-cartao");
+        const status = cartao ? cartao.querySelector(".conversa-atendimento-status") : null;
+        const botoes = containerOpcoes ? Array.from(containerOpcoes.querySelectorAll("button")) : [botaoSelecionado];
+        botoes.forEach(botao => { botao.disabled = true; });
+        if (status) {
+            status.hidden = false;
+            status.textContent = "Enviando sua escolha...";
+        }
+
+        try {
+            const { error } = await supabaseClient.rpc("ma_select_mat_avante_support_topic", {
+                p_topic: topico
+            });
+            if (error) throw error;
+            if (status) status.textContent = "Sua escolha foi enviada.";
+        } catch (erro) {
+            console.error("Erro ao selecionar assunto do atendimento:", erro);
+            botoes.forEach(botao => { botao.disabled = false; });
+            if (status) status.textContent = erro.message || "Não foi possível registrar sua escolha. Tente novamente.";
+        }
+    }
+
     function renderizarMensagem(mensagem) {
         if (!mensagem || mensagensRenderizadas.has(mensagem.id) || mensagensOcultasPendentes.has(mensagem.id)) return;
         mensagensRenderizadas.add(mensagem.id);
@@ -1269,18 +1295,26 @@
         const marcadorDesafio = /^\[\[FRIEND_CHALLENGE:([0-9a-f-]{36})\]\]\r?\n?/i.exec(mensagem.body || "");
         const ehConviteDesafio = Boolean(marcadorDesafio);
 
-        const texto = document.createElement(ehSolicitacaoProfessor || ehConviteDesafio ? "div" : "span");
+        const marcadorEscolhaAtendimento = /^\[\[MA_BOT_SUPPORT_CHOICE_V1:(platform|account|premium|teacher|admin)\]\]\r?\n?/i.exec(mensagem.body || "");
+        const marcadorRespostaAtendimento = /^\[\[MA_BOT_SUPPORT_V1:(platform|account|premium|teacher|admin)\]\]\r?\n?/i.exec(mensagem.body || "");
+        const ehEscolhaAtendimento = Boolean(marcadorEscolhaAtendimento);
+        const ehRespostaAtendimento = Boolean(marcadorRespostaAtendimento);
+        const texto = document.createElement(ehSolicitacaoProfessor || ehConviteDesafio || ehRespostaAtendimento ? "div" : "span");
         texto.className = "conversa-texto";
         texto.textContent = ehSolicitacaoProfessor
             ? mensagem.body.slice(marcadorSolicitacao[0].length)
-            : mensagem.body;
+            : ehEscolhaAtendimento
+                ? mensagem.body.slice(marcadorEscolhaAtendimento[0].length)
+                : ehRespostaAtendimento
+                    ? mensagem.body.slice(marcadorRespostaAtendimento[0].length)
+                    : mensagem.body;
 
         const horario = document.createElement("time");
         horario.className = "conversa-horario";
         horario.dateTime = mensagem.created_at;
         horario.textContent = formatarHorario(mensagem.created_at);
 
-        if (ehAtendimento) {
+        if (ehAtendimento || ehRespostaAtendimento) {
             item.classList.add("conversa-mensagem-atendimento");
             const cartao = document.createElement("div");
             cartao.className = "conversa-atendimento-cartao";
@@ -1289,29 +1323,106 @@
             tituloAtendimento.textContent = "Atendimento Matemática Avante";
             const saudacaoAtendimento = document.createElement("p");
             saudacaoAtendimento.className = "conversa-atendimento-saudacao";
-            saudacaoAtendimento.textContent = "Olá! Seja bem-vindo(a) ao atendimento do Matemática Avante.";
             const instrucaoAtendimento = document.createElement("p");
             instrucaoAtendimento.className = "conversa-atendimento-instrucao";
-            instrucaoAtendimento.textContent = "Como podemos ajudar você?";
             const opcoesAtendimento = document.createElement("div");
             opcoesAtendimento.className = "conversa-atendimento-opcoes";
-            [
-                "Dúvidas sobre a plataforma",
-                "Problemas com minha conta",
-                "Dúvidas sobre Premium",
-                "Quero ser professor",
-                "Falar com um administrador"
-            ].forEach(function(opcao) {
-                const botaoOpcao = document.createElement("button");
-                botaoOpcao.type = "button";
-                botaoOpcao.className = "conversa-atendimento-opcao";
-                botaoOpcao.textContent = opcao;
-                botaoOpcao.disabled = true;
-                botaoOpcao.setAttribute("aria-disabled", "true");
-                opcoesAtendimento.appendChild(botaoOpcao);
-            });
-            cartao.append(tituloAtendimento, saudacaoAtendimento, instrucaoAtendimento, opcoesAtendimento);
+
+            if (ehAtendimento) {
+                saudacaoAtendimento.textContent = "Olá! Seja bem-vindo(a) ao atendimento do Matemática Avante.";
+                instrucaoAtendimento.textContent = "Como podemos ajudar você?";
+                [
+                    { id: "platform", label: "Dúvidas sobre a plataforma" },
+                    { id: "account", label: "Problemas com minha conta" },
+                    { id: "premium", label: "Dúvidas sobre Premium" },
+                    { id: "teacher", label: "Quero ser professor" },
+                    { id: "admin", label: "Falar com um administrador" }
+                ].forEach(function(opcao) {
+                    const botaoOpcao = document.createElement("button");
+                    botaoOpcao.type = "button";
+                    botaoOpcao.className = "conversa-atendimento-opcao";
+                    botaoOpcao.textContent = opcao.label;
+                    botaoOpcao.dataset.supportTopic = opcao.id;
+                    botaoOpcao.disabled = contatoId !== BOT_ATENDIMENTO_ID || mensagem.sender_id !== BOT_ATENDIMENTO_ID;
+                    botaoOpcao.setAttribute("aria-disabled", String(botaoOpcao.disabled));
+                    botaoOpcao.addEventListener("click", function() {
+                        selecionarAssuntoAtendimento(opcao.id, botaoOpcao, opcoesAtendimento);
+                    });
+                    opcoesAtendimento.appendChild(botaoOpcao);
+                });
+            } else {
+                saudacaoAtendimento.textContent = texto.textContent;
+                instrucaoAtendimento.textContent = "Selecione uma opção para identificar melhor o assunto.";
+                const opcoesPorTema = {
+                    platform: [
+                        "Navegação e primeiros passos",
+                        "Matérias e conteúdos",
+                        "Níveis, fases e desbloqueios",
+                        "Atividades, questões e respostas",
+                        "XP, progresso, níveis e conquistas",
+                        "Perfil e personalização",
+                        "Amizades, mensagens e desafios",
+                        "Erro ou outra dúvida da plataforma"
+                    ],
+                    account: [
+                        "Não consigo entrar na minha conta",
+                        "Esqueci ou quero alterar minha senha",
+                        "Problemas no cadastro ou e-mail",
+                        "Alterar nome de usuário ou dados do perfil",
+                        "Foto, biografia ou link do perfil",
+                        "Notificações não funcionam",
+                        "Segurança, sessão ou acesso suspeito",
+                        "Outro problema com a conta"
+                    ],
+                    premium: [
+                        "Conhecer planos e benefícios",
+                        "Preço e formas de pagamento",
+                        "Pagamento realizado, mas Premium não liberou",
+                        "Não consigo acessar níveis ou recursos Premium",
+                        "Temas e personalização Premium",
+                        "Renovação, cancelamento ou cobrança",
+                        "Outro problema com Premium"
+                    ],
+                    teacher: [
+                        "Quais são os requisitos para ser professor?",
+                        "Como enviar minha solicitação?",
+                        "Como editar ou complementar minha solicitação?",
+                        "Minha solicitação está em análise",
+                        "Minha solicitação foi aprovada",
+                        "Minha solicitação foi recusada",
+                        "Não consigo acessar o painel do professor",
+                        "Outra dúvida sobre professores"
+                    ],
+                    admin: [
+                        "Relatar um bug ou erro técnico",
+                        "Problema que impede o acesso à plataforma",
+                        "Denunciar comportamento ou conteúdo",
+                        "Segurança ou privacidade da conta",
+                        "Problema com pagamento ou Premium",
+                        "Enviar sugestão ou ideia",
+                        "Solicitação especial ou parceria",
+                        "Outro assunto"
+                    ]
+                };
+                (opcoesPorTema[marcadorRespostaAtendimento[1]] || []).forEach(function(opcao) {
+                    const botaoOpcao = document.createElement("button");
+                    botaoOpcao.type = "button";
+                    botaoOpcao.className = "conversa-atendimento-opcao conversa-atendimento-subopcao";
+                    botaoOpcao.textContent = opcao;
+                    botaoOpcao.disabled = true;
+                    botaoOpcao.setAttribute("aria-disabled", "true");
+                    opcoesAtendimento.appendChild(botaoOpcao);
+                });
+            }
+
+            const statusAtendimento = document.createElement("p");
+            statusAtendimento.className = "conversa-atendimento-status";
+            statusAtendimento.setAttribute("role", "status");
+            statusAtendimento.hidden = true;
+            cartao.append(tituloAtendimento, saudacaoAtendimento, instrucaoAtendimento, opcoesAtendimento, statusAtendimento);
             item.append(cartao, horario);
+        } else if (ehEscolhaAtendimento) {
+            item.append(texto, horario);
         } else if (ehSolicitacaoProfessor) {
             item.classList.add("conversa-mensagem-solicitacao");
             item.append(texto, horario);
