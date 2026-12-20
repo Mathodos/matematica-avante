@@ -186,3 +186,7 @@ A correção de envio de mensagens permite enviar em conversas cuja retenção a
 
 A limpeza de conversa insere registros em `message_hidden` para o usuário autenticado, sem excluir mensagens da tabela `messages`. Ela inclui mensagens especiais e conversas ainda legíveis durante a retenção, respeitando `chat_pair_can_read`; o outro participante mantém seu histórico.
 - `20261211133000` `fix_clear_chat_message_id_ambiguity`
+
+- `20261220010300` `automatic_mat_avante_welcome`
+
+O perfil `@matematicaavante` envia uma saudação automática na primeira mensagem recebida em cada conversa. A resposta usa um marcador interno para ser exibida como cartão de atendimento; as opções aparecem desativadas nesta primeira etapa. O gatilho não repete a saudação na mesma conversa.
