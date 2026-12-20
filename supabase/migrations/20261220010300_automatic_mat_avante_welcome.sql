@@ -45,9 +45,9 @@ begin
         new.conversation_id,
         v_bot_id,
         v_marker
-        || E'\\n'
+        || E'\n'
         || 'Olá! Seja bem-vindo(a) ao atendimento do Matemática Avante.'
-        || E'\\n'
+        || E'\n'
         || 'Escolha uma das opções abaixo para encontrar ajuda.'
     );
 
