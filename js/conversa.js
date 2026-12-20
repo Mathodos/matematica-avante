@@ -1272,21 +1272,42 @@
             if (userId === usuarioAtual.id) grupo.minha = true;
         });
 
-        Array.from(grupos.entries()).sort((a, b) => b[1].total - a[1].total).forEach(([emoji, grupo]) => {
+        const entradas = Array.from(grupos.entries()).sort((a, b) => b[1].total - a[1].total);
+        const totalReacoes = Array.from(reacoes.values()).length;
+        const emojisExibidos = entradas.length >= 3 ? entradas.slice(0, 1) : entradas;
+
+        if (entradas.length >= 3) {
+            const [emojiPrincipal, grupoPrincipal] = entradas[0];
             const botao = document.createElement("button");
             botao.type = "button";
             botao.className = "conversa-reacao-contagem";
-            if (emoji === emojiAnimado) botao.classList.add("conversa-reacao-surgindo");
-            if (grupo.minha) botao.classList.add("minha-reacao");
-            botao.textContent = grupo.total >= 2 ? emoji + " " + grupo.total : emoji;
-            botao.title = grupo.minha ? "Sua reação. Toque para remover." : "Reagir com " + emoji;
-            botao.setAttribute("aria-label", emoji + ", " + grupo.total + (grupo.total === 1 ? " reação" : " reações"));
+            if (emojiPrincipal === emojiAnimado) botao.classList.add("conversa-reacao-surgindo");
+            if (grupoPrincipal.minha) botao.classList.add("minha-reacao");
+            botao.textContent = emojiPrincipal + " +" + (totalReacoes - grupoPrincipal.total);
+            botao.title = totalReacoes + (totalReacoes === 1 ? " pessoa reagiu" : " pessoas reagiram") + ". Toque para ver/remover sua reação.";
+            botao.setAttribute("aria-label", emojiPrincipal + " e mais " + (totalReacoes - grupoPrincipal.total) + "; " + totalReacoes + (totalReacoes === 1 ? " reação no total" : " reações no total"));
             botao.addEventListener("click", event => {
                 event.stopPropagation();
-                alternarReacao(messageId, emoji);
+                alternarReacao(messageId, emojiPrincipal);
             });
             area.appendChild(botao);
-        });
+        } else {
+            emojisExibidos.forEach(([emoji, grupo]) => {
+                const botao = document.createElement("button");
+                botao.type = "button";
+                botao.className = "conversa-reacao-contagem";
+                if (emoji === emojiAnimado) botao.classList.add("conversa-reacao-surgindo");
+                if (grupo.minha) botao.classList.add("minha-reacao");
+                botao.textContent = grupo.total >= 2 ? emoji + " " + grupo.total : emoji;
+                botao.title = grupo.minha ? "Sua reação. Toque para remover." : "Reagir com " + emoji;
+                botao.setAttribute("aria-label", emoji + ", " + grupo.total + (grupo.total === 1 ? " reação" : " reações"));
+                botao.addEventListener("click", event => {
+                    event.stopPropagation();
+                    alternarReacao(messageId, emoji);
+                });
+                area.appendChild(botao);
+            });
+        }
         area.hidden = false;
     }
 
