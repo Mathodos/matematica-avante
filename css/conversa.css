@@ -642,6 +642,9 @@
     color:#1e293b;
     font-family:inherit;
     font-size:25px;
+    line-height:1;
+    padding:0;
+    text-align:center;
     cursor:pointer;
     transition:transform .14s ease, background .14s ease;
 }
@@ -721,6 +724,7 @@
     font:inherit;
     font-size:14px;
     line-height:1;
+    text-align:center;
     cursor:pointer;
     appearance:none;
     -webkit-appearance:none;
@@ -873,6 +877,9 @@
     border-radius:9px;
     background:transparent;
     font-size:25px;
+    line-height:1;
+    padding:0;
+    text-align:center;
     cursor:pointer;
 }
 .conversa-emoji-opcao:hover { background:#edf2f8; }
