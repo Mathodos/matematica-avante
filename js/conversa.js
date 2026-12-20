@@ -58,6 +58,12 @@
     const mensagensOcultasPendentes = new Set();
     let carregandoHistorico = false;
     let mensagensPendentes = [];
+    const reacoesPorMensagem = new Map();
+    let mensagemAlvoReacao = null;
+    let emojisRecentes = [];
+    let categoriaEmojiAtiva = "Recentes";
+    let salvandoReacao = false;
+
 
     function mostrarEstado(texto, erro) {
         estado.textContent = texto;
@@ -820,6 +826,8 @@
         }
         mensagensRenderizadas.delete(id);
         mensagensPorId.delete(id);
+        reacoesPorMensagem.delete(id);
+        if (mensagemAlvoReacao === id) fecharPainelReacoes();
         if (typeof mensagensSelecionadas !== "undefined") {
             mensagensSelecionadas.delete(id);
             atualizarBarraSelecao();
@@ -1031,6 +1039,329 @@
         }
     }
 
+
+    const painelReacoesMensagem = document.getElementById("painelReacoesMensagem");
+    const seletorEmojis = document.getElementById("seletorEmojis");
+    const fecharSeletorEmojis = document.getElementById("fecharSeletorEmojis");
+    const pesquisaEmojis = document.getElementById("pesquisaEmojis");
+    const categoriasEmojis = document.getElementById("categoriasEmojis");
+    const gradeEmojis = document.getElementById("gradeEmojis");
+
+    const EMOJIS_RAPIDOS = ["❤️", "😂", "😮", "😢", "🙏"];
+    const CATALOGO_EMOJIS = {
+        "Smileys": [
+            "😀|rosto feliz sorriso", "😃|sorriso alegre", "😄|sorriso olhos felizes", "😁|sorriso dentes", "😆|rindo feliz", "😅|suor sorriso", "🤣|rolando rir", "😂|chorando rir", "🙂|sorriso", "🙃|rosto invertido", "😉|piscadela", "😊|feliz sorriso", "😇|anjo", "🥰|amor apaixonado", "😍|olhos coração", "🤩|estrela", "😘|beijo", "😋|delicioso", "😛|língua", "😜|piscando língua", "🤪|maluco", "😎|óculos sol", "🤓|nerd", "🧐|investigando", "🤔|pensando", "🫡|continência", "🤗|abraço", "🤭|mão boca", "🫢|surpreso mão boca", "🤫|silêncio", "🤥|mentira", "😶|sem palavras", "😐|neutro", "😑|sem expressão", "😏|sorriso malicioso", "😒|descontente", "🙄|revirando olhos", "😬|careta", "🤐|boca fechada", "🫠|derretendo", "😴|sono", "🤤|babando", "😷|máscara", "🤒|doente", "🤕|machucado", "🤢|enjoado", "🤮|vomitando", "🥵|calor", "🥶|frio", "🥳|festa", "🥺|fofo implorando", "😢|chorando", "😭|chorando muito", "😤|irritado", "😡|bravo", "🤬|raiva", "😱|grito medo", "😨|medo", "😰|ansioso", "😥|triste aliviado", "😓|suor", "🤯|explodindo cabeça", "😳|envergonhado", "🥹|emocionado", "😮|surpreso", "😯|espantado", "😲|chocado", "😵|tonto", "🤨|sobrancelha", "😕|confuso", "🫤|rosto confuso", "🙁|triste", "☹️|carrancudo", "😟|preocupado", "😞|decepcionado", "😔|pensativo triste", "😣|sofrendo", "😖|frustrado", "😫|cansado", "😩|exausto", "🥱|bocejando"
+        ],
+        "Pessoas": [
+            "👋|aceno oi tchau", "🤚|mão levantada", "🖐️|mão aberta", "✋|pare mão", "🖖|saudação vulcana", "👌|ok", "🤌|dedos juntos", "🤏|pequeno", "✌️|paz vitória", "🤞|dedos cruzados sorte", "🫰|coração dedos", "🤟|amor gesto", "🤘|rock", "🤙|me liga", "👈|apontando esquerda", "👉|apontando direita", "👆|apontando cima", "👇|apontando baixo", "☝️|um", "👍|joinha gostei", "👎|não gostei", "✊|punho", "👊|soco", "🤛|punho esquerda", "🤜|punho direita", "👏|palmas aplausos", "🙌|mãos para cima", "👐|mãos abertas", "🤲|mãos juntas", "🙏|oração obrigado", "💪|força", "🫶|mãos coração", "💅|unha", "🤝|aperto mãos", "💃|dança", "🕺|dançando", "🧑‍🎓|estudante", "👨‍🏫|professor", "👩‍🏫|professora"
+        ],
+        "Animais": [
+            "🐶|cachorro", "🐱|gato", "🐭|rato", "🐹|hamster", "🐰|coelho", "🦊|raposa", "🐻|urso", "🐼|panda", "🐨|coala", "🐯|tigre", "🦁|leão", "🐮|vaca", "🐷|porco", "🐸|sapo", "🐵|macaco", "🙈|macaco olhos", "🙉|macaco ouvidos", "🙊|macaco boca", "🐔|galinha", "🐧|pinguim", "🐦|pássaro", "🦆|pato", "🦅|águia", "🦉|coruja", "🦇|morcego", "🐺|lobo", "🐗|javali", "🐴|cavalo", "🦄|unicórnio", "🐝|abelha", "🦋|borboleta", "🐌|caracol", "🐞|joaninha", "🐢|tartaruga", "🐍|cobra", "🦎|lagarto", "🐙|polvo", "🦀|caranguejo", "🐠|peixe", "🐬|golfinho", "🐳|baleia", "🦈|tubarão", "🐊|jacaré", "🌵|cacto", "🌲|árvore", "🌻|girassol", "🌹|rosa", "🌈|arco íris"
+        ],
+        "Comida": [
+            "🍎|maçã", "🍐|pera", "🍊|laranja", "🍋|limão", "🍌|banana", "🍉|melancia", "🍇|uva", "🍓|morango", "🫐|mirtilo", "🍒|cereja", "🍍|abacaxi", "🥭|manga", "🥑|abacate", "🍆|berinjela", "🥕|cenoura", "🌽|milho", "🌶️|pimenta", "🥒|pepino", "🥦|brócolis", "🧄|alho", "🍞|pão", "🥐|croissant", "🥨|pretzel", "🧀|queijo", "🥚|ovo", "🍳|cozinhando", "🥞|panqueca", "🧇|waffle", "🥓|bacon", "🍔|hambúrguer", "🍟|batata frita", "🍕|pizza", "🌭|cachorro quente", "🥪|sanduíche", "🌮|taco", "🌯|burrito", "🍜|macarrão", "🍝|espaguete", "🍣|sushi", "🍩|rosquinha", "🍪|biscoito", "🎂|bolo aniversário", "🍰|fatia bolo", "🧁|cupcake", "🍫|chocolate", "🍿|pipoca", "☕|café", "🧋|chá bolhas", "🥤|copo", "🧃|suco"
+        ],
+        "Atividades": [
+            "⚽|futebol", "🏀|basquete", "🏈|futebol americano", "⚾|beisebol", "🎾|tênis", "🏐|vôlei", "🏓|ping pong", "🏸|badminton", "🥇|medalha ouro", "🥈|medalha prata", "🥉|medalha bronze", "🏆|troféu", "🎯|alvo", "🎮|videogame", "🎲|dado", "🧩|quebra cabeça", "🎨|arte", "🎤|microfone", "🎧|fone", "🎹|piano", "🎸|guitarra", "🎬|cinema", "🎭|teatro", "🎉|festa", "🎊|confete", "🎈|balão", "🎁|presente", "🎀|laço", "🪄|varinha mágica", "📚|livros estudo", "✏️|lápis", "🧠|cérebro", "🧮|ábaco matemática", "📐|esquadro geometria", "📏|régua", "💡|ideia"
+        ],
+        "Viagem": [
+            "🚗|carro", "🚕|táxi", "🚌|ônibus", "🚎|trólebus", "🏎️|carro corrida", "🚓|polícia", "🚑|ambulância", "🚒|bombeiro", "🚲|bicicleta", "🛵|moto", "✈️|avião", "🚀|foguete", "🛸|disco voador", "🚁|helicóptero", "🚂|trem", "🚆|trem", "🚢|navio", "⛵|barco", "🏠|casa", "🏡|casa jardim", "🏫|escola", "🏰|castelo", "🗼|torre", "🌋|vulcão", "🏖️|praia", "🏝️|ilha", "🏕️|acampamento", "⛰️|montanha", "🌃|cidade noite", "🌇|pôr do sol", "🌅|nascer sol", "🌌|galáxia", "🌍|terra", "🌙|lua", "⭐|estrela", "🌟|estrela brilhante", "☀️|sol", "⛅|nuvem sol", "❄️|neve", "⚡|raio"
+        ],
+        "Objetos": [
+            "⌚|relógio", "📱|celular", "💻|computador", "⌨️|teclado", "🖥️|monitor", "🖨️|impressora", "🖱️|mouse", "💽|disco", "💾|disquete", "📷|câmera", "📹|filmadora", "🔋|bateria", "🔌|tomada", "💡|lâmpada", "🔦|lanterna", "📔|caderno", "📕|livro", "📖|livro aberto", "📃|página", "📎|clipe", "📌|alfinete", "✂️|tesoura", "🔒|cadeado", "🔑|chave", "🔨|martelo", "🛠️|ferramentas", "🎒|mochila", "👑|coroa", "💎|diamante", "🪙|moeda", "💰|dinheiro", "🛍️|sacola", "🧸|ursinho", "🪁|pipa", "🧹|vassoura", "🧪|tubo ensaio", "🔭|telescópio", "🔬|microscópio"
+        ],
+        "Símbolos": [
+            "❤️|coração amor", "🧡|coração laranja", "💛|coração amarelo", "💚|coração verde", "💙|coração azul", "💜|coração roxo", "🖤|coração preto", "🤍|coração branco", "🤎|coração marrom", "💔|coração partido", "❣️|coração exclamação", "💕|dois corações", "💞|corações girando", "💓|coração batendo", "💗|coração crescendo", "💖|coração brilhante", "💘|coração flecha", "💝|coração presente", "💯|cem perfeito", "💢|raiva", "💥|explosão", "💫|estrela", "💦|gotas", "💨|vento", "🕳️|buraco", "💬|balão conversa", "💭|pensamento", "🗯️|balão raiva", "🔥|fogo", "✨|brilho", "🎵|nota musical", "🎶|música", "🔔|sino", "🔕|sino mudo", "✅|certo", "❌|errado", "❓|interrogação", "❗|exclamação", "⭕|círculo", "➕|mais", "➖|menos", "♾️|infinito", "🔴|círculo vermelho", "🟠|círculo laranja", "🟡|círculo amarelo", "🟢|círculo verde", "🔵|círculo azul", "🟣|círculo roxo", "⚫|círculo preto", "⚪|círculo branco"
+        ]
+    };
+
+    function obterEmojisDaCategoria(categoria) {
+        if (categoria === "Recentes") {
+            return emojisRecentes.map(emoji => ({ emoji, palavras: "recente usado recentemente" }));
+        }
+        return (CATALOGO_EMOJIS[categoria] || []).map(item => {
+            const partes = item.split("|");
+            return { emoji: partes[0], palavras: partes[1] || "" };
+        });
+    }
+
+    function carregarEmojisRecentes() {
+        try {
+            const salvos = JSON.parse(localStorage.getItem("ma_emojis_recentes_" + usuarioAtual.id) || "[]");
+            emojisRecentes = Array.isArray(salvos) ? salvos.filter(item => typeof item === "string").slice(0, 24) : [];
+        } catch (_) {
+            emojisRecentes = [];
+        }
+    }
+
+    function salvarEmojiRecente(emoji) {
+        emojisRecentes = [emoji, ...emojisRecentes.filter(item => item !== emoji)].slice(0, 24);
+        try {
+            localStorage.setItem("ma_emojis_recentes_" + usuarioAtual.id, JSON.stringify(emojisRecentes));
+        } catch (_) {}
+    }
+
+    function renderizarCategoriasEmojis() {
+        if (!categoriasEmojis) return;
+        const categorias = ["Recentes", ...Object.keys(CATALOGO_EMOJIS)];
+        categoriasEmojis.replaceChildren();
+        categorias.forEach(categoria => {
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.textContent = categoria === "Recentes" ? "Recentes" : categoria;
+            botao.classList.toggle("ativa", categoriaEmojiAtiva === categoria);
+            botao.setAttribute("aria-pressed", String(categoriaEmojiAtiva === categoria));
+            botao.addEventListener("click", () => {
+                categoriaEmojiAtiva = categoria;
+                if (pesquisaEmojis) pesquisaEmojis.value = "";
+                renderizarCategoriasEmojis();
+                renderizarGradeEmojis();
+            });
+            categoriasEmojis.appendChild(botao);
+        });
+    }
+
+    function renderizarGradeEmojis() {
+        if (!gradeEmojis) return;
+        const termo = (pesquisaEmojis?.value || "").trim().toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        let itens = termo
+            ? Object.values(CATALOGO_EMOJIS).flat().map(item => {
+                const partes = item.split("|");
+                return { emoji: partes[0], palavras: partes[1] || "" };
+            }).filter(item => (item.emoji + " " + item.palavras).toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(termo))
+            : obterEmojisDaCategoria(categoriaEmojiAtiva);
+
+        gradeEmojis.replaceChildren();
+        if (!itens.length) {
+            const vazio = document.createElement("p");
+            vazio.className = "conversa-emojis-vazio";
+            vazio.textContent = termo ? "Nenhum emoji encontrado." : "Seus emojis recentes aparecerão aqui.";
+            gradeEmojis.appendChild(vazio);
+            return;
+        }
+
+        itens.forEach(item => {
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "conversa-emoji-opcao";
+            botao.textContent = item.emoji;
+            botao.title = item.palavras;
+            botao.setAttribute("aria-label", item.emoji + " " + item.palavras);
+            botao.addEventListener("click", () => escolherEmoji(item.emoji));
+            gradeEmojis.appendChild(botao);
+        });
+    }
+
+    function abrirSeletorEmojis(messageId) {
+        if (!messageId || somenteLeitura || !seletorEmojis) return;
+        mensagemAlvoReacao = messageId;
+        fecharPainelReacoes();
+        categoriaEmojiAtiva = "Recentes";
+        if (pesquisaEmojis) pesquisaEmojis.value = "";
+        renderizarCategoriasEmojis();
+        renderizarGradeEmojis();
+        seletorEmojis.hidden = false;
+        document.body.classList.add("seletor-emojis-aberto");
+        window.setTimeout(() => pesquisaEmojis?.focus(), 60);
+    }
+
+    function fecharSeletorEmoji() {
+        if (seletorEmojis) seletorEmojis.hidden = true;
+        document.body.classList.remove("seletor-emojis-aberto");
+        mensagemAlvoReacao = null;
+    }
+
+    function fecharPainelReacoes() {
+        if (painelReacoesMensagem) painelReacoesMensagem.hidden = true;
+        mensagemAlvoReacao = null;
+    }
+
+    function posicionarPainelReacoes() {
+        if (!painelReacoesMensagem || painelReacoesMensagem.hidden || !mensagemAlvoReacao) return;
+        const item = Array.from(lista.querySelectorAll(".conversa-mensagem"))
+            .find(elemento => elemento.dataset.messageId === mensagemAlvoReacao);
+        if (!item) {
+            fecharPainelReacoes();
+            return;
+        }
+
+        const rect = item.getBoundingClientRect();
+        const area = lista.getBoundingClientRect();
+        const limiteInferior = Math.min(window.innerHeight, area.bottom, formulario.getBoundingClientRect().top - 5);
+        const limiteSuperior = Math.max(0, area.top);
+        const meioArea = (limiteSuperior + limiteInferior) / 2;
+        const altura = painelReacoesMensagem.offsetHeight || 52;
+        const largura = painelReacoesMensagem.offsetWidth || Math.min(330, window.innerWidth - 20);
+        const abaixo = (rect.top + rect.bottom) / 2 < meioArea;
+        let topo = abaixo ? rect.bottom + 9 : rect.top - altura - 9;
+        topo = Math.max(8, Math.min(topo, window.innerHeight - altura - 8));
+        let esquerda = (rect.left + rect.right) / 2 - largura / 2;
+        esquerda = Math.max(8, Math.min(esquerda, window.innerWidth - largura - 8));
+        painelReacoesMensagem.style.top = topo + "px";
+        painelReacoesMensagem.style.left = esquerda + "px";
+    }
+
+    function abrirPainelReacoes(item) {
+        if (!item || somenteLeitura || !painelReacoesMensagem) return;
+        mensagemAlvoReacao = item.dataset.messageId;
+        painelReacoesMensagem.replaceChildren();
+        EMOJIS_RAPIDOS.forEach(emoji => {
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "conversa-reacao-rapida";
+            botao.textContent = emoji;
+            botao.setAttribute("aria-label", "Reagir com " + emoji);
+            botao.addEventListener("click", () => escolherEmoji(emoji));
+            painelReacoesMensagem.appendChild(botao);
+        });
+        const mais = document.createElement("button");
+        mais.type = "button";
+        mais.className = "conversa-reacao-mais";
+        mais.innerHTML = '<i data-lucide="plus"></i>';
+        mais.setAttribute("aria-label", "Escolher outro emoji");
+        mais.addEventListener("click", () => abrirSeletorEmojis(mensagemAlvoReacao));
+        painelReacoesMensagem.appendChild(mais);
+        painelReacoesMensagem.hidden = false;
+        if (window.lucide) window.lucide.createIcons();
+        posicionarPainelReacoes();
+    }
+
+    function atualizarResumoReacoes(messageId) {
+        const item = Array.from(lista.querySelectorAll(".conversa-mensagem"))
+            .find(elemento => elemento.dataset.messageId === messageId);
+        if (!item) return;
+        const area = item.querySelector(".conversa-reacoes");
+        if (!area) return;
+        const reacoes = reacoesPorMensagem.get(messageId);
+        area.replaceChildren();
+        if (!reacoes || !reacoes.size) {
+            area.hidden = true;
+            return;
+        }
+
+        const grupos = new Map();
+        reacoes.forEach((registro, userId) => {
+            if (!grupos.has(registro.emoji)) grupos.set(registro.emoji, { total: 0, minha: false });
+            const grupo = grupos.get(registro.emoji);
+            grupo.total += 1;
+            if (userId === usuarioAtual.id) grupo.minha = true;
+        });
+
+        Array.from(grupos.entries()).sort((a, b) => b[1].total - a[1].total).forEach(([emoji, grupo]) => {
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "conversa-reacao-contagem";
+            if (grupo.minha) botao.classList.add("minha-reacao");
+            botao.textContent = emoji + " " + grupo.total;
+            botao.title = grupo.minha ? "Sua reação. Toque para remover." : "Reagir com " + emoji;
+            botao.setAttribute("aria-label", emoji + ", " + grupo.total + (grupo.total === 1 ? " reação" : " reações"));
+            botao.addEventListener("click", event => {
+                event.stopPropagation();
+                alternarReacao(messageId, emoji);
+            });
+            area.appendChild(botao);
+        });
+        area.hidden = false;
+    }
+
+    function aplicarReacaoNaMemoria(registro, removida) {
+        if (!registro || !registro.message_id || !registro.user_id) return;
+        let reacoes = reacoesPorMensagem.get(registro.message_id);
+        if (!reacoes) {
+            reacoes = new Map();
+            reacoesPorMensagem.set(registro.message_id, reacoes);
+        }
+        if (removida) {
+            reacoes.delete(registro.user_id);
+            if (!reacoes.size) reacoesPorMensagem.delete(registro.message_id);
+        } else {
+            reacoes.set(registro.user_id, registro);
+        }
+        atualizarResumoReacoes(registro.message_id);
+    }
+
+    async function alternarReacao(messageId, emoji) {
+        if (!usuarioAtual || !conversaId || somenteLeitura || salvandoReacao) return;
+        const mensagem = mensagensPorId.get(messageId);
+        if (!mensagem || mensagem.deleted_at) return;
+        salvandoReacao = true;
+        try {
+            const atual = reacoesPorMensagem.get(messageId)?.get(usuarioAtual.id);
+            if (atual && atual.emoji === emoji) {
+                const { error } = await supabaseClient
+                    .from("message_reactions")
+                    .delete()
+                    .eq("message_id", messageId)
+                    .eq("user_id", usuarioAtual.id);
+                if (error) throw error;
+                aplicarReacaoNaMemoria({ ...atual, message_id: messageId }, true);
+            } else {
+                const { data, error } = await supabaseClient
+                    .from("message_reactions")
+                    .upsert({
+                        conversation_id: conversaId,
+                        message_id: messageId,
+                        user_id: usuarioAtual.id,
+                        emoji,
+                        updated_at: new Date().toISOString()
+                    }, { onConflict: "message_id,user_id" })
+                    .select("id,conversation_id,message_id,user_id,emoji,created_at,updated_at")
+                    .single();
+                if (error) throw error;
+                aplicarReacaoNaMemoria(data, false);
+                salvarEmojiRecente(emoji);
+            }
+            fecharPainelReacoes();
+            if (seletorEmojis && !seletorEmojis.hidden) fecharSeletorEmoji();
+            encerrarModoSelecao();
+        } catch (erro) {
+            console.error("Erro ao salvar reação da mensagem:", erro);
+            window.alert("Não foi possível registrar sua reação. Tente novamente.");
+        } finally {
+            salvandoReacao = false;
+        }
+    }
+
+    function escolherEmoji(emoji) {
+        const alvo = mensagemAlvoReacao;
+        if (!alvo) return;
+        alternarReacao(alvo, emoji);
+    }
+
+    async function carregarReacoes() {
+        reacoesPorMensagem.clear();
+        const { data, error } = await supabaseClient
+            .from("message_reactions")
+            .select("id,conversation_id,message_id,user_id,emoji,created_at,updated_at")
+            .eq("conversation_id", conversaId);
+        if (error) {
+            console.error("Não foi possível carregar as reações:", error);
+            return;
+        }
+        (data || []).forEach(registro => {
+            if (!reacoesPorMensagem.has(registro.message_id)) {
+                reacoesPorMensagem.set(registro.message_id, new Map());
+            }
+            reacoesPorMensagem.get(registro.message_id).set(registro.user_id, registro);
+        });
+        lista.querySelectorAll(".conversa-mensagem").forEach(item => atualizarResumoReacoes(item.dataset.messageId));
+    }
+
+    if (pesquisaEmojis) pesquisaEmojis.addEventListener("input", renderizarGradeEmojis);
+    if (fecharSeletorEmojis) fecharSeletorEmojis.addEventListener("click", fecharSeletorEmoji);
+    if (seletorEmojis) seletorEmojis.addEventListener("click", event => {
+        if (event.target === seletorEmojis) fecharSeletorEmoji();
+    });
+    if (painelReacoesMensagem) painelReacoesMensagem.addEventListener("click", event => event.stopPropagation());
+    lista.addEventListener("scroll", posicionarPainelReacoes, { passive: true });
+    window.addEventListener("resize", posicionarPainelReacoes);
+    document.addEventListener("pointerdown", event => {
+        if (painelReacoesMensagem?.hidden || seletorEmojis && !seletorEmojis.hidden) return;
+        if (event.target.closest("#painelReacoesMensagem")) return;
+        if (event.target.closest(".conversa-mensagem.mensagem-selecionada")) return;
+        fecharPainelReacoes();
+    });
+
     const mensagensSelecionadas = new Set();
 
     function atualizarBarraSelecao() {
@@ -1057,6 +1388,7 @@
 
     function encerrarModoSelecao() {
         mensagensSelecionadas.clear();
+        fecharPainelReacoes();
         atualizarBarraSelecao();
         if (modalAcoesSelecao) modalAcoesSelecao.hidden = true;
     }
@@ -1065,6 +1397,7 @@
         if (!item || !item.dataset.messageId) return;
         mensagensSelecionadas.add(item.dataset.messageId);
         atualizarBarraSelecao();
+        if (mensagensSelecionadas.size === 1) abrirPainelReacoes(item);
     }
 
     function alternarSelecaoMensagem(item) {
@@ -1076,6 +1409,7 @@
             mensagensSelecionadas.add(id);
         }
         atualizarBarraSelecao();
+        fecharPainelReacoes();
     }
 
     function configurarSelecaoMensagem(item) {
@@ -1306,6 +1640,11 @@
             item.append(texto, horario);
             configurarSelecaoMensagem(item);
         }
+        const areaReacoes = document.createElement("div");
+        areaReacoes.className = "conversa-reacoes";
+        areaReacoes.hidden = true;
+        item.appendChild(areaReacoes);
+
         const chaveData = obterChaveDataMensagem(mensagem.created_at);
         item.dataset.dateKey = chaveData || "";
 
@@ -1326,6 +1665,7 @@
         }
 
         lista.appendChild(item);
+        atualizarResumoReacoes(mensagem.id);
         atualizarIndicadorVisto();
         if (conversaEstavaNoFim) rolarParaFim();
     }
@@ -1565,6 +1905,18 @@
                 }
             })
             .on("postgres_changes", {
+                event: "*",
+                schema: "public",
+                table: "message_reactions",
+                filter: "conversation_id=eq." + conversaId
+            }, payload => {
+                if (payload.eventType === "DELETE") {
+                    aplicarReacaoNaMemoria(payload.old, true);
+                } else if (payload.new) {
+                    aplicarReacaoNaMemoria(payload.new, false);
+                }
+            })
+            .on("postgres_changes", {
                 event: "INSERT",
                 schema: "public",
                 table: "message_hidden",
@@ -1591,6 +1943,8 @@
             });
 
         await carregarMensagens();
+        carregarEmojisRecentes();
+        await carregarReacoes();
         await marcarConversaComoLida();
         await carregarUltimaLeituraContato();
         // Atualiza o texto com frequência para acompanhar a mudança de minuto.
