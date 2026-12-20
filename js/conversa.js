@@ -1262,6 +1262,8 @@
         item.className = "conversa-mensagem " + (mensagem.sender_id === usuarioAtual.id ? "enviada" : "recebida");
         item.dataset.messageId = mensagem.id;
 
+        const marcadorAtendimento = /^\[\[MA_BOT_WELCOME_V1\]\]\r?\n?/i.exec(mensagem.body || "");
+        const ehAtendimento = Boolean(marcadorAtendimento);
         const marcadorSolicitacao = /^\[\[TEACHER_REQUEST:([0-9a-f-]{36})\]\]\r?\n?/i.exec(mensagem.body || "");
         const ehSolicitacaoProfessor = Boolean(marcadorSolicitacao);
         const marcadorDesafio = /^\[\[FRIEND_CHALLENGE:([0-9a-f-]{36})\]\]\r?\n?/i.exec(mensagem.body || "");
@@ -1278,7 +1280,39 @@
         horario.dateTime = mensagem.created_at;
         horario.textContent = formatarHorario(mensagem.created_at);
 
-        if (ehSolicitacaoProfessor) {
+        if (ehAtendimento) {
+            item.classList.add("conversa-mensagem-atendimento");
+            const cartao = document.createElement("div");
+            cartao.className = "conversa-atendimento-cartao";
+            const tituloAtendimento = document.createElement("strong");
+            tituloAtendimento.className = "conversa-atendimento-titulo";
+            tituloAtendimento.textContent = "Atendimento Matemática Avante";
+            const saudacaoAtendimento = document.createElement("p");
+            saudacaoAtendimento.className = "conversa-atendimento-saudacao";
+            saudacaoAtendimento.textContent = "Olá! Seja bem-vindo(a) ao atendimento do Matemática Avante.";
+            const instrucaoAtendimento = document.createElement("p");
+            instrucaoAtendimento.className = "conversa-atendimento-instrucao";
+            instrucaoAtendimento.textContent = "Como podemos ajudar você?";
+            const opcoesAtendimento = document.createElement("div");
+            opcoesAtendimento.className = "conversa-atendimento-opcoes";
+            [
+                "Dúvidas sobre a plataforma",
+                "Problemas com minha conta",
+                "Dúvidas sobre Premium",
+                "Quero ser professor",
+                "Falar com um administrador"
+            ].forEach(function(opcao) {
+                const botaoOpcao = document.createElement("button");
+                botaoOpcao.type = "button";
+                botaoOpcao.className = "conversa-atendimento-opcao";
+                botaoOpcao.textContent = opcao;
+                botaoOpcao.disabled = true;
+                botaoOpcao.setAttribute("aria-disabled", "true");
+                opcoesAtendimento.appendChild(botaoOpcao);
+            });
+            cartao.append(tituloAtendimento, saudacaoAtendimento, instrucaoAtendimento, opcoesAtendimento);
+            item.append(cartao, horario);
+        } else if (ehSolicitacaoProfessor) {
             item.classList.add("conversa-mensagem-solicitacao");
             item.append(texto, horario);
 
