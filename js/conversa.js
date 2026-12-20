@@ -1482,7 +1482,7 @@
             cliqueDaPressaoLonga = false;
             if (mensagensSelecionadas.size) return;
 
-            if (event.pointerType === "touch" && ultimoToqueEm && Date.now() - ultimoToqueEm <= 350) {
+            if (event.pointerType === "touch" && ultimoToqueEm && Date.now() - ultimoToqueEm <= 500) {
                 ultimoToqueEm = 0;
                 cancelarPressao();
                 alternarReacao(item.dataset.messageId, "❤️");
