@@ -879,3 +879,26 @@
     .conversa-reacao-rapida,
     .conversa-reacao-mais { animation:none; transition:none; }
 }
+
+
+/* Entrada suave apenas para mensagens novas recebidas em tempo real. */
+@keyframes conversa-mensagem-entrada-direita {
+    from { opacity:0; transform:translate3d(14px, 8px, 0) scale(.985); }
+    to { opacity:1; transform:translate3d(0, 0, 0) scale(1); }
+}
+@keyframes conversa-mensagem-entrada-esquerda {
+    from { opacity:0; transform:translate3d(-14px, 8px, 0) scale(.985); }
+    to { opacity:1; transform:translate3d(0, 0, 0) scale(1); }
+}
+.conversa-mensagem-entrando.enviada {
+    animation:conversa-mensagem-entrada-direita 240ms cubic-bezier(.2, .75, .25, 1) both;
+}
+.conversa-mensagem-entrando.recebida {
+    animation:conversa-mensagem-entrada-esquerda 240ms cubic-bezier(.2, .75, .25, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+    .conversa-mensagem-entrando.enviada,
+    .conversa-mensagem-entrando.recebida {
+        animation:none;
+    }
+}
