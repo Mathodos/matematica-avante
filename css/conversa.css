@@ -677,6 +677,14 @@
     left:auto;
 }
 .conversa-reacoes[hidden] { display:none !important; }
+.conversa-reacoes.conversa-reacoes-saindo {
+    animation:conversa-reacao-sumir .16s ease-in both;
+    pointer-events:none;
+}
+@keyframes conversa-reacao-sumir {
+    from { opacity:1; transform:scale(1); }
+    to { opacity:0; transform:scale(.55) translateY(5px); }
+}
 .conversa-reacoes .conversa-reacao-contagem.conversa-reacao-surgindo {
     animation:conversa-reacao-surgir .34s cubic-bezier(.18,.89,.32,1.35) both;
     transform-origin:center;
