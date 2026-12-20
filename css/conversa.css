@@ -204,6 +204,25 @@
     text-align:left; opacity:1; cursor:default;
     -webkit-text-fill-color:#1e3a8a;
 }
+.conversa-atendimento-opcao:not(:disabled):not(.conversa-atendimento-subopcao) {
+    cursor:pointer;
+    transition:background .16s ease, border-color .16s ease;
+}
+.conversa-atendimento-opcao:not(:disabled):not(.conversa-atendimento-subopcao):hover {
+    background:#edf4ff;
+    border-color:#7fa3dc;
+}
+.conversa-atendimento-status {
+    margin:2px 0 0;
+    color:#64748b;
+    font-size:12px;
+    line-height:1.4;
+}
+.conversa-atendimento-status[hidden] { display:none; }
+.conversa-mensagem-atendimento .conversa-texto {
+    white-space:pre-wrap;
+    line-height:1.55;
+}
 .modo-escuro .conversa-mensagem.conversa-mensagem-atendimento {
     background:#13294b; border-color:#365985;
 }
@@ -213,6 +232,11 @@
     background:#193b63; border-color:#365985; color:#dbeafe;
     -webkit-text-fill-color:#dbeafe;
 }
+.modo-escuro .conversa-atendimento-opcao:not(:disabled):not(.conversa-atendimento-subopcao):hover {
+    background:#214d78;
+    border-color:#6b91c8;
+}
+.modo-escuro .conversa-atendimento-status { color:#cbd5e1; }
 @media(max-width:520px) {
     .conversa-mensagem.conversa-mensagem-atendimento { max-width:96%; }
 }
