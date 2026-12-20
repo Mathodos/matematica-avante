@@ -1652,7 +1652,7 @@
         }
     });
 
-    function renderizarMensagem(mensagem) {
+    function renderizarMensagem(mensagem, animarEntrada = false) {
         if (!mensagem || mensagensRenderizadas.has(mensagem.id) || mensagensOcultasPendentes.has(mensagem.id)) return;
         mensagensRenderizadas.add(mensagem.id);
         mensagensPorId.set(mensagem.id, mensagem);
@@ -1662,6 +1662,7 @@
 
         const item = document.createElement("article");
         item.className = "conversa-mensagem " + (mensagem.sender_id === usuarioAtual.id ? "enviada" : "recebida");
+        if (animarEntrada) item.classList.add("conversa-mensagem-entrando");
         item.dataset.messageId = mensagem.id;
 
         const marcadorSolicitacao = /^\[\[TEACHER_REQUEST:([0-9a-f-]{36})\]\]\r?\n?/i.exec(mensagem.body || "");
@@ -1951,7 +1952,7 @@
                 if (carregandoHistorico) {
                     mensagensPendentes.push(payload.new);
                 } else {
-                    renderizarMensagem(payload.new);
+                    renderizarMensagem(payload.new, true);
                     if (payload.new.sender_id !== usuarioAtual.id) {
                         marcarConversaComoLida();
                     }
@@ -2016,7 +2017,7 @@
         const recebeuDuranteCarregamento = mensagensPendentes.some(
             mensagem => mensagem.sender_id !== usuarioAtual.id
         );
-        mensagensPendentes.forEach(renderizarMensagem);
+        mensagensPendentes.forEach(mensagem => renderizarMensagem(mensagem, true));
         mensagensPendentes = [];
         if (recebeuDuranteCarregamento) {
             await marcarConversaComoLida();
