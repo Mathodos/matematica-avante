@@ -662,14 +662,14 @@
     display:flex;
     align-items:center;
     flex-wrap:wrap;
-    gap:2px;
+    gap:4px;
     max-width:calc(100vw - 44px);
     margin:0;
-    padding:2px 6px;
-    border:1px solid #dbe4f0;
+    padding:2px;
+    border:0;
     border-radius:999px;
-    background:#fff;
-    box-shadow:0 2px 7px rgba(15,23,42,.16);
+    background:transparent;
+    box-shadow:none;
 }
 
 .conversa-mensagem.enviada .conversa-reacoes {
@@ -677,22 +677,32 @@
     left:auto;
 }
 .conversa-reacoes[hidden] { display:none !important; }
-.conversa-reacao-contagem {
-    min-width:28px;
-    min-height:25px;
-    padding:2px 5px;
-    border:0;
+.conversa-reacoes .conversa-reacao-contagem {
+    box-sizing:border-box;
+    min-width:30px;
+    min-height:30px;
+    padding:4px 8px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid #dce5ef;
     border-radius:999px;
-    background:transparent;
+    outline:0;
+    background:#fff;
     color:#334155;
+    box-shadow:0 1px 3px rgba(15,23,42,.12);
     font:inherit;
-    font-size:13px;
+    font-size:14px;
     line-height:1;
     cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
 }
-.conversa-reacao-contagem.minha-reacao {
-    background:#eaf0ff;
+.conversa-reacoes .conversa-reacao-contagem.minha-reacao {
+    border-color:#cbdcf5;
+    background:#f1f6ff;
     color:#1e3a8a;
+    box-shadow:0 1px 3px rgba(15,23,42,.1);
 }
 .modo-escuro .conversa-painel-reacoes {
     border-color:#365985;
@@ -703,9 +713,17 @@
 .modo-escuro .conversa-reacao-mais { color:#e2e8f0; }
 .modo-escuro .conversa-reacao-rapida:hover,
 .modo-escuro .conversa-reacao-mais { background:#214d78; }
-.modo-escuro .conversa-reacoes { border-color:#365985; background:#13294b; box-shadow:0 2px 8px rgba(0,0,0,.4); }
-.modo-escuro .conversa-reacao-contagem { color:#e2e8f0; }
-.modo-escuro .conversa-reacao-contagem.minha-reacao { background:#244d85; color:#fff; }
+.modo-escuro .conversa-reacoes .conversa-reacao-contagem {
+    border-color:#365985;
+    background:#193b63;
+    color:#e2e8f0;
+    box-shadow:0 1px 3px rgba(0,0,0,.24);
+}
+.modo-escuro .conversa-reacoes .conversa-reacao-contagem.minha-reacao {
+    border-color:#5276a8;
+    background:#244d85;
+    color:#fff;
+}
 
 .conversa-seletor-emojis {
     position:fixed;
