@@ -677,6 +677,15 @@
     left:auto;
 }
 .conversa-reacoes[hidden] { display:none !important; }
+.conversa-reacoes .conversa-reacao-contagem.conversa-reacao-surgindo {
+    animation:conversa-reacao-surgir .34s cubic-bezier(.18,.89,.32,1.35) both;
+    transform-origin:center;
+}
+@keyframes conversa-reacao-surgir {
+    0% { opacity:0; transform:scale(.35) translateY(8px); }
+    68% { opacity:1; transform:scale(1.16) translateY(-2px); }
+    100% { opacity:1; transform:scale(1) translateY(0); }
+}
 .conversa-reacoes .conversa-reacao-contagem {
     box-sizing:border-box;
     min-width:30px;
@@ -865,6 +874,7 @@
     .conversa-grade-emojis { grid-template-columns:repeat(8,minmax(0,1fr)); }
 }
 @media(prefers-reduced-motion:reduce) {
+    .conversa-reacao-surgindo,
     .conversa-painel-reacoes,
     .conversa-reacao-rapida,
     .conversa-reacao-mais { animation:none; transition:none; }
