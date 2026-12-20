@@ -657,7 +657,7 @@
 .conversa-reacoes {
     position:absolute;
     left:12px;
-    bottom:-13px;
+    bottom:-18px;
     z-index:2;
     display:flex;
     align-items:center;
