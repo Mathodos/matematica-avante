@@ -216,3 +216,8 @@ As cinco opções principais da saudação agora registram a escolha do usuário
 - `20261220124022` `harden_mat_avante_support_menu_rpc`
 
 A RPC pública de seleção foi ajustada para atuar como `SECURITY INVOKER` e chamar um helper `SECURITY DEFINER` no schema privado. O helper valida a sessão e limita as inserções à conversa ativa do próprio usuário com `@matematicaavante`. A função privada não fica exposta como endpoint da API.
+
+
+- `20261220124510` `temporarily_reduce_mat_avante_welcome_cooldown_to_two_seconds`
+
+Configuração temporária de testes: o cooldown entre saudações automáticas foi reduzido de duas horas para aproximadamente dois segundos. O atraso de processamento de cada saudação permanece em aproximadamente dois segundos. Mensagens rápidas enquanto houver um envio agendado continuam agrupadas, evitando respostas duplicadas.
