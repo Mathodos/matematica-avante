@@ -1237,17 +1237,32 @@
         posicionarPainelReacoes();
     }
 
-    function atualizarResumoReacoes(messageId, emojiAnimado = null) {
+    function atualizarResumoReacoes(messageId, emojiAnimado = null, animarSaida = false) {
         const item = lista.querySelector('.conversa-mensagem[data-message-id="' + messageId + '"]');
         if (!item) return;
         const area = item.querySelector(".conversa-reacoes");
         if (!area) return;
         const reacoes = reacoesPorMensagem.get(messageId);
-        area.replaceChildren();
         if (!reacoes || !reacoes.size) {
-            area.hidden = true;
+            if (animarSaida && !area.hidden) {
+                area.classList.remove("conversa-reacoes-saindo");
+                void area.offsetWidth;
+                area.classList.add("conversa-reacoes-saindo");
+                window.setTimeout(() => {
+                    if (!reacoesPorMensagem.get(messageId)?.size) {
+                        area.hidden = true;
+                        area.replaceChildren();
+                    }
+                    area.classList.remove("conversa-reacoes-saindo");
+                }, 180);
+            } else {
+                area.hidden = true;
+                area.replaceChildren();
+            }
             return;
         }
+        area.classList.remove("conversa-reacoes-saindo");
+        area.replaceChildren();
 
         const grupos = new Map();
         reacoes.forEach((registro, userId) => {
@@ -1292,7 +1307,7 @@
         } else {
             reacoes.set(registro.user_id, registro);
         }
-        atualizarResumoReacoes(registro.message_id, emojiAnimado);
+        atualizarResumoReacoes(registro.message_id, emojiAnimado, removida && animar);
     }
 
     async function alternarReacao(messageId, emoji) {
@@ -1461,6 +1476,38 @@
         fecharPainelReacoes();
     }
 
+    async function persistirSequenciaReacao(messageId, reacaoInicial, reacaoFinal) {
+        const mudou = (reacaoInicial?.emoji || null) !== (reacaoFinal?.emoji || null);
+        if (!mudou || !usuarioAtual || !conversaId || somenteLeitura || mensagensComReacaoPendente.has(messageId)) return;
+        mensagensComReacaoPendente.add(messageId);
+        try {
+            if (!reacaoFinal) {
+                const { error } = await supabaseClient.from("message_reactions").delete()
+                    .eq("message_id", messageId).eq("user_id", usuarioAtual.id);
+                if (error) throw error;
+            } else {
+                const { data, error } = await supabaseClient.from("message_reactions").upsert({
+                    conversation_id: conversaId,
+                    message_id: messageId,
+                    user_id: usuarioAtual.id,
+                    emoji: reacaoFinal.emoji,
+                    updated_at: new Date().toISOString()
+                }, { onConflict: "message_id,user_id" })
+                    .select("id,conversation_id,message_id,user_id,emoji,created_at,updated_at").single();
+                if (error) throw error;
+                aplicarReacaoNaMemoria(data, false);
+            }
+        } catch (erro) {
+            console.error("Erro ao salvar sequência de reação:", erro);
+            if (reacaoFinal) aplicarReacaoNaMemoria(reacaoFinal, true);
+            if (reacaoInicial) aplicarReacaoNaMemoria(reacaoInicial, false);
+            else if (reacaoFinal) aplicarReacaoNaMemoria(reacaoFinal, true);
+            window.alert("Não foi possível registrar sua reação. A alteração visual foi revertida.");
+        } finally {
+            mensagensComReacaoPendente.delete(messageId);
+        }
+    }
+
     function configurarSelecaoMensagem(item) {
         let temporizadorPressao = null;
         let pontoInicialPressao = null;
@@ -1468,21 +1515,20 @@
         let ultimoToqueEm = 0;
         let quantidadeToquesRapidos = 0;
         let temporizadorToquesRapidos = null;
+        let reacaoInicialSequencia = null;
 
         function finalizarSequenciaToques() {
             if (temporizadorToquesRapidos !== null) {
                 window.clearTimeout(temporizadorToquesRapidos);
                 temporizadorToquesRapidos = null;
             }
-            const paresCompletos = Math.floor(quantidadeToquesRapidos / 2);
+            const messageId = item.dataset.messageId;
+            const reacaoFinal = reacoesPorMensagem.get(messageId)?.get(usuarioAtual?.id) || null;
+            const reacaoInicial = reacaoInicialSequencia;
             quantidadeToquesRapidos = 0;
             ultimoToqueEm = 0;
-
-            // Dois toques formam uma alternância. Pares em quantidade par
-            // anulam-se, então apenas uma quantidade ímpar altera a reação.
-            if (paresCompletos % 2 === 1) {
-                alternarReacao(item.dataset.messageId, "❤️");
-            }
+            reacaoInicialSequencia = null;
+            persistirSequenciaReacao(messageId, reacaoInicial, reacaoFinal);
         }
 
         function cancelarSequenciaToques() {
@@ -1545,8 +1591,33 @@
             const toqueValido = Boolean(pontoInicialPressao);
             cancelarPressao();
             if (event.pointerType === "touch" && toqueValido) {
+                const messageId = item.dataset.messageId;
+                if (quantidadeToquesRapidos === 0) {
+                    reacaoInicialSequencia = reacoesPorMensagem.get(messageId)?.get(usuarioAtual?.id) || null;
+                }
                 ultimoToqueEm = Date.now();
                 quantidadeToquesRapidos += 1;
+
+                // Cada par completo atualiza a reação imediatamente para acompanhar
+                // visualmente a sequência; a gravação no banco ocorre uma única vez ao final.
+                if (quantidadeToquesRapidos % 2 === 0) {
+                    const atual = reacoesPorMensagem.get(messageId)?.get(usuarioAtual.id) || null;
+                    if (atual?.emoji === "❤️") {
+                        aplicarReacaoNaMemoria(atual, true, true);
+                    } else {
+                        const agora = new Date().toISOString();
+                        aplicarReacaoNaMemoria({
+                            id: atual?.id || "sequencia-" + messageId,
+                            conversation_id: conversaId,
+                            message_id: messageId,
+                            user_id: usuarioAtual.id,
+                            emoji: "❤️",
+                            created_at: atual?.created_at || agora,
+                            updated_at: agora
+                        }, false, true);
+                    }
+                }
+
                 if (temporizadorToquesRapidos !== null) {
                     window.clearTimeout(temporizadorToquesRapidos);
                 }
