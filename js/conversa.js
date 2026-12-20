@@ -1233,6 +1233,12 @@
         if (!item || somenteLeitura || !painelReacoesMensagem) return;
         mensagemAlvoReacao = item.dataset.messageId;
         prepararPainelReacoes();
+        const minhaReacao = reacoesPorMensagem.get(mensagemAlvoReacao)?.get(usuarioAtual.id)?.emoji || null;
+        painelReacoesMensagem.querySelectorAll(".conversa-reacao-rapida").forEach(botao => {
+            const selecionada = botao.dataset.emoji === minhaReacao;
+            botao.classList.toggle("selecionada", selecionada);
+            botao.setAttribute("aria-pressed", String(selecionada));
+        });
         painelReacoesMensagem.hidden = false;
         posicionarPainelReacoes();
     }
