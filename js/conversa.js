@@ -1460,6 +1460,7 @@
         let temporizadorPressao = null;
         let pontoInicialPressao = null;
         let cliqueDaPressaoLonga = false;
+        let ultimoToqueEm = 0;
 
         function cancelarPressao() {
             if (temporizadorPressao !== null) {
@@ -1475,6 +1476,13 @@
             if (event.target.closest("button, a, input, textarea, select")) return;
             cliqueDaPressaoLonga = false;
             if (mensagensSelecionadas.size) return;
+
+            if (event.pointerType === "touch" && ultimoToqueEm && Date.now() - ultimoToqueEm <= 350) {
+                ultimoToqueEm = 0;
+                cancelarPressao();
+                alternarReacao(item.dataset.messageId, "❤️");
+                return;
+            }
 
             cancelarPressao();
             pontoInicialPressao = { x: event.clientX, y: event.clientY };
@@ -1496,8 +1504,17 @@
             if (deslocamentoX > 12 || deslocamentoY > 12) cancelarPressao();
         });
 
-        item.addEventListener("pointerup", cancelarPressao);
-        item.addEventListener("pointercancel", cancelarPressao);
+        item.addEventListener("pointerup", function(event) {
+            const toqueValido = Boolean(pontoInicialPressao);
+            cancelarPressao();
+            if (event.pointerType === "touch" && toqueValido) {
+                ultimoToqueEm = Date.now();
+            }
+        });
+        item.addEventListener("pointercancel", function() {
+            ultimoToqueEm = 0;
+            cancelarPressao();
+        });
         item.addEventListener("pointerleave", function(event) {
             if (event.pointerType === "mouse") cancelarPressao();
         });
