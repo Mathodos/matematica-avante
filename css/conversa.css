@@ -652,7 +652,7 @@
 /* A reação fica em uma cápsula flutuante, presa à borda inferior da mensagem. */
 .conversa-mensagem:has(.conversa-reacoes:not([hidden])) {
     z-index:2;
-    margin-bottom:8px;
+    margin-bottom:16px;
 }
 .conversa-reacoes {
     position:absolute;
