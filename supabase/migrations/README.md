@@ -190,3 +190,11 @@ A limpeza de conversa insere registros em `message_hidden` para o usuário auten
 - `20261220010300` `automatic_mat_avante_welcome`
 
 O perfil `@matematicaavante` envia uma saudação automática na primeira mensagem recebida em cada conversa. A resposta usa um marcador interno para ser exibida como cartão de atendimento; as opções aparecem desativadas nesta primeira etapa. O gatilho não repete a saudação na mesma conversa.
+
+
+## Atualizações em 2026-12-20
+
+- `20261220122516` `delay_mat_avante_welcome_by_two_seconds`
+- `20261220122550` `fix_mat_avante_welcome_message_newlines`
+
+A saudação automática de `@matematicaavante` agora entra em uma fila privada com vencimento de 2 segundos. Um job do Supabase Cron executado a cada segundo processa a fila de forma assíncrona, sem bloquear a inserção da mensagem original. O processamento verifica se a conversa ainda está ativa e mantém a proteção contra saudação duplicada. As quebras de linha da mensagem são montadas com `chr(10)`.
