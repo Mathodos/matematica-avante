@@ -647,6 +647,11 @@
 }
 .conversa-reacao-rapida:hover,
 .conversa-reacao-mais:hover { background:#eef2f8; transform:scale(1.12); }
+.conversa-reacao-rapida.selecionada {
+    background:#dbeafe;
+    box-shadow:inset 0 0 0 2px #2563eb;
+    transform:scale(1.08);
+}
 .conversa-reacao-mais { background:#edf1f7; }
 .conversa-reacao-mais svg { width:21px; height:21px; stroke-width:2.5; }
 /* A reação fica em uma cápsula flutuante, presa à borda inferior da mensagem. */
@@ -735,6 +740,10 @@
 .modo-escuro .conversa-reacao-mais { color:#e2e8f0; }
 .modo-escuro .conversa-reacao-rapida:hover,
 .modo-escuro .conversa-reacao-mais { background:#214d78; }
+.modo-escuro .conversa-reacao-rapida.selecionada {
+    background:#244d85;
+    box-shadow:inset 0 0 0 2px #93c5fd;
+}
 .modo-escuro .conversa-reacoes .conversa-reacao-contagem {
     border-color:#365985;
     background:#193b63;
