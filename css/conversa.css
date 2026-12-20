@@ -715,6 +715,11 @@
     appearance:none;
     -webkit-appearance:none;
 }
+.conversa-reacoes .conversa-reacao-contagem.combinada {
+    min-width:34px;
+    padding:2px 8px;
+    border-radius:10px;
+}
 .conversa-reacoes .conversa-reacao-contagem.minha-reacao {
     border-color:#cbdcf5;
     background:#f1f6ff;
