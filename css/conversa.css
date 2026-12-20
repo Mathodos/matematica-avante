@@ -696,14 +696,14 @@
 }
 .conversa-reacoes .conversa-reacao-contagem {
     box-sizing:border-box;
-    min-width:30px;
-    min-height:30px;
-    padding:4px 8px;
+    min-width:34px;
+    min-height:34px;
+    padding:4px 6px;
     display:inline-flex;
     align-items:center;
     justify-content:center;
     border:1px solid #dce5ef;
-    border-radius:999px;
+    border-radius:50%;
     outline:0;
     background:#fff;
     color:#334155;
