@@ -1237,7 +1237,7 @@
         posicionarPainelReacoes();
     }
 
-    function atualizarResumoReacoes(messageId) {
+    function atualizarResumoReacoes(messageId, emojiAnimado = null) {
         const item = lista.querySelector('.conversa-mensagem[data-message-id="' + messageId + '"]');
         if (!item) return;
         const area = item.querySelector(".conversa-reacoes");
@@ -1261,6 +1261,7 @@
             const botao = document.createElement("button");
             botao.type = "button";
             botao.className = "conversa-reacao-contagem";
+            if (emoji === emojiAnimado) botao.classList.add("conversa-reacao-surgindo");
             if (grupo.minha) botao.classList.add("minha-reacao");
             botao.textContent = grupo.total >= 2 ? emoji + " " + grupo.total : emoji;
             botao.title = grupo.minha ? "Sua reação. Toque para remover." : "Reagir com " + emoji;
@@ -1274,9 +1275,13 @@
         area.hidden = false;
     }
 
-    function aplicarReacaoNaMemoria(registro, removida) {
+    function aplicarReacaoNaMemoria(registro, removida, animar = false) {
         if (!registro || !registro.message_id || !registro.user_id) return;
         let reacoes = reacoesPorMensagem.get(registro.message_id);
+        const reacaoAnterior = reacoes?.get(registro.user_id) || null;
+        const emojiAnimado = !removida && animar && (!reacaoAnterior || reacaoAnterior.emoji !== registro.emoji)
+            ? registro.emoji
+            : null;
         if (!reacoes) {
             reacoes = new Map();
             reacoesPorMensagem.set(registro.message_id, reacoes);
@@ -1287,7 +1292,7 @@
         } else {
             reacoes.set(registro.user_id, registro);
         }
-        atualizarResumoReacoes(registro.message_id);
+        atualizarResumoReacoes(registro.message_id, emojiAnimado);
     }
 
     async function alternarReacao(messageId, emoji) {
@@ -1309,7 +1314,7 @@
         mensagensComReacaoPendente.add(messageId);
         if (remover) aplicarReacaoNaMemoria(reacaoAnterior, true);
         else {
-            aplicarReacaoNaMemoria(reacaoOtimista, false);
+            aplicarReacaoNaMemoria(reacaoOtimista, false, true);
             salvarEmojiRecente(emoji);
         }
         fecharPainelReacoes();
@@ -1971,7 +1976,7 @@
                 if (payload.eventType === "DELETE") {
                     aplicarReacaoNaMemoria(payload.old, true);
                 } else if (payload.new) {
-                    aplicarReacaoNaMemoria(payload.new, false);
+                    aplicarReacaoNaMemoria(payload.new, false, true);
                 }
             })
             .on("postgres_changes", {
