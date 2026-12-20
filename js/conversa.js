@@ -460,10 +460,6 @@
         });
     }
 
-    function formatarHorario(data) {
-        return new Date(data).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-    }
-
     function obterChaveDataMensagem(data) {
         const dataMensagem = new Date(data);
         if (Number.isNaN(dataMensagem.getTime())) return null;
@@ -1657,14 +1653,9 @@
             ? mensagem.body.slice(marcadorSolicitacao[0].length)
             : corpoMensagem;
 
-        const horario = document.createElement("time");
-        horario.className = "conversa-horario";
-        horario.dateTime = mensagem.created_at;
-        horario.textContent = formatarHorario(mensagem.created_at);
-
         if (ehSolicitacaoProfessor) {
             item.classList.add("conversa-mensagem-solicitacao");
-            item.append(texto, horario);
+            item.appendChild(texto);
 
             if (usuarioAtualEhDev && mensagem.sender_id !== usuarioAtual.id) {
                 const acoes = document.createElement("div");
@@ -1676,7 +1667,7 @@
         } else if (ehConviteDesafio) {
             item.classList.add("conversa-mensagem-desafio");
             texto.textContent = mensagem.body.slice(marcadorDesafio[0].length);
-            item.append(texto, horario);
+            item.appendChild(texto);
             const acoes = document.createElement("div");
             acoes.className = "conversa-acoes-desafio";
             acoes.textContent = "Verificando convite...";
@@ -1687,7 +1678,7 @@
                 renderizarAcoesConviteDesafio(marcadorDesafio[1], acoes);
             }
         } else {
-            item.append(texto, horario);
+            item.appendChild(texto);
         }
         configurarSelecaoMensagem(item);
         const areaReacoes = document.createElement("div");
