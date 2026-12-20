@@ -1304,6 +1304,10 @@
             botao.setAttribute("aria-label", emojiPrincipal + "; " + totalReacoes + (totalReacoes === 1 ? " reação no total" : " reações no total"));
         }
 
+        if (entradas.length >= 2 || (entradas.length === 1 && entradas[0][1].total >= 2)) {
+            botao.classList.add("combinada");
+        }
+
         botao.addEventListener("click", event => {
             event.stopPropagation();
             alternarReacao(messageId, emojiAcionado);
