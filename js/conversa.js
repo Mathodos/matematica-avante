@@ -1626,7 +1626,7 @@
             }
         });
         item.addEventListener("pointercancel", function() {
-            cancelarSequenciaToques();
+            finalizarSequenciaToques();
             cancelarPressao();
         });
         item.addEventListener("pointerleave", function(event) {
