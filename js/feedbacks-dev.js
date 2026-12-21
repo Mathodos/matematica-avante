@@ -55,6 +55,9 @@
         ladoDireito.className = "feedbacks-card-lado-direito";
         const categoria = document.createElement("span");
         categoria.className = "feedbacks-categoria";
+        if (feedback.category === "bug") {
+            categoria.classList.add("feedbacks-categoria-bug");
+        }
         categoria.textContent = categorias[feedback.category] || "Feedback";
         const seta = document.createElement("i");
         seta.className = "feedbacks-card-seta";
