@@ -538,3 +538,19 @@
 .modo-escuro .config-seta-alterar-senha {
     color: #aab5c4;
 }
+
+
+/* Botões compactos de seleção do tamanho do texto */
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button {
+    min-height: 52px;
+    padding: 4px;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button span {
+    font-size: 18px;
+}
+@media (max-width: 680px) {
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button {
+        min-height: 46px;
+        padding: 3px;
+    }
+}
