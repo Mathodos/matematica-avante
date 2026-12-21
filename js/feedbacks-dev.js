@@ -82,9 +82,6 @@
 
         const rodape = document.createElement("div");
         rodape.className = "feedbacks-card-rodape";
-        const dataRodape = document.createElement("span");
-        dataRodape.className = "feedbacks-data";
-        dataRodape.textContent = "Registro " + feedback.id.slice(0, 8);
 
         const seletor = document.createElement("select");
         seletor.className = "feedbacks-status";
@@ -119,7 +116,7 @@
             }
         });
 
-        rodape.append(dataRodape, seletor);
+        rodape.appendChild(seletor);
         detalhes.append(assunto, descricao, rodape);
         card.append(toggle, detalhes);
         return card;
