@@ -24,15 +24,18 @@
 
         categorias.forEach(function(categoria) {
             const perguntas = Array.from(categoria.querySelectorAll("[data-pergunta]"));
-            const textoCategoria = normalizar(
-                categoria.querySelector(".ajuda-categoria-titulo")?.textContent || ""
+            const tituloCategoria = normalizar(
+                categoria.querySelector(".ajuda-categoria-titulo h3")?.textContent || ""
             );
             let visiveisNaCategoria = 0;
 
             perguntas.forEach(function(pergunta) {
-                const conteudo = normalizar(textoCategoria + " " + pergunta.textContent);
+                const tituloPergunta = normalizar(
+                    pergunta.querySelector("summary")?.textContent || ""
+                );
+                const conteudoPesquisavel = tituloCategoria + " " + tituloPergunta;
                 const corresponde = !emModoBusca || palavras.every(function(palavra) {
-                    return conteudo.includes(palavra);
+                    return conteudoPesquisavel.includes(palavra);
                 });
                 pergunta.hidden = !corresponde;
                 if (corresponde) {
