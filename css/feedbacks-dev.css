@@ -95,3 +95,13 @@
 .modo-escuro .feedbacks-card-seta {
     color: #aab5c4;
 }
+
+/* Identificação visual dos relatos de problemas e bugs. */
+.feedbacks-categoria-bug {
+    background: #fff1e8;
+    color: #9a3412;
+}
+.modo-escuro .feedbacks-categoria-bug {
+    background: #63351f;
+    color: #fed7aa;
+}
