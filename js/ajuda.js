@@ -43,7 +43,6 @@
                 const tituloPergunta = normalizar(
                     pergunta.querySelector("summary")?.textContent || ""
                 );
-                const textoResposta = pergunta.querySelector(":scope > p")?.textContent || "";
                 const conteudoPesquisavel = tituloPergunta;
                 const palavrasDoConteudo = conteudoPesquisavel.match(/[\p{L}\p{N}]+/gu) || [];
                 // Cada termo precisa corresponder ao início de uma palavra diferente.
