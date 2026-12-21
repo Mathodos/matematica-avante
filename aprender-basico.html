@@ -327,7 +327,7 @@
         });
 
         mensagemCarregamento.textContent = carregamentoConcluido
-            ? "Operação selecionada. Seu progresso fica salvo."
+            ? ""
             : "Carregando seu progresso...";
     }
 
@@ -413,7 +413,7 @@
             atualizarXPExibido();
             carregamentoConcluido = true;
             mensagemCarregamento.textContent =
-                "Escolha uma operação para começar. Seu progresso fica salvo.";
+                "";
         } catch (erro) {
             console.error("Erro ao carregar atividades do Básico:", erro);
             mensagemCarregamento.textContent =
