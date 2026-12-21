@@ -42,7 +42,9 @@
                 const palavrasDisponiveis = palavrasDoConteudo.slice();
                 const corresponde = !emModoBusca || (
                     palavras.length > 0 &&
-                    palavras.every(function(palavra) {
+                    palavras.slice().sort(function(a, b) {
+                        return b.length - a.length;
+                    }).every(function(palavra) {
                         const indice = palavrasDisponiveis.findIndex(function(palavraDoConteudo) {
                             return palavraDoConteudo.startsWith(palavra);
                         });
@@ -209,7 +211,7 @@
 
     function atualizarLimiteRelatoBug() {
         if (!descricaoRelatoBug || !contagemDescricaoRelatoBug || !areaRelatoBug) return;
-        const prefixo = "Área: " + areaRelatoBug.value + "\\n\\n";
+        const prefixo = "Área: " + areaRelatoBug.value + "\n\n";
         const limite = Math.max(0, 2000 - prefixo.length);
         descricaoRelatoBug.maxLength = limite;
         if (descricaoRelatoBug.value.length > limite) {
