@@ -1,7 +1,7 @@
 .pagina-feedbacks-dev { min-height:100vh; background:#f4f8ff; color:#172033; }
-.feedbacks-cabecalho { position:relative; min-height:68px; display:flex; align-items:center; justify-content:center; gap:13px; padding:16px max(16px,calc((100% - 920px)/2)); background:#fff; border-bottom:1px solid #e5eaf3; color:#1e3a8a; }
-.feedbacks-voltar { position:absolute; left:max(16px,calc((100% - 920px)/2)); width:40px; height:40px; flex:0 0 40px; display:grid; place-items:center; border-radius:50%; background:transparent; color:#1e3a8a; text-decoration:none; }
-.feedbacks-voltar:hover { background:#e8efff; }
+.feedbacks-cabecalho { position:relative; min-height:68px; display:flex; align-items:center; justify-content:center; gap:13px; padding:16px max(16px,calc((100% - 920px)/2)); background:#1e3a8a; color:#fff; }
+.feedbacks-voltar { position:absolute; left:max(16px,calc((100% - 920px)/2)); width:40px; height:40px; flex:0 0 40px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.13); color:#fff; text-decoration:none; }
+.feedbacks-voltar:hover { background:rgba(255,255,255,.22); }
 .feedbacks-voltar svg { width:20px; height:20px; }
 .feedbacks-cabecalho h1 { margin:0; font-size:20px; text-align:center; }
 .feedbacks-container { width:min(920px,calc(100% - 32px)); margin:28px auto 60px; }
