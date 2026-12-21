@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1E3A8A">
+    <title>Feedbacks recebidos - Matemática Avante</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css?v=20261221-feedback-dev-1">
+    <link rel="stylesheet" href="css/feedbacks-dev.css?v=20261221-feedback-dev-1">
+    <script src="https://unpkg.com/lucide@1.88.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body class="pagina-feedbacks-dev">
+    <header class="feedbacks-cabecalho">
+        <a href="chat.html" class="feedbacks-voltar" aria-label="Voltar para conversas"><i data-lucide="arrow-left"></i></a>
+        <div>
+            <h1>Feedbacks recebidos</h1>
+            <p>Caixa privada da equipe DEV</p>
+        </div>
+    </header>
+
+    <main class="feedbacks-container">
+        <div class="feedbacks-introducao">
+            <h2>Opiniões da comunidade</h2>
+            <p>Somente contas DEV têm acesso a estes registros.</p>
+        </div>
+        <div id="estadoFeedbacksDev" class="feedbacks-estado" role="status" aria-live="polite">Carregando feedbacks...</div>
+        <section id="listaFeedbacksDev" class="feedbacks-lista" aria-label="Feedbacks recebidos" hidden></section>
+    </main>
+
+    <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
+    <script src="js/feedbacks-dev.js?v=20261221-feedback-dev-1"></script>
+</body>
+</html>
