@@ -117,3 +117,23 @@
     .ajuda-contato .config-ajuda-icone { width:38px; height:38px; flex-basis:38px; }
     .ajuda-contato .config-form-feedback { padding:13px; }
 }
+
+.ajuda-sem-resultados {
+    display:flex; flex-direction:column; align-items:center; gap:9px;
+    margin:14px 0 0; padding:26px 20px; border:1px dashed #b9c8df;
+    border-radius:12px; background:#fff; color:#64748b; font-size:13px;
+    line-height:1.55; text-align:center;
+}
+.ajuda-sem-resultados[hidden] { display:none; }
+.ajuda-sem-resultados strong { color:#1b2c49; font-size:16px; }
+.ajuda-sem-resultados-botao {
+    min-height:42px; display:inline-flex; align-items:center; justify-content:center;
+    gap:8px; margin-top:5px; padding:10px 16px; border:1px solid #1e3a8a;
+    border-radius:9px; background:#1e3a8a; color:#fff; text-decoration:none;
+    font-size:12px; font-weight:800;
+}
+.ajuda-sem-resultados-botao svg { width:17px; height:17px; }
+.ajuda-sem-resultados-botao:focus-visible { outline:2px solid #3b82f6; outline-offset:3px; }
+.modo-escuro .ajuda-sem-resultados { border-color:#365985; background:#102541; color:#b7c7dd; }
+.modo-escuro .ajuda-sem-resultados strong { color:#f1f5fb; }
+.modo-escuro .ajuda-sem-resultados-botao { border-color:#3156a0; background:#3156a0; color:#fff; }
