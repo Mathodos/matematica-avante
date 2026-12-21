@@ -324,6 +324,11 @@
         botao.addEventListener("click", function () { selecionarConteudo(botao.dataset.topico); });
     });
 
+    if (botoesTopicos.length > 0) {
+        selecionarConteudo(botoesTopicos[0].dataset.topico);
+    }
+
+
     async function carregarEstadoAlgebra() {
         try {
             if (!supabaseClient) throw new Error("Conexão com o Supabase indisponível.");
