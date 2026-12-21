@@ -554,7 +554,7 @@
 
                 formularioFeedback.reset();
                 if (contagemDescricaoFeedback) contagemDescricaoFeedback.textContent = "0/2000";
-                mostrarStatusFeedback("Feedback enviado com sucesso. A equipe DEV poderá visualizá-lo na área de conversas.");
+                mostrarStatusFeedback("Feedback enviado com sucesso! Agradecemos por contribuir para a evolução do Matemática Avante.");
             } catch (erro) {
                 console.error("Erro ao enviar feedback:", erro);
                 mostrarStatusFeedback(erro.message || "Não foi possível enviar seu feedback. Tente novamente.", true);
