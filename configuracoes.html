@@ -7,7 +7,7 @@
     <title>Configurações - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="css/configuracoes.css?v=20261221-ajuda-feedback-1">
+    <link rel="stylesheet" href="css/configuracoes.css?v=20261221-ajuda-feedback-2">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -125,17 +125,6 @@
                     <span class="config-ajuda-texto"><strong>Enviar feedback</strong><small>Envie sugestões, elogios ou críticas.</small></span>
                     <i class="config-ajuda-seta" data-lucide="chevron-right"></i>
                 </button>
-                <button type="button" class="config-ajuda-acao config-ajuda-indisponivel" disabled aria-disabled="true">
-                    <span class="config-ajuda-icone"><i data-lucide="bug"></i></span>
-                    <span class="config-ajuda-texto"><strong>Relatar problema ou bug</strong><small>Informe erros encontrados na plataforma.</small></span>
-                    <span class="config-ajuda-em-breve">Em breve</span>
-                </button>
-                <button type="button" class="config-ajuda-acao config-ajuda-indisponivel" disabled aria-disabled="true">
-                    <span class="config-ajuda-icone"><i data-lucide="circle-help"></i></span>
-                    <span class="config-ajuda-texto"><strong>Obter ajuda</strong><small>Consulte orientações e peça suporte.</small></span>
-                    <span class="config-ajuda-em-breve">Em breve</span>
-                </button>
-            </div>
 
             <form id="formularioFeedback" class="config-form-feedback" hidden>
                 <div class="config-feedback-intro">
@@ -156,6 +145,20 @@
                 <button id="botaoEnviarFeedback" type="submit" class="config-feedback-enviar">Enviar feedback</button>
                 <p id="statusFeedback" class="config-status-feedback" role="status" aria-live="polite" hidden></p>
             </form>
+
+                <button type="button" class="config-ajuda-acao config-ajuda-indisponivel" disabled aria-disabled="true">
+                    <span class="config-ajuda-icone"><i data-lucide="bug"></i></span>
+                    <span class="config-ajuda-texto"><strong>Relatar problema ou bug</strong><small>Informe erros encontrados na plataforma.</small></span>
+                    <span class="config-ajuda-em-breve">Em breve</span>
+                </button>
+                <button type="button" class="config-ajuda-acao config-ajuda-indisponivel" disabled aria-disabled="true">
+                    <span class="config-ajuda-icone"><i data-lucide="circle-help"></i></span>
+                    <span class="config-ajuda-texto"><strong>Obter ajuda</strong><small>Consulte orientações e peça suporte.</small></span>
+                    <span class="config-ajuda-em-breve">Em breve</span>
+                </button>
+            </div>
+
+
         </section>
 
         <section class="config-grupo" aria-labelledby="titulo-conta">
