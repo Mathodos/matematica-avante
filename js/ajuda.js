@@ -11,14 +11,14 @@
     function normalizar(texto) {
         return String(texto || "")
             .normalize("NFD")
-            .replace(/[\\u0300-\\u036f]/g, "")
+            .replace(/[\u0300-\u036f]/g, "")
             .toLocaleLowerCase("pt-BR")
             .trim();
     }
 
     function pesquisar() {
         const termo = normalizar(campo.value);
-        const palavras = termo.split(/\\s+/).filter(Boolean);
+        const palavras = termo.split(/\s+/).filter(Boolean);
         const emModoBusca = palavras.length > 0;
         let perguntasVisiveis = 0;
 
