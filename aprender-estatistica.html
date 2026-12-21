@@ -195,7 +195,7 @@
         });
 
         mensagemCarregamento.textContent = carregamentoConcluido
-            ? "Atividade selecionada. Seu progresso fica salvo."
+            ? ""
             : "Carregando seu progresso...";
     }
 
@@ -247,7 +247,7 @@
 
             atualizarXPExibido();
             carregamentoConcluido = true;
-            mensagemCarregamento.textContent = "Escolha um conteúdo para começar. Seu progresso fica salvo.";
+            mensagemCarregamento.textContent = "";
         } catch (erro) {
             console.error("Erro ao carregar atividades de Estatística:", erro);
             mensagemCarregamento.textContent = "Não foi possível carregar seu progresso. Atualize a página e tente novamente.";
