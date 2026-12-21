@@ -586,3 +586,11 @@
         padding: 0;
     }
 }
+
+
+/* Letras proporcionais às cinco escalas de texto disponíveis */
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button:nth-child(1) span { font-size: 12px; }
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button:nth-child(2) span { font-size: 14px; }
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button:nth-child(3) span { font-size: 17px; }
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button:nth-child(4) span { font-size: 20px; }
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button:nth-child(5) span { font-size: 23px; }
