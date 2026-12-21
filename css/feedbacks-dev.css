@@ -2,7 +2,7 @@
 .feedbacks-cabecalho { position:relative; min-height:68px; display:flex; align-items:center; justify-content:center; gap:13px; padding:12px max(16px,calc((100% - 920px)/2)); background:#1e3a8a; color:#fff; }
 .feedbacks-voltar { position:absolute; left:max(16px,calc((100% - 920px)/2)); width:40px; height:40px; flex:0 0 40px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.13); color:#fff; text-decoration:none; }
 .feedbacks-voltar svg { width:20px; height:20px; }
-.feedbacks-cabecalho h1 { margin:0; font-size:18px; text-align:center; }
+.feedbacks-cabecalho h1 { margin:0; font-size:20px; text-align:center; }
 .feedbacks-container { width:min(920px,calc(100% - 32px)); margin:28px auto 60px; }
 .feedbacks-introducao { margin-bottom:18px; }
 .feedbacks-introducao h2 { margin:0 0 5px; font-size:20px; }
@@ -78,7 +78,7 @@
 }
 @media(max-width:520px) {
     .feedbacks-cabecalho { padding:10px 14px; }
-    .feedbacks-cabecalho h1 { font-size:16px; }
+    .feedbacks-cabecalho h1 { font-size:18px; }
     .feedbacks-voltar { left:14px; }
     .feedbacks-card { padding:0; }
     .feedbacks-card-toggle { padding:14px; }
