@@ -22,8 +22,8 @@
 
     function pesquisar() {
         const termo = normalizar(campo.value);
-        const palavras = termo.split(/\s+/).filter(Boolean);
-        const emModoBusca = palavras.length > 0;
+        const palavras = termo.match(/[\p{L}\p{N}]+/gu) || [];
+        const emModoBusca = termo.length > 0;
         const encontrados = [];
 
         categorias.forEach(function(categoria) {
@@ -37,7 +37,7 @@
                     pergunta.querySelector("summary")?.textContent || ""
                 );
                 const conteudoPesquisavel = tituloCategoria + " " + tituloPergunta;
-                const palavrasDoConteudo = conteudoPesquisavel.split(/[^a-z0-9]+/).filter(Boolean);
+                const palavrasDoConteudo = conteudoPesquisavel.match(/[\p{L}\p{N}]+/gu) || [];
                 const corresponde = !emModoBusca || palavras.every(function(palavra) {
                     return palavrasDoConteudo.some(function(palavraDoConteudo) {
                         return palavraDoConteudo.startsWith(palavra);
