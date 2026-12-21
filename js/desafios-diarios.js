@@ -63,13 +63,19 @@ function atualizarResumoDesafios() {
     barraProgressoDesafios.style.width = (concluidas / 3 * 100) + "%";
     barraContainerDesafios.setAttribute("aria-valuenow", String(concluidas));
 
+    const todasEncerradas = Array.isArray(estadoDesafiosDiarios.questions) &&
+        estadoDesafiosDiarios.questions.length === 3 &&
+        estadoDesafiosDiarios.questions.every(function(questao) {
+            return questao.completed === true;
+        });
+
     if (bonus) {
         bonusDesafios.classList.add("conquistado");
-        statusBonusDesafios.textContent = "Bônus de 20 XP conquistado hoje!";
+        statusBonusDesafios.textContent = "Parabéns! Você conquistou o bônus de conclusão de 20 XP. Desafio perfeito!";
     } else {
         bonusDesafios.classList.remove("conquistado");
-        statusBonusDesafios.textContent = concluidas === 3
-            ? "Você concluiu os três desafios. O bônus foi registrado."
+        statusBonusDesafios.textContent = todasEncerradas
+            ? "O bônus não foi dessa vez... Continue praticando e volte amanhã para uma nova chance!"
             : "Acerte as três questões para liberar o bônus de 20 XP.";
     }
 }
