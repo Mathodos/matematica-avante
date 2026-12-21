@@ -120,7 +120,6 @@
         }
 
         if (emModoBusca && total === 0 && window.lucide) {
-        if (emModoBusca && total === 0 && window.lucide) {
             window.lucide.createIcons();
         }
     }
