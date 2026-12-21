@@ -875,6 +875,7 @@ const paginasProtegidas = new Set([
     
     "planos.html",
     "configuracoes.html",
+    "ajuda.html",
     "alertas.html"
 ]);
 
