@@ -676,28 +676,15 @@
 
             let atalhoFeedbacksDev = null;
             if (tipoUsuarioAtual === "dev") {
-                const [respostaUltimoFeedback, respostaNovosFeedbacks] = await Promise.all([
-                    supabaseClient
-                        .from("platform_feedback")
-                        .select("sender_username, subject, created_at")
-                        .order("created_at", { ascending: false })
-                        .limit(1),
-                    supabaseClient
-                        .from("platform_feedback")
-                        .select("id", { count: "exact", head: true })
-                        .eq("status", "novo")
-                ]);
-
-                if (respostaUltimoFeedback.error || respostaNovosFeedback.error) {
-                    console.error(
-                        "Não foi possível consultar os feedbacks da equipe:",
-                        respostaUltimoFeedback.error || respostaNovosFeedback.error
-                    );
+                const { data: feedbacksRecentes, count, error: erroFeedbacks } = await supabaseClient
+                    .from("platform_feedback")
+                    .select("sender_username, subject, created_at", { count: "exact" })
+                    .order("created_at", { ascending: false })
+                    .limit(1);
+                if (erroFeedbacks) {
+                    console.error("Não foi possível consultar os feedbacks da equipe:", erroFeedbacks);
                 } else {
-                    atalhoFeedbacksDev = criarAtalhoFeedbacksDev(
-                        respostaUltimoFeedback.data?.[0] || null,
-                        respostaNovosFeedback.count || 0
-                    );
+                    atalhoFeedbacksDev = criarAtalhoFeedbacksDev(feedbacksRecentes?.[0] || null, count || 0);
                 }
             }
 
