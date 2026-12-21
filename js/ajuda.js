@@ -16,18 +16,21 @@
             .trim();
     }
 
+    const cardResultados = document.getElementById("cardResultadosAjuda");
+    const listaResultados = document.getElementById("listaResultadosAjuda");
+    const contadorResultados = document.getElementById("contadorResultadosAjuda");
+
     function pesquisar() {
         const termo = normalizar(campo.value);
-        const palavras = termo.split(/\s+/).filter(Boolean);
+        const palavras = termo.split(/\\s+/).filter(Boolean);
         const emModoBusca = palavras.length > 0;
-        let perguntasVisiveis = 0;
+        const encontrados = [];
 
         categorias.forEach(function(categoria) {
             const perguntas = Array.from(categoria.querySelectorAll("[data-pergunta]"));
             const tituloCategoria = normalizar(
                 categoria.querySelector(".ajuda-categoria-titulo h3")?.textContent || ""
             );
-            let visiveisNaCategoria = 0;
 
             perguntas.forEach(function(pergunta) {
                 const tituloPergunta = normalizar(
@@ -37,28 +40,46 @@
                 const corresponde = !emModoBusca || palavras.every(function(palavra) {
                     return conteudoPesquisavel.includes(palavra);
                 });
-                pergunta.hidden = !corresponde;
-                if (corresponde) {
-                    visiveisNaCategoria++;
-                    perguntasVisiveis++;
-                } else {
-                    pergunta.open = false;
-                }
+
+                pergunta.hidden = emModoBusca;
+                if (emModoBusca) pergunta.open = false;
+                if (corresponde && emModoBusca) encontrados.push(pergunta);
             });
 
-            categoria.hidden = visiveisNaCategoria === 0;
+            categoria.hidden = emModoBusca;
         });
 
+        if (listaResultados) {
+            listaResultados.replaceChildren();
+            encontrados.forEach(function(pergunta) {
+                const item = document.createElement("details");
+                item.className = "ajuda-resultado-item";
+
+                const titulo = document.createElement("summary");
+                titulo.textContent = pergunta.querySelector("summary")?.textContent.trim() || "";
+
+                const resposta = document.createElement("p");
+                const textoResposta = pergunta.querySelector(":scope > p");
+                resposta.textContent = textoResposta ? textoResposta.textContent.trim() : "Resposta não disponível.";
+
+                item.append(titulo, resposta);
+                listaResultados.appendChild(item);
+            });
+        }
+
+        const total = encontrados.length;
+        if (cardResultados) cardResultados.hidden = !emModoBusca || total === 0;
+        if (contadorResultados) {
+            contadorResultados.textContent = total + (total === 1 ? " resultado" : " resultados");
+        }
         if (populares) populares.hidden = emModoBusca;
         if (contato) contato.hidden = emModoBusca;
         if (tituloCategorias) tituloCategorias.hidden = emModoBusca;
         limpar.hidden = !campo.value;
-        semResultados.hidden = !emModoBusca || perguntasVisiveis > 0;
-        resultado.textContent = emModoBusca && perguntasVisiveis > 0
-            ? perguntasVisiveis + (perguntasVisiveis === 1 ? " dúvida encontrada." : " dúvidas encontradas.")
-            : "";
+        semResultados.hidden = !emModoBusca || total > 0;
+        resultado.textContent = "";
 
-        if (emModoBusca && perguntasVisiveis === 0 && window.lucide) {
+        if (emModoBusca && total === 0 && window.lucide) {
             window.lucide.createIcons();
         }
     }
