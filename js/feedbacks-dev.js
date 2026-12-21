@@ -4,7 +4,8 @@
     const categorias = {
         sugestao: "Sugestão",
         elogio: "Elogio",
-        critica: "Crítica"
+        critica: "Crítica",
+        bug: "Problema ou bug"
     };
     const statusLabels = {
         novo: "Novo",
