@@ -32,6 +32,13 @@
         const card = document.createElement("article");
         card.className = "feedbacks-card";
 
+        const detalhesId = "feedback-detalhes-" + feedback.id;
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "feedbacks-card-toggle";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-controls", detalhesId);
+
         const cabecalho = document.createElement("div");
         cabecalho.className = "feedbacks-card-cabecalho";
 
@@ -43,10 +50,29 @@
         data.textContent = "Enviado em " + formatarData(feedback.created_at);
         identidade.append(autor, data);
 
+        const ladoDireito = document.createElement("div");
+        ladoDireito.className = "feedbacks-card-lado-direito";
         const categoria = document.createElement("span");
         categoria.className = "feedbacks-categoria";
         categoria.textContent = categorias[feedback.category] || "Feedback";
-        cabecalho.append(identidade, categoria);
+        const seta = document.createElement("i");
+        seta.className = "feedbacks-card-seta";
+        seta.setAttribute("data-lucide", "chevron-down");
+        seta.setAttribute("aria-hidden", "true");
+        ladoDireito.append(categoria, seta);
+        cabecalho.append(identidade, ladoDireito);
+        toggle.appendChild(cabecalho);
+
+        const detalhes = document.createElement("div");
+        detalhes.className = "feedbacks-card-detalhes";
+        detalhes.id = detalhesId;
+        detalhes.hidden = true;
+
+        toggle.addEventListener("click", () => {
+            const expandido = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!expandido));
+            detalhes.hidden = expandido;
+        });
 
         const assunto = document.createElement("h3");
         assunto.textContent = feedback.subject;
@@ -94,7 +120,8 @@
         });
 
         rodape.append(dataRodape, seletor);
-        card.append(cabecalho, assunto, descricao, rodape);
+        detalhes.append(assunto, descricao, rodape);
+        card.append(toggle, detalhes);
         return card;
     }
 
