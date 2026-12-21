@@ -12,6 +12,8 @@
 .ajuda-busca { width:min(580px,100%); min-height:52px; display:flex; align-items:center; gap:11px; margin:22px auto 0; padding:0 14px; border:1px solid #cbd8eb; border-radius:12px; background:#fff; color:#64748b; box-shadow:0 4px 12px rgba(30,58,138,.06); }
 .ajuda-busca > svg { width:20px; height:20px; flex:0 0 auto; }
 .ajuda-busca input { width:100%; min-width:0; height:50px; border:0; outline:0; background:transparent; color:#172033; font:inherit; font-size:14px; }
+.ajuda-busca:focus-within { outline:2px solid #3b82f6; outline-offset:3px; }
+.ajuda-busca button:focus-visible { outline:2px solid #3b82f6; outline-offset:2px; }
 .ajuda-busca input[type="search"]::-webkit-search-cancel-button,
 .ajuda-busca input[type="search"]::-webkit-search-decoration { -webkit-appearance:none; appearance:none; display:none; }
 .ajuda-busca button { width:30px; height:30px; display:grid; place-items:center; border:0; border-radius:7px; background:#edf3ff; color:#1e3a8a; cursor:pointer; }
@@ -136,6 +138,7 @@
     font-size:12px; font-weight:800;
 }
 .ajuda-sem-resultados-botao svg { width:17px; height:17px; }
+.ajuda-sem-resultados-botao[hidden] { display:none; }
 .ajuda-sem-resultados-botao:focus-visible { outline:2px solid #3b82f6; outline-offset:3px; }
 .modo-escuro .ajuda-sem-resultados { border-color:#365985; background:#102541; color:#b7c7dd; }
 .modo-escuro .ajuda-sem-resultados strong { color:#f1f5fb; }
