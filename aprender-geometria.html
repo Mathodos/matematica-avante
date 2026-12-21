@@ -448,7 +448,7 @@
         });
 
         mensagemCarregamento.textContent = carregamentoConcluido
-            ? "Atividade selecionada. Seu progresso fica salvo."
+            ? ""
             : "Carregando seu progresso...";
     }
 
@@ -534,7 +534,7 @@
             atualizarXPExibido();
             carregamentoConcluido = true;
             mensagemCarregamento.textContent =
-                "Escolha um conteúdo para começar. Seu progresso fica salvo.";
+                "";
         } catch (erro) {
             console.error("Erro ao carregar atividades de Geometria:", erro);
             mensagemCarregamento.textContent =
