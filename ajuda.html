@@ -103,9 +103,60 @@
         <section class="ajuda-contato">
             <span class="ajuda-contato-icone"><i data-lucide="life-buoy"></i></span>
             <div><h2>Não encontrou o que precisava?</h2><p>Conte sua dúvida à equipe ou informe um problema encontrado na plataforma.</p></div>
-            <div class="ajuda-contato-acoes">
-                <a href="configuracoes.html#titulo-ajuda" class="ajuda-botao ajuda-botao-principal"><i data-lucide="message-square-plus"></i> Enviar feedback</a>
-                <a href="configuracoes.html#titulo-ajuda" class="ajuda-botao"><i data-lucide="bug"></i> Relatar problema</a>
+            <div class="config-ajuda-acoes ajuda-contato-acoes">
+                <button id="botaoAbrirFeedback" type="button" class="config-ajuda-acao" aria-expanded="false" aria-controls="formularioFeedback">
+                    <span class="config-ajuda-icone"><i data-lucide="message-square-plus"></i></span>
+                    <span class="config-ajuda-texto"><strong>Enviar feedback</strong><small>Envie sugestões, elogios ou críticas.</small></span>
+                    <i class="config-ajuda-seta" data-lucide="chevron-right"></i>
+                </button>
+                <form id="formularioFeedback" class="config-form-feedback" hidden>
+                    <div class="config-feedback-intro">
+                        <strong>Compartilhe sua opinião</strong>
+                        <span>Seu feedback será enviado de forma privada para a equipe DEV.</span>
+                    </div>
+                    <label for="categoriaFeedback">Categoria</label>
+                    <select id="categoriaFeedback" required>
+                        <option value="sugestao">Sugestão</option>
+                        <option value="elogio">Elogio</option>
+                        <option value="critica">Crítica</option>
+                    </select>
+                    <label for="assuntoFeedback">Assunto</label>
+                    <input id="assuntoFeedback" type="text" minlength="3" maxlength="100" placeholder="Resuma seu feedback" required>
+                    <label for="descricaoFeedback">Descrição</label>
+                    <textarea id="descricaoFeedback" rows="5" minlength="10" maxlength="2000" placeholder="Conte sua ideia ou opinião com detalhes..." required></textarea>
+                    <div class="config-feedback-contagem"><span>Entre 10 e 2.000 caracteres.</span><span id="contagemDescricaoFeedback">0/2000</span></div>
+                    <button id="botaoEnviarFeedback" type="submit" class="config-feedback-enviar">Enviar feedback</button>
+                    <p id="statusFeedback" class="config-status-feedback" role="status" aria-live="polite" hidden></p>
+                </form>
+
+                <button id="botaoAbrirRelatoBug" type="button" class="config-ajuda-acao" aria-expanded="false" aria-controls="formularioRelatoBug">
+                    <span class="config-ajuda-icone"><i data-lucide="bug"></i></span>
+                    <span class="config-ajuda-texto"><strong>Relatar problema ou bug</strong><small>Informe erros encontrados na plataforma.</small></span>
+                    <i class="config-ajuda-seta" data-lucide="chevron-right"></i>
+                </button>
+                <form id="formularioRelatoBug" class="config-form-feedback" hidden>
+                    <div class="config-feedback-intro">
+                        <strong>Conte o que aconteceu</strong>
+                        <span>O relato será enviado de forma privada para a equipe DEV. Não inclua senhas ou dados pessoais.</span>
+                    </div>
+                    <label for="areaRelatoBug">Onde aconteceu?</label>
+                    <select id="areaRelatoBug" required>
+                        <option value="Início">Início</option>
+                        <option value="Matérias">Matérias</option>
+                        <option value="Atividades">Atividades</option>
+                        <option value="Chat">Chat</option>
+                        <option value="Perfil">Perfil</option>
+                        <option value="Configurações">Configurações</option>
+                        <option value="Outra área">Outra área</option>
+                    </select>
+                    <label for="assuntoRelatoBug">Assunto</label>
+                    <input id="assuntoRelatoBug" type="text" minlength="3" maxlength="100" placeholder="Resuma o problema" required>
+                    <label for="descricaoRelatoBug">O que aconteceu?</label>
+                    <textarea id="descricaoRelatoBug" rows="5" minlength="10" maxlength="1900" placeholder="Descreva o erro, o que você esperava que acontecesse e, se possível, como reproduzir o problema..." required></textarea>
+                    <div class="config-feedback-contagem"><span>Entre 10 e 1.900 caracteres.</span><span id="contagemDescricaoRelatoBug">0/1900</span></div>
+                    <button id="botaoEnviarRelatoBug" type="submit" class="config-feedback-enviar">Enviar relato</button>
+                    <p id="statusRelatoBug" class="config-status-feedback" role="status" aria-live="polite" hidden></p>
+                </form>
             </div>
         </section>
     </main>
