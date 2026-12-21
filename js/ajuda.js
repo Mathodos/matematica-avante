@@ -22,8 +22,8 @@
 
     function pesquisar() {
         const termo = normalizar(campo.value);
-        const palavras = termo.match(/[\p{L}\p{N}]+/gu) || [];
-        const emModoBusca = termo.length > 0;
+        const palavras = termo.match(/[\\p{L}\\p{N}]+/gu) || [];
+        const emModoBusca = campo.value.trim().length > 0;
         const encontrados = [];
 
         categorias.forEach(function(categoria) {
@@ -38,11 +38,19 @@
                 );
                 const conteudoPesquisavel = tituloCategoria + " " + tituloPergunta;
                 const palavrasDoConteudo = conteudoPesquisavel.match(/[\p{L}\p{N}]+/gu) || [];
-                const corresponde = !emModoBusca || palavras.every(function(palavra) {
-                    return palavrasDoConteudo.some(function(palavraDoConteudo) {
-                        return palavraDoConteudo.startsWith(palavra);
-                    });
-                });
+                // Cada termo precisa corresponder ao início de uma palavra diferente.
+                const palavrasDisponiveis = palavrasDoConteudo.slice();
+                const corresponde = !emModoBusca || (
+                    palavras.length > 0 &&
+                    palavras.every(function(palavra) {
+                        const indice = palavrasDisponiveis.findIndex(function(palavraDoConteudo) {
+                            return palavraDoConteudo.startsWith(palavra);
+                        });
+                        if (indice === -1) return false;
+                        palavrasDisponiveis.splice(indice, 1);
+                        return true;
+                    })
+                );
 
                 pergunta.hidden = emModoBusca;
                 if (emModoBusca) pergunta.open = false;
@@ -140,7 +148,10 @@
     if (formularioFeedback) {
         formularioFeedback.addEventListener("submit", async evento => {
             evento.preventDefault();
-            if (!window.supabaseClient || !botaoEnviarFeedback) return;
+            if (!window.supabaseClient || !botaoEnviarFeedback) {
+                mostrarStatusFeedback("Não foi possível conectar ao sistema. Verifique sua conexão e tente novamente.", true);
+                return;
+            }
             const categoria = document.getElementById("categoriaFeedback").value;
             const assunto = document.getElementById("assuntoFeedback").value.trim();
             const descricao = descricaoFeedback.value.trim();
@@ -194,16 +205,32 @@
         });
     }
 
-    if (descricaoRelatoBug && contagemDescricaoRelatoBug) {
-        descricaoRelatoBug.addEventListener("input", () => {
-            contagemDescricaoRelatoBug.textContent = descricaoRelatoBug.value.length + "/1900";
-        });
+    const areaRelatoBug = document.getElementById("areaRelatoBug");
+
+    function atualizarLimiteRelatoBug() {
+        if (!descricaoRelatoBug || !contagemDescricaoRelatoBug || !areaRelatoBug) return;
+        const prefixo = "Área: " + areaRelatoBug.value + "\\n\\n";
+        const limite = Math.max(0, 2000 - prefixo.length);
+        descricaoRelatoBug.maxLength = limite;
+        if (descricaoRelatoBug.value.length > limite) {
+            descricaoRelatoBug.value = descricaoRelatoBug.value.slice(0, limite);
+        }
+        contagemDescricaoRelatoBug.textContent = descricaoRelatoBug.value.length + "/" + limite;
+    }
+
+    if (descricaoRelatoBug && contagemDescricaoRelatoBug && areaRelatoBug) {
+        descricaoRelatoBug.addEventListener("input", atualizarLimiteRelatoBug);
+        areaRelatoBug.addEventListener("change", atualizarLimiteRelatoBug);
+        atualizarLimiteRelatoBug();
     }
 
     if (formularioRelatoBug) {
         formularioRelatoBug.addEventListener("submit", async evento => {
             evento.preventDefault();
-            if (!window.supabaseClient || !botaoEnviarRelatoBug) return;
+            if (!window.supabaseClient || !botaoEnviarRelatoBug) {
+                mostrarStatusRelatoBug("Não foi possível conectar ao sistema. Verifique sua conexão e tente novamente.", true);
+                return;
+            }
             const area = document.getElementById("areaRelatoBug").value;
             const assunto = document.getElementById("assuntoRelatoBug").value.trim();
             const descricao = descricaoRelatoBug.value.trim();
@@ -222,7 +249,7 @@
                 if (error) throw error;
                 if (!data) throw new Error("O sistema não confirmou o recebimento do relato.");
                 formularioRelatoBug.reset();
-                contagemDescricaoRelatoBug.textContent = "0/1900";
+                atualizarLimiteRelatoBug();
                 mostrarStatusRelatoBug("Relato enviado com sucesso! Obrigado por ajudar a melhorar o Matemática Avante.");
             } catch (erro) {
                 console.error("Erro ao enviar relato de problema:", erro);
