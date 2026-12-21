@@ -1,6 +1,7 @@
 .pagina-feedbacks-dev { min-height:100vh; background:#f4f8ff; color:#172033; }
-.feedbacks-cabecalho { position:relative; min-height:68px; display:flex; align-items:center; justify-content:center; gap:13px; padding:12px max(16px,calc((100% - 920px)/2)); background:#1e3a8a; color:#fff; }
-.feedbacks-voltar { position:absolute; left:max(16px,calc((100% - 920px)/2)); width:40px; height:40px; flex:0 0 40px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.13); color:#fff; text-decoration:none; }
+.feedbacks-cabecalho { position:relative; min-height:68px; display:flex; align-items:center; justify-content:center; gap:13px; padding:16px max(16px,calc((100% - 920px)/2)); background:#fff; border-bottom:1px solid #e5eaf3; color:#1e3a8a; }
+.feedbacks-voltar { position:absolute; left:max(16px,calc((100% - 920px)/2)); width:40px; height:40px; flex:0 0 40px; display:grid; place-items:center; border-radius:50%; background:transparent; color:#1e3a8a; text-decoration:none; }
+.feedbacks-voltar:hover { background:#e8efff; }
 .feedbacks-voltar svg { width:20px; height:20px; }
 .feedbacks-cabecalho h1 { margin:0; font-size:20px; text-align:center; }
 .feedbacks-container { width:min(920px,calc(100% - 32px)); margin:28px auto 60px; }
@@ -22,6 +23,10 @@
 .feedbacks-status { min-width:145px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; color:#334155; font:inherit; font-size:11px; font-weight:700; }
 .feedbacks-status:disabled { opacity:.6; }
 .modo-escuro.pagina-feedbacks-dev { background:#12366f; color:#f8fafc; }
+.modo-escuro .feedbacks-cabecalho { background:#13294b; border-color:#29456f; }
+.modo-escuro .feedbacks-cabecalho h1,
+.modo-escuro .feedbacks-voltar { color:#fff; }
+.modo-escuro .feedbacks-voltar:hover { background:#1d3b6d; }
 .modo-escuro .feedbacks-introducao p { color:#c3d0e3; }
 .modo-escuro .feedbacks-card { border-color:#365985; background:#13294b; }
 .modo-escuro .feedbacks-identidade strong,
