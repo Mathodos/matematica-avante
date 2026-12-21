@@ -39,16 +39,12 @@
 
         categorias.forEach(function(categoria) {
             const perguntas = Array.from(categoria.querySelectorAll("[data-pergunta]"));
-            const tituloCategoria = normalizar(
-                categoria.querySelector(".ajuda-categoria-titulo h3")?.textContent || ""
-            );
-
             perguntas.forEach(function(pergunta) {
                 const tituloPergunta = normalizar(
                     pergunta.querySelector("summary")?.textContent || ""
                 );
                 const textoResposta = pergunta.querySelector(":scope > p")?.textContent || "";
-                const conteudoPesquisavel = tituloCategoria + " " + tituloPergunta + " " + normalizar(textoResposta);
+                const conteudoPesquisavel = tituloPergunta;
                 const palavrasDoConteudo = conteudoPesquisavel.match(/[\p{L}\p{N}]+/gu) || [];
                 // Cada termo precisa corresponder ao início de uma palavra diferente.
                 const palavrasDisponiveis = palavrasDoConteudo.slice();
