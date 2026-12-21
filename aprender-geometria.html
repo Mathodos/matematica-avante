@@ -458,6 +458,11 @@
         });
     });
 
+    if (botoesTopicos.length > 0) {
+        selecionarConteudo(botoesTopicos[0].dataset.topico);
+    }
+
+
     async function carregarEstadoGeometria() {
         try {
             if (!supabaseClient) {
