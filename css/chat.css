@@ -12,8 +12,8 @@
     align-items: center;
     gap: 14px;
     padding: 16px 22px;
-    background: #ffffff;
-    border-bottom: 1px solid #e5eaf3;
+    background: #1E3A8A;
+    border-bottom: 0;
     position: sticky;
     top: 0;
     z-index: 20;
@@ -22,7 +22,7 @@
 .cabecalho-chat h1 {
     flex: 1;
     margin: 0;
-    color: #1E3A8A;
+    color: #ffffff;
     font-size: 23px;
 }
 
@@ -36,8 +36,8 @@
     justify-content: center;
     border: 0;
     border-radius: 50%;
-    background: transparent;
-    color: #1E3A8A;
+    background: #0b1d3a;
+    color: #ffffff;
     text-decoration: none;
     cursor: pointer;
     transition: background 0.2s, transform 0.2s;
@@ -45,7 +45,7 @@
 
 .chat-voltar:hover,
 .cabecalho-chat .icon-button:hover {
-    background: #e8efff;
+    background: #294ec5;
 }
 
 .chat-voltar svg,
@@ -459,8 +459,8 @@
 }
 
 .modo-escuro .cabecalho-chat {
-    background: #13294b;
-    border-color: #29456f;
+    background: #1E3A8A;
+    border-color: transparent;
 }
 
 .modo-escuro .cabecalho-chat h1,
@@ -471,11 +471,11 @@
 
 .modo-escuro .chat-voltar:hover,
 .modo-escuro .cabecalho-chat .icon-button:hover {
-    background: #1d3b6d;
+    background: #294ec5;
 }
 
 .modo-escuro .chat-badge {
-    border-color: #13294b;
+    border-color: #1E3A8A;
 }
 
 .modo-escuro .campo-pesquisa-chat,
