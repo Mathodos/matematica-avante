@@ -417,6 +417,41 @@
         return item;
     }
 
+    function criarAtalhoFeedbacksDev(ultimoFeedback, quantidade) {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "chat-conversa-item chat-feedback-conversa";
+        item.addEventListener("click", () => {
+            window.location.href = "feedbacks-dev.html";
+        });
+
+        const avatar = document.createElement("div");
+        avatar.className = "chat-avatar chat-feedback-avatar";
+        const icone = document.createElement("i");
+        icone.setAttribute("data-lucide", "inbox");
+        avatar.appendChild(icone);
+
+        const dados = document.createElement("span");
+        dados.className = "chat-conversa-dados";
+        const nome = document.createElement("strong");
+        nome.textContent = "Feedbacks recebidos";
+        const identificacao = document.createElement("small");
+        identificacao.textContent = "Caixa privada da equipe DEV";
+        const previa = document.createElement("small");
+        previa.className = "chat-conversa-previa";
+        previa.textContent = ultimoFeedback
+            ? "@" + ultimoFeedback.sender_username + ": " + ultimoFeedback.subject
+            : "Nenhum feedback recebido ainda";
+        dados.append(nome, identificacao, previa);
+
+        const indicador = document.createElement("span");
+        indicador.className = "chat-feedback-contagem";
+        indicador.textContent = String(quantidade || 0);
+        indicador.setAttribute("aria-label", quantidade + " feedbacks recebidos");
+        item.append(avatar, dados, indicador);
+        return item;
+    }
+
     function criarIndicadorConversa(contatoId, naoLida, contatoBloqueado) {
         const indicadores = document.createElement("span");
         indicadores.className = "chat-conversa-indicadores";
@@ -639,11 +674,25 @@
                 })
                 .filter(Boolean);
 
+            let atalhoFeedbacksDev = null;
+            if (tipoUsuarioAtual === "dev") {
+                const { data: feedbacksRecentes, count, error: erroFeedbacks } = await supabaseClient
+                    .from("platform_feedback")
+                    .select("sender_username, subject, created_at", { count: "exact" })
+                    .order("created_at", { ascending: false })
+                    .limit(1);
+                if (erroFeedbacks) {
+                    console.error("Não foi possível consultar os feedbacks da equipe:", erroFeedbacks);
+                } else {
+                    atalhoFeedbacksDev = criarAtalhoFeedbacksDev(feedbacksRecentes?.[0] || null, count || 0);
+                }
+            }
+
             itensPorConversa.clear();
 
             if (estadoCarregandoConversas) estadoCarregandoConversas.hidden = true;
 
-            if (!contatosComMensagem.length) {
+            if (!contatosComMensagem.length && !atalhoFeedbacksDev) {
                 listaConversas.replaceChildren();
                 listaConversas.hidden = true;
                 estadoVazioConversas.hidden = false;
@@ -666,6 +715,7 @@
                 return elemento;
             });
 
+            if (atalhoFeedbacksDev) elementos.unshift(atalhoFeedbacksDev);
             listaConversas.replaceChildren(...elementos);
             listaConversas.hidden = false;
             estadoVazioConversas.hidden = true;
