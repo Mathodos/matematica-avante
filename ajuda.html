@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="verificando-sessao">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1E3A8A">
+    <title>Ajuda e suporte - Matemática Avante</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ajuda.css?v=20261221-central-ajuda-1">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://unpkg.com/lucide@1.88.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+</head>
+<body class="pagina-ajuda">
+    <header class="ajuda-cabecalho">
+        <a href="configuracoes.html" class="ajuda-voltar" aria-label="Voltar às configurações"><i data-lucide="arrow-left"></i></a>
+        <h1>Ajuda e suporte</h1>
+        <button id="botaoMenu" type="button" class="icon-button" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
+    </header>
+
+    <main class="ajuda-container">
+        <section class="ajuda-hero">
+            <span class="ajuda-etiqueta"><i data-lucide="life-buoy"></i> Central de ajuda</span>
+            <h2>Como podemos ajudar?</h2>
+            <p>Pesquise uma dúvida ou explore os assuntos para encontrar orientações sobre o Matemática Avante.</p>
+            <label class="ajuda-busca">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input id="campoBuscaAjuda" type="search" placeholder="Pesquisar uma dúvida..." autocomplete="off" aria-label="Pesquisar uma dúvida">
+                <button id="limparBuscaAjuda" type="button" aria-label="Limpar pesquisa" hidden><i data-lucide="x"></i></button>
+            </label>
+            <p id="resultadoBuscaAjuda" class="ajuda-resultado" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="ajuda-populares" aria-labelledby="titulo-populares">
+            <div class="ajuda-titulo-secao">
+                <span>DIRETO AO PONTO</span>
+                <h2 id="titulo-populares">Dúvidas populares</h2>
+            </div>
+            <div class="ajuda-populares-grade">
+                <button type="button" data-abrir-pergunta="faq-recuperar-senha"><i data-lucide="key-round"></i><span>Como recuperar minha senha?</span><i data-lucide="arrow-up-right"></i></button>
+                <button type="button" data-abrir-pergunta="faq-progresso"><i data-lucide="chart-no-axes-column-increasing"></i><span>Onde vejo meu progresso?</span><i data-lucide="arrow-up-right"></i></button>
+                <button type="button" data-abrir-pergunta="faq-amizade"><i data-lucide="users"></i><span>Como adicionar amigos?</span><i data-lucide="arrow-up-right"></i></button>
+            </div>
+        </section>
+
+        <section class="ajuda-categorias" aria-labelledby="titulo-categorias">
+            <div class="ajuda-titulo-secao">
+                <span>EXPLORE OS ASSUNTOS</span>
+                <h2 id="titulo-categorias">Categorias de ajuda</h2>
+            </div>
+
+            <article class="ajuda-categoria" data-categoria>
+                <div class="ajuda-categoria-titulo"><span class="ajuda-categoria-icone"><i data-lucide="user-round"></i></span><div><h3>Conta e perfil</h3><p>Acesso, senha, dados e cadastro.</p></div></div>
+                <div class="ajuda-perguntas">
+                    <details id="faq-recuperar-senha" data-pergunta><summary>Como recuperar minha senha?</summary><p>Na tela de login, use a opção de recuperação de senha e informe o e-mail vinculado à sua conta. Siga as instruções recebidas para cadastrar uma nova senha. Se o e-mail não chegar, confira também a caixa de spam.</p></details>
+                    <details data-pergunta><summary>Como alterar meu nome ou nome de usuário?</summary><p>Abra seu perfil e acesse a opção de editar perfil. Nela, você pode atualizar os dados disponíveis. A alteração do nome de usuário tem um intervalo mínimo de sete dias entre mudanças.</p></details>
+                    <details data-pergunta><summary>Como editar minha foto e minha biografia?</summary><p>Acesse seu perfil e escolha a opção de edição. Você poderá atualizar a foto, a biografia e os demais campos disponibilizados para sua conta.</p></details>
+                    <details data-pergunta><summary>Como solicitar cadastro como professor?</summary><p>Na página Professores, procure a opção de cadastro e envie sua solicitação. Ela será encaminhada para análise da equipe responsável. A aprovação é necessária para a conta passar a ter o tipo professor.</p></details>
+                </div>
+            </article>
+
+            <article class="ajuda-categoria" data-categoria>
+                <div class="ajuda-categoria-titulo"><span class="ajuda-categoria-icone"><i data-lucide="book-open"></i></span><div><h3>Estudos e atividades</h3><p>Matérias, exercícios, níveis e progresso.</p></div></div>
+                <div class="ajuda-perguntas">
+                    <details id="faq-progresso" data-pergunta><summary>Onde vejo meu progresso?</summary><p>Abra seu perfil para consultar informações como XP, nível, atividades concluídas e sequência de estudos. O progresso das fases também é apresentado nas áreas de atividades.</p></details>
+                    <details data-pergunta><summary>Como funcionam os níveis e as fases?</summary><p>Os níveis são organizados em fases com questões. Ao concluir uma fase, seu progresso é registrado. Os níveis seguintes podem exigir que você alcance determinado nível de perfil ou conclua as fases do nível anterior.</p></details>
+                    <details data-pergunta><summary>Por que um nível aparece bloqueado?</summary><p>Alguns níveis possuem requisitos de acesso. Consulte a mensagem exibida na plataforma: ela informa o nível necessário ou se é preciso concluir as fases anteriores.</p></details>
+                    <details data-pergunta><summary>Ganhei XP, mas ele não apareceu. O que faço?</summary><p>Confira sua conexão e atualize a página do perfil. Se o valor continuar incorreto, relate o problema em Configurações, informando a atividade e o que aconteceu. Não envie sua senha.</p></details>
+                </div>
+            </article>
+
+            <article class="ajuda-categoria" data-categoria>
+                <div class="ajuda-categoria-titulo"><span class="ajuda-categoria-icone"><i data-lucide="messages-square"></i></span><div><h3>Amigos e mensagens</h3><p>Solicitações, amizades e conversas.</p></div></div>
+                <div class="ajuda-perguntas">
+                    <details id="faq-amizade" data-pergunta><summary>Como adicionar amigos?</summary><p>Encontre o perfil da pessoa e utilize a opção de adicionar amizade. A outra pessoa precisa aceitar a solicitação para que a amizade seja estabelecida.</p></details>
+                    <details data-pergunta><summary>Onde encontro solicitações de amizade?</summary><p>As solicitações recebidas ficam disponíveis na área de notificações. Por lá, você pode aceitar ou recusar cada pedido.</p></details>
+                    <details data-pergunta><summary>Quem pode me enviar mensagens?</summary><p>Em geral, as conversas entre usuários dependem de uma amizade aceita. Algumas contas e situações específicas podem ter permissões diferentes, conforme as regras da plataforma.</p></details>
+                    <details data-pergunta><summary>Posso bloquear alguém?</summary><p>Sim. As opções de bloqueio ficam disponíveis nas áreas de interação compatíveis. Para consultar ou desbloquear contas, acesse Configurações e abra “Usuários bloqueados”.</p></details>
+                </div>
+            </article>
+
+            <article class="ajuda-categoria" data-categoria>
+                <div class="ajuda-categoria-titulo"><span class="ajuda-categoria-icone"><i data-lucide="gem"></i></span><div><h3>Premium e planos</h3><p>Assinatura, benefícios e acesso.</p></div></div>
+                <div class="ajuda-perguntas">
+                    <details data-pergunta><summary>O Matemática Avante é gratuito?</summary><p>A plataforma oferece recursos gratuitos e também possui um plano Premium com benefícios e conteúdos adicionais. Consulte a página Planos e Assinaturas para ver as condições atuais.</p></details>
+                    <details data-pergunta><summary>O que está incluído no Premium?</summary><p>Os benefícios podem incluir acesso a níveis avançados, desafios, simulados, materiais de estudo e opções extras de personalização. A lista atualizada está disponível na página Planos e Assinaturas.</p></details>
+                    <details data-pergunta><summary>Como consultar os planos?</summary><p>Acesse “Planos e Assinaturas” pelo menu da plataforma ou pelas Configurações, quando disponível. Nessa página você encontra os planos e as informações de acesso.</p></details>
+                </div>
+            </article>
+
+            <article class="ajuda-categoria" data-categoria>
+                <div class="ajuda-categoria-titulo"><span class="ajuda-categoria-icone"><i data-lucide="sliders-horizontal"></i></span><div><h3>Configurações</h3><p>Preferências, notificações e privacidade.</p></div></div>
+                <div class="ajuda-perguntas">
+                    <details data-pergunta><summary>Como mudar o tema da plataforma?</summary><p>Abra Configurações e, na seção Aparência, escolha entre tema claro, escuro ou padrão do dispositivo.</p></details>
+                    <details data-pergunta><summary>Como ajustar o tamanho do texto?</summary><p>Em Configurações, na seção Aparência, selecione uma das opções de tamanho de texto. A preferência é aplicada à interface.</p></details>
+                    <details data-pergunta><summary>Como controlar quem pode me enviar solicitações?</summary><p>Em Configurações, abra “Privacidade e amizades” e ajuste as permissões para alunos, professores e contas DEV.</p></details>
+                    <details data-pergunta><summary>O que acontece ao limpar o cache?</summary><p>A opção remove arquivos temporários armazenados no navegador. Ela não apaga sua conta nem seu progresso.</p></details>
+                </div>
+            </article>
+            <p id="ajudaSemResultados" class="ajuda-sem-resultados" hidden>Nenhuma dúvida encontrada. Tente outras palavras ou entre em contato com a equipe.</p>
+        </section>
+
+        <section class="ajuda-contato">
+            <span class="ajuda-contato-icone"><i data-lucide="life-buoy"></i></span>
+            <div><h2>Não encontrou o que precisava?</h2><p>Conte sua dúvida à equipe ou informe um problema encontrado na plataforma.</p></div>
+            <div class="ajuda-contato-acoes">
+                <a href="configuracoes.html#titulo-ajuda" class="ajuda-botao ajuda-botao-principal"><i data-lucide="message-square-plus"></i> Enviar feedback</a>
+                <a href="configuracoes.html#titulo-ajuda" class="ajuda-botao"><i data-lucide="bug"></i> Relatar problema</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="fundoMenu"></div>
+    <aside id="menuLateral" aria-label="Menu principal">
+        <h2>Menu</h2>
+        <a href="inicio.html" class="menu-item"><i data-lucide="house"></i><span>Voltar ao início</span></a>
+        <a href="perfil.html" class="menu-item"><i data-lucide="user-round"></i><span>Perfil</span></a>
+        <a href="chat.html" class="menu-item"><i data-lucide="messages-square"></i><span>Chat</span></a>
+        <a href="materias.html" class="menu-item"><i data-lucide="book-open"></i><span>Matérias</span></a>
+        <a href="atividades.html" class="menu-item"><i data-lucide="clipboard-list"></i><span>Atividades</span></a>
+        <a href="professores.html" class="menu-item"><i data-lucide="graduation-cap"></i><span>Professores</span></a>
+        <a href="planos.html" class="menu-item"><i data-lucide="credit-card"></i><span>Planos e Assinaturas</span></a>
+        <a href="sobre.html" class="menu-item"><i data-lucide="info"></i><span>Sobre</span></a>
+    </aside>
+
+    <script src="js/script.js?v=20261221-central-ajuda-1"></script>
+    <script src="js/ajuda.js?v=20261221-central-ajuda-1"></script>
+    <script>if (window.lucide) lucide.createIcons();</script>
+</body>
+</html>
