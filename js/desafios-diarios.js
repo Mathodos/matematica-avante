@@ -135,6 +135,12 @@ function renderizarDesafiosDiarios() {
                 );
             }
 
+            if (questao.completed === true &&
+                questao.is_correct !== true &&
+                questao.correct_option_id === alternativa.id) {
+                botao.classList.add("resposta-correta");
+            }
+
             botao.addEventListener("click", function() {
                 responderDesafioDiario(questao, alternativa, botao);
             });
@@ -145,12 +151,26 @@ function renderizarDesafiosDiarios() {
         card.appendChild(alternativas);
 
         if (questao.completed === true) {
-            const feedback = criarElementoDesafio("div", "feedback-desafio correto");
-            feedback.appendChild(criarElementoDesafio("strong", "", "Resposta correta! +20 XP"));
+            const acertou = questao.is_correct === true;
+            const feedback = criarElementoDesafio(
+                "div",
+                acertou ? "feedback-desafio correto" : "feedback-desafio incorreto"
+            );
+            feedback.appendChild(criarElementoDesafio(
+                "strong",
+                "",
+                acertou
+                    ? "Resposta correta! +20 XP"
+                    : "Duas tentativas utilizadas. Questão encerrada."
+            ));
             feedback.appendChild(criarElementoDesafio(
                 "span",
                 "",
-                questao.feedback || "Desafio concluído."
+                questao.feedback || (
+                    acertou
+                        ? "Desafio concluído."
+                        : "Você não acertou desta vez. A resposta correta está destacada."
+                )
             ));
             card.appendChild(feedback);
         } else if (Number(questao.attempt_count) > 0) {
@@ -163,7 +183,7 @@ function renderizarDesafiosDiarios() {
             feedback.appendChild(criarElementoDesafio(
                 "span",
                 "",
-                "Tentativas realizadas: " + questao.attempt_count
+                "Tentativa " + questao.attempt_count + " de 2. Você ainda tem mais uma chance."
             ));
             card.appendChild(feedback);
         }
@@ -247,8 +267,10 @@ async function responderDesafioDiario(questao, alternativa, botao) {
             } else {
                 mensagemDesafios.textContent = "Resposta correta! Você recebeu 20 XP.";
             }
+        } else if (resultado.data?.attempts_exhausted === true) {
+            mensagemDesafios.textContent = "Você errou as duas tentativas. Esta questão foi encerrada.";
         } else {
-            mensagemDesafios.textContent = "Resposta incorreta. Tente outra alternativa.";
+            mensagemDesafios.textContent = "Resposta incorreta. Você ainda tem mais uma tentativa.";
         }
     } catch (erro) {
         console.error("Erro ao responder desafio diário:", erro);
