@@ -37,6 +37,14 @@
                 <h2 id="titulo-categorias">Categorias de ajuda</h2>
             </div>
 
+            <section id="cardResultadosAjuda" class="ajuda-card-resultados" aria-labelledby="tituloResultadosAjuda" hidden>
+                <div class="ajuda-card-resultados-cabecalho">
+                    <h2 id="tituloResultadosAjuda">Resultados da pesquisa</h2>
+                    <span id="contadorResultadosAjuda"></span>
+                </div>
+                <div id="listaResultadosAjuda" class="ajuda-lista-resultados"></div>
+            </section>
+
             <article class="ajuda-categoria" data-categoria>
                 <div class="ajuda-categoria-titulo"><span class="ajuda-categoria-icone"><i data-lucide="user-round"></i></span><div><h3>Conta e perfil</h3><p>Acesso, senha, dados e cadastro.</p></div></div>
                 <div class="ajuda-perguntas">
@@ -169,7 +177,7 @@
     </aside>
 
     <script src="js/script.js?v=20261221-central-ajuda-1"></script>
-    <script src="js/ajuda.js?v=20261221-busca-titulos-2"></script>
+    <script src="js/ajuda.js?v=20261221-card-resultados-3"></script>
     <script>if (window.lucide) lucide.createIcons();</script>
 </body>
 </html>
