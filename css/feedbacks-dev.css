@@ -39,3 +39,58 @@
     .feedbacks-cabecalho h1 { font-size:16px; }
     .feedbacks-card { padding:14px; }
 }
+
+
+/* Cartões compactos e expansíveis da caixa de feedbacks DEV. */
+.feedbacks-card {
+    padding: 0;
+    overflow: hidden;
+}
+.feedbacks-card-toggle {
+    display: block;
+    width: 100%;
+    padding: 16px 17px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.feedbacks-card-toggle:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: -3px;
+}
+.feedbacks-card-lado-direito {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+.feedbacks-card-seta {
+    width: 18px;
+    height: 18px;
+    color: #8993a3;
+    transition: transform .2s ease;
+}
+.feedbacks-card-toggle[aria-expanded="true"] .feedbacks-card-seta {
+    transform: rotate(180deg);
+}
+.feedbacks-card-detalhes {
+    padding: 0 17px 17px;
+}
+.feedbacks-card-detalhes[hidden] {
+    display: none !important;
+}
+.feedbacks-card-detalhes h3 {
+    margin-top: 0;
+}
+@media(max-width:520px) {
+    .feedbacks-card-toggle { padding: 14px; }
+    .feedbacks-card-detalhes { padding: 0 14px 14px; }
+    .feedbacks-card-cabecalho { align-items: center; gap: 8px; }
+    .feedbacks-card-lado-direito { gap: 6px; }
+}
+.modo-escuro .feedbacks-card-seta {
+    color: #aab5c4;
+}
