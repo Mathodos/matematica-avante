@@ -39,6 +39,7 @@
 .ajuda-perguntas details[open] summary::after { transform:translateY(-25%) rotate(225deg); }
 .ajuda-perguntas details > p { margin:0; padding:0 25px 15px 1px; color:#64748b; font-size:12px; line-height:1.7; }
 .ajuda-sem-resultados { padding:22px; border:1px dashed #b9c8df; border-radius:12px; color:#64748b; font-size:13px; text-align:center; }
+.ajuda-contato[hidden] { display:none; }
 .ajuda-contato { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px 15px; margin-top:28px; padding:20px; border:1px solid #cbd8eb; border-radius:15px; background:#eaf1ff; }
 .ajuda-contato-icone { width:44px; height:44px; display:grid; place-items:center; border-radius:12px; background:#d7e5ff; color:#1e3a8a; }
 .ajuda-contato-icone svg { width:22px; height:22px; }
