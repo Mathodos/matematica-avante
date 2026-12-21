@@ -56,7 +56,10 @@
   botoes.forEach(function(item){const ativo=item===botao;item.classList.toggle("ativo",ativo);item.setAttribute("aria-pressed",String(ativo));});
   paineis.forEach(function(painel){painel.hidden=painel.dataset.conteudo!==id;});
  });});
- if(window.lucide)lucide.createIcons();
+ if (botoes.length > 0) {
+            botoes[0].click();
+        }
+        if(window.lucide)lucide.createIcons();
 })();
 </script>
 </body></html>
