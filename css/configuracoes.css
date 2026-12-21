@@ -594,3 +594,9 @@
 .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button:nth-child(3) span { font-size: 17px; }
 .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button:nth-child(4) span { font-size: 20px; }
 .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button:nth-child(5) span { font-size: 23px; }
+
+
+/* Mantém os cinco controles e suas letras fora da escala global do body. */
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos {
+    zoom: calc(1 / var(--escala-texto, 1));
+}
