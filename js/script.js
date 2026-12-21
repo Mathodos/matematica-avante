@@ -866,6 +866,7 @@ const paginasProtegidas = new Set([
     "nivel4.html",
     "nivel5.html",
     "painel-dev.html",
+    "feedbacks-dev.html",
     "metas-estudo.html",
     "simulados.html",
     
