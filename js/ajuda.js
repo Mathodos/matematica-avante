@@ -22,7 +22,7 @@
 
     function pesquisar() {
         const termo = normalizar(campo.value);
-        const palavras = termo.match(/[\\p{L}\\p{N}]+/gu) || [];
+        const palavras = termo.match(/[\p{L}\p{N}]+/gu) || [];
         const emModoBusca = campo.value.trim().length > 0;
         const encontrados = [];
 
