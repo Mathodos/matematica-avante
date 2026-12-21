@@ -1,6 +1,7 @@
 (function () {
     const parametros = new URLSearchParams(window.location.search);
     const username = (parametros.get("usuario") || "").trim().replace(/^@/, "").toLowerCase();
+    const mensagemInicial = (parametros.get("mensagem") || "").trim().slice(0, 4000);
     const contatoIdParam = (parametros.get("contato") || "").trim();
     const contatoPorId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(contatoIdParam);
     const avatarContato = document.getElementById("avatarContato");
@@ -2221,7 +2222,12 @@
         return;
     }
 
-    iniciarConversa().catch(function (erro) {
+    iniciarConversa().then(function () {
+        if (mensagemInicial && !somenteLeitura && !campo.disabled) {
+            campo.value = mensagemInicial;
+            ajustarAlturaCampoMensagem();
+        }
+    }).catch(function (erro) {
         console.error("Erro ao abrir conversa:", erro);
         mostrarEstado(erro.message || "Não foi possível abrir esta conversa.", true);
     });
