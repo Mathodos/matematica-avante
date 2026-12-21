@@ -7,7 +7,7 @@
     <title>Configurações - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="css/configuracoes.css?v=20261221-ajuda-feedback-2">
+    <link rel="stylesheet" href="css/configuracoes.css?v=20261221-relato-bug-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -146,11 +146,34 @@
                 <p id="statusFeedback" class="config-status-feedback" role="status" aria-live="polite" hidden></p>
             </form>
 
-                <button type="button" class="config-ajuda-acao config-ajuda-indisponivel" disabled aria-disabled="true">
+                <button id="botaoAbrirRelatoBug" type="button" class="config-ajuda-acao" aria-expanded="false" aria-controls="formularioRelatoBug">
                     <span class="config-ajuda-icone"><i data-lucide="bug"></i></span>
                     <span class="config-ajuda-texto"><strong>Relatar problema ou bug</strong><small>Informe erros encontrados na plataforma.</small></span>
-                    <span class="config-ajuda-em-breve">Em breve</span>
+                    <i class="config-ajuda-seta" data-lucide="chevron-right"></i>
                 </button>
+                <form id="formularioRelatoBug" class="config-form-feedback" hidden>
+                    <div class="config-feedback-intro">
+                        <strong>Conte o que aconteceu</strong>
+                        <span>O relato será enviado de forma privada para a equipe DEV. Não inclua senhas ou dados pessoais.</span>
+                    </div>
+                    <label for="areaRelatoBug">Onde aconteceu?</label>
+                    <select id="areaRelatoBug" required>
+                        <option value="Início">Início</option>
+                        <option value="Matérias">Matérias</option>
+                        <option value="Atividades">Atividades</option>
+                        <option value="Chat">Chat</option>
+                        <option value="Perfil">Perfil</option>
+                        <option value="Configurações">Configurações</option>
+                        <option value="Outra área">Outra área</option>
+                    </select>
+                    <label for="assuntoRelatoBug">Assunto</label>
+                    <input id="assuntoRelatoBug" type="text" minlength="3" maxlength="100" placeholder="Resuma o problema" required>
+                    <label for="descricaoRelatoBug">O que aconteceu?</label>
+                    <textarea id="descricaoRelatoBug" rows="5" minlength="10" maxlength="1900" placeholder="Descreva o erro, o que você esperava que acontecesse e, se possível, como reproduzir o problema..." required></textarea>
+                    <div class="config-feedback-contagem"><span>Entre 10 e 1.900 caracteres.</span><span id="contagemDescricaoRelatoBug">0/1900</span></div>
+                    <button id="botaoEnviarRelatoBug" type="submit" class="config-feedback-enviar">Enviar relato</button>
+                    <p id="statusRelatoBug" class="config-status-feedback" role="status" aria-live="polite" hidden></p>
+                </form>
                 <button type="button" class="config-ajuda-acao config-ajuda-indisponivel" disabled aria-disabled="true">
                     <span class="config-ajuda-icone"><i data-lucide="circle-help"></i></span>
                     <span class="config-ajuda-texto"><strong>Obter ajuda</strong><small>Consulte orientações e peça suporte.</small></span>
@@ -228,6 +251,6 @@
 
     <script src="js/script.js?v=20261209-menu-conquistas-1"></script>
     <script src="js/notificacoes-push.js?v=20261205-sw-ready1"></script>
-    <script src="js/configuracoes.js?v=20261221-ajuda-feedback-1"></script>
+    <script src="js/configuracoes.js?v=20261221-relato-bug-1"></script>
 </body>
 </html>
