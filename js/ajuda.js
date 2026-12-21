@@ -4,25 +4,36 @@
     const resultado = document.getElementById("resultadoBuscaAjuda");
     const semResultados = document.getElementById("ajudaSemResultados");
     const categorias = Array.from(document.querySelectorAll("[data-categoria]"));
+    const populares = document.querySelector(".ajuda-populares");
+    const contato = document.querySelector(".ajuda-contato");
+    const tituloCategorias = document.querySelector(".ajuda-categorias > .ajuda-titulo-secao");
 
     function normalizar(texto) {
         return String(texto || "")
             .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[\\u0300-\\u036f]/g, "")
             .toLocaleLowerCase("pt-BR")
             .trim();
     }
 
     function pesquisar() {
         const termo = normalizar(campo.value);
+        const palavras = termo.split(/\\s+/).filter(Boolean);
+        const emModoBusca = palavras.length > 0;
         let perguntasVisiveis = 0;
 
         categorias.forEach(function(categoria) {
             const perguntas = Array.from(categoria.querySelectorAll("[data-pergunta]"));
+            const textoCategoria = normalizar(
+                categoria.querySelector(".ajuda-categoria-titulo")?.textContent || ""
+            );
             let visiveisNaCategoria = 0;
 
             perguntas.forEach(function(pergunta) {
-                const corresponde = !termo || normalizar(pergunta.textContent).includes(termo);
+                const conteudo = normalizar(textoCategoria + " " + pergunta.textContent);
+                const corresponde = !emModoBusca || palavras.every(function(palavra) {
+                    return conteudo.includes(palavra);
+                });
                 pergunta.hidden = !corresponde;
                 if (corresponde) {
                     visiveisNaCategoria++;
@@ -35,11 +46,18 @@
             categoria.hidden = visiveisNaCategoria === 0;
         });
 
+        if (populares) populares.hidden = emModoBusca;
+        if (contato) contato.hidden = emModoBusca;
+        if (tituloCategorias) tituloCategorias.hidden = emModoBusca;
         limpar.hidden = !campo.value;
-        semResultados.hidden = perguntasVisiveis !== 0;
-        resultado.textContent = termo
+        semResultados.hidden = !emModoBusca || perguntasVisiveis > 0;
+        resultado.textContent = emModoBusca && perguntasVisiveis > 0
             ? perguntasVisiveis + (perguntasVisiveis === 1 ? " dúvida encontrada." : " dúvidas encontradas.")
             : "";
+
+        if (emModoBusca && perguntasVisiveis === 0 && window.lucide) {
+            window.lucide.createIcons();
+        }
     }
 
     campo.addEventListener("input", pesquisar);
