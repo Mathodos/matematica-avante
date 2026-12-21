@@ -22,7 +22,7 @@
 
     function pesquisar() {
         const termo = normalizar(campo.value);
-        const palavras = termo.split(/\\s+/).filter(Boolean);
+        const palavras = termo.split(/\s+/).filter(Boolean);
         const emModoBusca = palavras.length > 0;
         const encontrados = [];
 
@@ -37,8 +37,11 @@
                     pergunta.querySelector("summary")?.textContent || ""
                 );
                 const conteudoPesquisavel = tituloCategoria + " " + tituloPergunta;
+                const palavrasDoConteudo = conteudoPesquisavel.split(/[^a-z0-9]+/).filter(Boolean);
                 const corresponde = !emModoBusca || palavras.every(function(palavra) {
-                    return conteudoPesquisavel.includes(palavra);
+                    return palavrasDoConteudo.some(function(palavraDoConteudo) {
+                        return palavraDoConteudo.startsWith(palavra);
+                    });
                 });
 
                 pergunta.hidden = emModoBusca;
