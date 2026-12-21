@@ -600,3 +600,89 @@
 .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos {
     zoom: calc(1 / var(--escala-texto, 1));
 }
+
+
+/* Central de ajuda e envio privado de feedback. */
+.config-ajuda-acoes { display:flex; flex-direction:column; }
+.config-ajuda-acao {
+    width:100%;
+    min-height:68px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 2px;
+    border:0;
+    border-bottom:1px solid #edf1f6;
+    background:transparent;
+    color:#26364d;
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+}
+.config-ajuda-acao:last-child { border-bottom:0; }
+.config-ajuda-icone {
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:#edf3ff;
+    color:#1e3a8a;
+}
+.config-ajuda-icone svg { width:20px; height:20px; }
+.config-ajuda-texto { min-width:0; display:flex; flex:1; flex-direction:column; gap:4px; }
+.config-ajuda-texto strong { color:#1c2940; font-size:14px; }
+.config-ajuda-texto small { color:#68758a; font-size:12px; line-height:1.45; }
+.config-ajuda-seta { width:18px; height:18px; color:#718096; flex:0 0 auto; transition:transform .2s ease; }
+.config-ajuda-acao[aria-expanded="true"] .config-ajuda-seta { transform:rotate(90deg); }
+.config-ajuda-indisponivel { cursor:not-allowed; opacity:.65; }
+.config-ajuda-em-breve { flex:0 0 auto; padding:5px 8px; border-radius:7px; background:#f1f5f9; color:#64748b; font-size:10px; font-weight:800; }
+.config-form-feedback { display:flex; flex-direction:column; gap:8px; margin-top:12px; padding:16px; border:1px solid #dce5f2; border-radius:12px; background:#f8faff; }
+.config-form-feedback[hidden] { display:none; }
+.config-feedback-intro { display:flex; flex-direction:column; gap:4px; margin-bottom:5px; }
+.config-feedback-intro strong { color:#1e3a8a; font-size:14px; }
+.config-feedback-intro span { color:#68758a; font-size:12px; line-height:1.5; }
+.config-form-feedback label { margin-top:7px; color:#26364d; font-size:12px; font-weight:800; }
+.config-form-feedback input,
+.config-form-feedback select,
+.config-form-feedback textarea {
+    width:100%;
+    box-sizing:border-box;
+    min-height:42px;
+    padding:10px 11px;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    background:#fff;
+    color:#1e293b;
+    font:inherit;
+    font-size:13px;
+}
+.config-form-feedback textarea { min-height:112px; resize:vertical; }
+.config-form-feedback input:focus,
+.config-form-feedback select:focus,
+.config-form-feedback textarea:focus { outline:2px solid #93c5fd; outline-offset:1px; border-color:#4169e1; }
+.config-feedback-contagem { display:flex; justify-content:space-between; gap:8px; color:#748094; font-size:10px; }
+.config-feedback-enviar { min-height:42px; margin-top:8px; padding:10px 14px; border:0; border-radius:9px; background:#1e3a8a; color:#fff; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+.config-feedback-enviar:disabled { opacity:.6; cursor:wait; }
+.config-status-feedback { margin:5px 0 0; color:#166534; font-size:12px; line-height:1.5; }
+.config-status-feedback.erro { color:#b42318; }
+.modo-escuro .config-ajuda-acao { border-color:#29466d; color:#e2e8f0; }
+.modo-escuro .config-ajuda-texto strong { color:#f8fafc; }
+.modo-escuro .config-ajuda-texto small { color:#c3d0e3; }
+.modo-escuro .config-ajuda-icone { background:#1b3b68; color:#bfdbfe; }
+.modo-escuro .config-ajuda-em-breve { background:#1b3b68; color:#c3d0e3; }
+.modo-escuro .config-form-feedback { border-color:#365985; background:#0f2442; }
+.modo-escuro .config-feedback-intro strong { color:#bfdbfe; }
+.modo-escuro .config-feedback-intro span,
+.modo-escuro .config-feedback-contagem { color:#b7c7dd; }
+.modo-escuro .config-form-feedback label { color:#e2e8f0; }
+.modo-escuro .config-form-feedback input,
+.modo-escuro .config-form-feedback select,
+.modo-escuro .config-form-feedback textarea { border-color:#365985; background:#13294b; color:#f8fafc; }
+@media(max-width:600px) {
+    .config-ajuda-acao { gap:10px; }
+    .config-ajuda-icone { width:38px; height:38px; flex-basis:38px; }
+    .config-ajuda-em-breve { font-size:9px; }
+    .config-form-feedback { padding:13px; }
+}
