@@ -605,6 +605,7 @@
 /* Central de ajuda e envio privado de feedback. */
 .config-ajuda-acoes { display:flex; flex-direction:column; }
 .config-ajuda-acao {
+    text-decoration:none;
     width:100%;
     min-height:68px;
     display:flex;
