@@ -299,6 +299,7 @@
     const estadoVazioConversas = document.getElementById("estadoVazioConversas");
     const estadoCarregandoConversas = document.getElementById("estadoCarregandoConversas");
     let canalListaMensagens = null;
+    let inicializandoCanalListaMensagens = false;
     let amigosDaLista = [];
     let usuarioAtualId = null;
     let tipoUsuarioAtual = null;
@@ -496,9 +497,11 @@
     });
 
     async function iniciarAtualizacoesEmTempoReal(usuarioId) {
-        if (canalListaMensagens || !usuarioId) return;
+        if (canalListaMensagens || inicializandoCanalListaMensagens || !usuarioId) return;
 
-        await supabaseClient.realtime.setAuth();
+        inicializandoCanalListaMensagens = true;
+        try {
+            await supabaseClient.realtime.setAuth();
         canalListaMensagens = supabaseClient
             .channel("user:" + usuarioId + ":chat", { config: { private: true } })
             .on("broadcast", {
@@ -621,6 +624,9 @@
                     console.error("Não foi possível atualizar a lista de conversas em tempo real:", status);
                 }
             });
+        } finally {
+            inicializandoCanalListaMensagens = false;
+        }
     }
 
     async function atualizarListaConversas(amigos) {
@@ -651,10 +657,13 @@
             }
             if (!usuarioAtualId) throw new Error("Sessão não encontrada.");
 
-            await iniciarAtualizacoesEmTempoReal(usuarioAtualId);
-
             const { data: conversas, error: erroConversas } = await supabaseClient.rpc("get_chat_conversations");
             if (erroConversas) throw erroConversas;
+
+            // O carregamento das conversas não depende do Realtime estar disponível.
+            iniciarAtualizacoesEmTempoReal(usuarioAtualId).catch(erro => {
+                console.warn("A lista de conversas foi carregada, mas o Realtime não pôde ser iniciado:", erro);
+            });
 
             const contatosComMensagem = (conversas || [])
                 .map(conversa => {
