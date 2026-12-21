@@ -445,11 +445,16 @@
             : "Nenhum feedback recebido ainda";
         dados.append(nome, identificacao, previa);
 
-        const indicador = document.createElement("span");
-        indicador.className = "chat-feedback-contagem";
-        indicador.textContent = String(quantidade || 0);
-        indicador.setAttribute("aria-label", quantidade + " feedbacks recebidos");
-        item.append(avatar, dados, indicador);
+        item.append(avatar, dados);
+
+        if (quantidade > 0) {
+            const indicador = document.createElement("span");
+            indicador.className = "chat-feedback-contagem";
+            indicador.textContent = String(quantidade);
+            indicador.setAttribute("aria-label", quantidade + " feedbacks novos");
+            item.appendChild(indicador);
+        }
+
         return item;
     }
 
