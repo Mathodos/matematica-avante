@@ -7,7 +7,7 @@
     <title>Configurações - Matemática Avante</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="css/configuracoes.css?v=20261220-controles-tamanho-fixos">
+    <link rel="stylesheet" href="css/configuracoes.css?v=20261221-ajuda-feedback-1">
     <script src="https://unpkg.com/lucide@1.88.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -108,6 +108,54 @@
                 <button id="botaoLimparCache" type="button" class="config-botao-secundario"><i data-lucide="trash-2"></i> Limpar cache</button>
             </div>
             <p id="configStatus" class="config-status config-status-cache" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="config-grupo config-ajuda-grupo" aria-labelledby="titulo-ajuda">
+            <div class="config-grupo-titulo">
+                <i data-lucide="life-buoy"></i>
+                <div>
+                    <h2 id="titulo-ajuda">Ajuda e suporte</h2>
+                    <p>Envie sugestões, compartilhe sua opinião ou encontre ajuda.</p>
+                </div>
+            </div>
+
+            <div class="config-ajuda-acoes">
+                <button id="botaoAbrirFeedback" type="button" class="config-ajuda-acao" aria-expanded="false" aria-controls="formularioFeedback">
+                    <span class="config-ajuda-icone"><i data-lucide="message-square-plus"></i></span>
+                    <span class="config-ajuda-texto"><strong>Enviar feedback</strong><small>Envie sugestões, elogios ou críticas.</small></span>
+                    <i class="config-ajuda-seta" data-lucide="chevron-right"></i>
+                </button>
+                <button type="button" class="config-ajuda-acao config-ajuda-indisponivel" disabled aria-disabled="true">
+                    <span class="config-ajuda-icone"><i data-lucide="bug"></i></span>
+                    <span class="config-ajuda-texto"><strong>Relatar problema ou bug</strong><small>Informe erros encontrados na plataforma.</small></span>
+                    <span class="config-ajuda-em-breve">Em breve</span>
+                </button>
+                <button type="button" class="config-ajuda-acao config-ajuda-indisponivel" disabled aria-disabled="true">
+                    <span class="config-ajuda-icone"><i data-lucide="circle-help"></i></span>
+                    <span class="config-ajuda-texto"><strong>Obter ajuda</strong><small>Consulte orientações e peça suporte.</small></span>
+                    <span class="config-ajuda-em-breve">Em breve</span>
+                </button>
+            </div>
+
+            <form id="formularioFeedback" class="config-form-feedback" hidden>
+                <div class="config-feedback-intro">
+                    <strong>Compartilhe sua opinião</strong>
+                    <span>Seu feedback será enviado de forma privada para a equipe DEV.</span>
+                </div>
+                <label for="categoriaFeedback">Categoria</label>
+                <select id="categoriaFeedback" required>
+                    <option value="sugestao">Sugestão</option>
+                    <option value="elogio">Elogio</option>
+                    <option value="critica">Crítica</option>
+                </select>
+                <label for="assuntoFeedback">Assunto</label>
+                <input id="assuntoFeedback" type="text" minlength="3" maxlength="100" placeholder="Resuma seu feedback" required>
+                <label for="descricaoFeedback">Descrição</label>
+                <textarea id="descricaoFeedback" rows="5" minlength="10" maxlength="2000" placeholder="Conte sua ideia ou opinião com detalhes..." required></textarea>
+                <div class="config-feedback-contagem"><span>Entre 10 e 2.000 caracteres.</span><span id="contagemDescricaoFeedback">0/2000</span></div>
+                <button id="botaoEnviarFeedback" type="submit" class="config-feedback-enviar">Enviar feedback</button>
+                <p id="statusFeedback" class="config-status-feedback" role="status" aria-live="polite" hidden></p>
+            </form>
         </section>
 
         <section class="config-grupo" aria-labelledby="titulo-conta">
