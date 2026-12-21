@@ -61,6 +61,134 @@
         });
     });
 
+
+    const botaoAbrirFeedback = document.getElementById("botaoAbrirFeedback");
+    const formularioFeedback = document.getElementById("formularioFeedback");
+    const botaoEnviarFeedback = document.getElementById("botaoEnviarFeedback");
+    const descricaoFeedback = document.getElementById("descricaoFeedback");
+    const contagemDescricaoFeedback = document.getElementById("contagemDescricaoFeedback");
+    const statusFeedback = document.getElementById("statusFeedback");
+
+    function mostrarStatusFeedback(mensagem, erro = false) {
+        if (!statusFeedback) return;
+        statusFeedback.hidden = !mensagem;
+        statusFeedback.textContent = mensagem || "";
+        statusFeedback.classList.toggle("erro", Boolean(erro));
+    }
+
+    if (botaoAbrirFeedback && formularioFeedback) {
+        botaoAbrirFeedback.addEventListener("click", () => {
+            const abrir = formularioFeedback.hidden;
+            formularioFeedback.hidden = !abrir;
+            botaoAbrirFeedback.setAttribute("aria-expanded", String(abrir));
+            if (abrir) document.getElementById("categoriaFeedback")?.focus();
+            else mostrarStatusFeedback("");
+        });
+    }
+
+    if (descricaoFeedback && contagemDescricaoFeedback) {
+        descricaoFeedback.addEventListener("input", () => {
+            contagemDescricaoFeedback.textContent = descricaoFeedback.value.length + "/2000";
+        });
+    }
+
+    if (formularioFeedback) {
+        formularioFeedback.addEventListener("submit", async evento => {
+            evento.preventDefault();
+            if (!window.supabaseClient || !botaoEnviarFeedback) return;
+            const categoria = document.getElementById("categoriaFeedback").value;
+            const assunto = document.getElementById("assuntoFeedback").value.trim();
+            const descricao = descricaoFeedback.value.trim();
+            if (assunto.length < 3 || descricao.length < 10) {
+                mostrarStatusFeedback("Confira o assunto e escreva uma descrição com pelo menos 10 caracteres.", true);
+                return;
+            }
+            botaoEnviarFeedback.disabled = true;
+            botaoEnviarFeedback.textContent = "Enviando...";
+            mostrarStatusFeedback("");
+            try {
+                const { data, error } = await window.supabaseClient.rpc("submit_platform_feedback", {
+                    p_category: categoria, p_subject: assunto, p_description: descricao
+                });
+                if (error) throw error;
+                if (!data) throw new Error("O sistema não confirmou o recebimento do feedback.");
+                formularioFeedback.reset();
+                contagemDescricaoFeedback.textContent = "0/2000";
+                mostrarStatusFeedback("Feedback enviado com sucesso! Agradecemos por contribuir para a evolução do Matemática Avante.");
+            } catch (erro) {
+                console.error("Erro ao enviar feedback:", erro);
+                mostrarStatusFeedback(erro.message || "Não foi possível enviar seu feedback. Tente novamente.", true);
+            } finally {
+                botaoEnviarFeedback.disabled = false;
+                botaoEnviarFeedback.textContent = "Enviar feedback";
+            }
+        });
+    }
+
+    const botaoAbrirRelatoBug = document.getElementById("botaoAbrirRelatoBug");
+    const formularioRelatoBug = document.getElementById("formularioRelatoBug");
+    const botaoEnviarRelatoBug = document.getElementById("botaoEnviarRelatoBug");
+    const descricaoRelatoBug = document.getElementById("descricaoRelatoBug");
+    const contagemDescricaoRelatoBug = document.getElementById("contagemDescricaoRelatoBug");
+    const statusRelatoBug = document.getElementById("statusRelatoBug");
+
+    function mostrarStatusRelatoBug(mensagem, erro = false) {
+        if (!statusRelatoBug) return;
+        statusRelatoBug.hidden = !mensagem;
+        statusRelatoBug.textContent = mensagem || "";
+        statusRelatoBug.classList.toggle("erro", Boolean(erro));
+    }
+
+    if (botaoAbrirRelatoBug && formularioRelatoBug) {
+        botaoAbrirRelatoBug.addEventListener("click", () => {
+            const abrir = formularioRelatoBug.hidden;
+            formularioRelatoBug.hidden = !abrir;
+            botaoAbrirRelatoBug.setAttribute("aria-expanded", String(abrir));
+            if (abrir) document.getElementById("areaRelatoBug")?.focus();
+            else mostrarStatusRelatoBug("");
+        });
+    }
+
+    if (descricaoRelatoBug && contagemDescricaoRelatoBug) {
+        descricaoRelatoBug.addEventListener("input", () => {
+            contagemDescricaoRelatoBug.textContent = descricaoRelatoBug.value.length + "/1900";
+        });
+    }
+
+    if (formularioRelatoBug) {
+        formularioRelatoBug.addEventListener("submit", async evento => {
+            evento.preventDefault();
+            if (!window.supabaseClient || !botaoEnviarRelatoBug) return;
+            const area = document.getElementById("areaRelatoBug").value;
+            const assunto = document.getElementById("assuntoRelatoBug").value.trim();
+            const descricao = descricaoRelatoBug.value.trim();
+            const descricaoCompleta = "Área: " + area + "\n\n" + descricao;
+            if (assunto.length < 3 || descricao.length < 10 || descricaoCompleta.length > 2000) {
+                mostrarStatusRelatoBug("Confira o assunto e a descrição. O relato deve ter entre 10 e 2.000 caracteres no total.", true);
+                return;
+            }
+            botaoEnviarRelatoBug.disabled = true;
+            botaoEnviarRelatoBug.textContent = "Enviando...";
+            mostrarStatusRelatoBug("");
+            try {
+                const { data, error } = await window.supabaseClient.rpc("submit_platform_feedback", {
+                    p_category: "bug", p_subject: assunto, p_description: descricaoCompleta
+                });
+                if (error) throw error;
+                if (!data) throw new Error("O sistema não confirmou o recebimento do relato.");
+                formularioRelatoBug.reset();
+                contagemDescricaoRelatoBug.textContent = "0/1900";
+                mostrarStatusRelatoBug("Relato enviado com sucesso! Obrigado por ajudar a melhorar o Matemática Avante.");
+            } catch (erro) {
+                console.error("Erro ao enviar relato de problema:", erro);
+                mostrarStatusRelatoBug(erro.message || "Não foi possível enviar seu relato. Tente novamente.", true);
+            } finally {
+                botaoEnviarRelatoBug.disabled = false;
+                botaoEnviarRelatoBug.textContent = "Enviar relato";
+            }
+        });
+    }
+
     pesquisar();
     if (window.lucide && typeof window.lucide.createIcons === "function") {
         window.lucide.createIcons();
