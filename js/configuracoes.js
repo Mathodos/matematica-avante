@@ -495,6 +495,76 @@
         });
     }
 
+    const botaoAbrirFeedback = document.getElementById("botaoAbrirFeedback");
+    const formularioFeedback = document.getElementById("formularioFeedback");
+    const botaoEnviarFeedback = document.getElementById("botaoEnviarFeedback");
+    const descricaoFeedback = document.getElementById("descricaoFeedback");
+    const contagemDescricaoFeedback = document.getElementById("contagemDescricaoFeedback");
+    const statusFeedback = document.getElementById("statusFeedback");
+
+    function mostrarStatusFeedback(mensagem, erro = false) {
+        if (!statusFeedback) return;
+        statusFeedback.hidden = !mensagem;
+        statusFeedback.textContent = mensagem || "";
+        statusFeedback.classList.toggle("erro", Boolean(erro));
+    }
+
+    if (botaoAbrirFeedback && formularioFeedback) {
+        botaoAbrirFeedback.addEventListener("click", () => {
+            const abrir = formularioFeedback.hidden;
+            formularioFeedback.hidden = !abrir;
+            botaoAbrirFeedback.setAttribute("aria-expanded", String(abrir));
+            if (abrir) document.getElementById("categoriaFeedback")?.focus();
+            else mostrarStatusFeedback("");
+        });
+    }
+
+    if (descricaoFeedback && contagemDescricaoFeedback) {
+        descricaoFeedback.addEventListener("input", () => {
+            contagemDescricaoFeedback.textContent = descricaoFeedback.value.length + "/2000";
+        });
+    }
+
+    if (formularioFeedback) {
+        formularioFeedback.addEventListener("submit", async evento => {
+            evento.preventDefault();
+            if (!supabaseClient || !botaoEnviarFeedback) return;
+
+            const categoria = document.getElementById("categoriaFeedback").value;
+            const assunto = document.getElementById("assuntoFeedback").value.trim();
+            const descricao = descricaoFeedback.value.trim();
+
+            if (assunto.length < 3 || descricao.length < 10) {
+                mostrarStatusFeedback("Confira o assunto e escreva uma descrição com pelo menos 10 caracteres.", true);
+                return;
+            }
+
+            botaoEnviarFeedback.disabled = true;
+            botaoEnviarFeedback.textContent = "Enviando...";
+            mostrarStatusFeedback("");
+
+            try {
+                const { data, error } = await supabaseClient.rpc("submit_platform_feedback", {
+                    p_category: categoria,
+                    p_subject: assunto,
+                    p_description: descricao
+                });
+                if (error) throw error;
+                if (!data) throw new Error("O sistema não confirmou o recebimento do feedback.");
+
+                formularioFeedback.reset();
+                if (contagemDescricaoFeedback) contagemDescricaoFeedback.textContent = "0/2000";
+                mostrarStatusFeedback("Feedback enviado com sucesso. A equipe DEV poderá visualizá-lo na área de conversas.");
+            } catch (erro) {
+                console.error("Erro ao enviar feedback:", erro);
+                mostrarStatusFeedback(erro.message || "Não foi possível enviar seu feedback. Tente novamente.", true);
+            } finally {
+                botaoEnviarFeedback.disabled = false;
+                botaoEnviarFeedback.textContent = "Enviar feedback";
+            }
+        });
+    }
+
     carregarConfiguracoes();
     carregarUsuariosBloqueados();
     if (window.lucide) lucide.createIcons();
