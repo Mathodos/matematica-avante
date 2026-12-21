@@ -554,3 +554,35 @@
         padding: 3px;
     }
 }
+
+
+/* Cinco opções de tamanho em uma única linha, com botões quadrados iguais */
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    padding: 0;
+    gap: 0;
+}
+.config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button span {
+    font-size: 17px;
+}
+@media (max-width: 680px) {
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+    }
+    .config-grupo[aria-labelledby="titulo-aparencia"] .config-tamanhos button {
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+        padding: 0;
+    }
+}
