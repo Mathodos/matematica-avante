@@ -11321,6 +11321,18 @@ body.modo-escuro.pagina-perfil .botao-seletor-titulo-destaque {
     color: var(--perfil-field-text) !important;
 }
 
+/* Contraste dos textos do editor em todos os temas no modo escuro. */
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil label,
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil small {
+    color: #ffffff !important;
+}
+
+/* O tema amarelo-pastel mantém fundo claro mesmo no modo escuro. */
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .conteudo-modal-perfil label,
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .conteudo-modal-perfil small {
+    color: #55420D !important;
+}
+
 /* Prévia do seletor: reproduz a cor real dos botões de cada tema. */
 
 body.pagina-perfil .amostra-cor-tema.azul { background: #1e3a8a; }
