@@ -1105,6 +1105,8 @@ function prepararCadastroGoogle(usuario) {
     if (abaLogin && abaCadastro) {
         abaLogin.classList.remove("ativa");
         abaCadastro.classList.add("ativa");
+        abaLogin.disabled = true;
+        abaCadastro.disabled = true;
     }
 
     mostrarMensagemAutenticacao("Sua conta Google foi autenticada. Falta escolher seu nome de usuário.");
