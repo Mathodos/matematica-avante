@@ -264,6 +264,9 @@ Perfil
 <div class="avatar-area">
 
     <img id="fotoPerfil" src="" alt="Foto do perfil" hidden>
+    <span id="iconeAvatarPerfil" class="icone-avatar-perfil" aria-hidden="true">
+        <i data-lucide="user-round"></i>
+    </span>
     <span class="feixe-luz-trevas" aria-hidden="true"></span>
 
 </div>
@@ -1092,6 +1095,7 @@ lucide.createIcons();
 
 const uploadFoto = document.getElementById("uploadFoto");
 const fotoPerfil = document.getElementById("fotoPerfil");
+const iconeAvatarPerfil = document.getElementById("iconeAvatarPerfil");
 const previaFotoPerfilEditor = document.getElementById("previaFotoPerfilEditor");
 const placeholderAvatarEditor = document.getElementById("placeholderAvatarEditor");
 
@@ -1164,6 +1168,10 @@ function mostrarFotoPerfil(url) {
     fotoPerfil.fetchPriority = "high";
     fotoPerfil.hidden = false;
     fotoPerfil.src = url;
+
+    if (iconeAvatarPerfil) {
+        iconeAvatarPerfil.hidden = true;
+    }
 
     if (previaFotoPerfilEditor) {
         previaFotoPerfilEditor.decoding = "async";
@@ -1880,6 +1888,10 @@ if (botaoRemoverFotoAvatar) {
             if (fotoPerfil) {
                 fotoPerfil.removeAttribute("src");
                 fotoPerfil.hidden = true;
+            }
+
+            if (iconeAvatarPerfil) {
+                iconeAvatarPerfil.hidden = false;
             }
 
             if (previaFotoPerfilEditor) {
