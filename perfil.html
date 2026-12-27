@@ -2117,8 +2117,8 @@ if (botaoSair) {
                 mensagemBanner.textContent = "Use uma imagem JPG, PNG, WEBP ou GIF.";
                 return;
             }
-            if (arquivo.size > 5 * 1024 * 1024) {
-                mensagemBanner.textContent = "A imagem original deve ter no máximo 5 MB.";
+            if (arquivo.size > 10 * 1024 * 1024) {
+                mensagemBanner.textContent = "A imagem original deve ter no máximo 10 MB.";
                 return;
             }
             botaoAdicionarBanner.disabled = true;
