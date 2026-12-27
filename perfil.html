@@ -11,7 +11,7 @@
 <title>Perfil - Matemática Avante</title>
 
 
-<link rel="stylesheet" href="css/style.css?v=20261210-theme-button-color-previews-fix">
+<link rel="stylesheet" href="css/style.css?v=20261227-avatar-preview">
 
 
 <script src="https://unpkg.com/lucide@1.88.0"></script>
@@ -655,6 +655,13 @@ Sair
 
         <form id="formEditarPerfil">
 
+            <div class="previa-avatar-editor" aria-label="Prévia da foto de perfil atual">
+                <img id="previaFotoPerfilEditor" src="" alt="Prévia da foto de perfil" hidden>
+                <span id="placeholderAvatarEditor" aria-hidden="true">
+                    <i data-lucide="user-round"></i>
+                </span>
+            </div>
+
             <button id="botaoAlterarAvatar" class="botao-alterar-avatar-editor" type="button">
                 <i data-lucide="image" aria-hidden="true"></i>
                 Alterar avatar
@@ -1085,6 +1092,8 @@ lucide.createIcons();
 
 const uploadFoto = document.getElementById("uploadFoto");
 const fotoPerfil = document.getElementById("fotoPerfil");
+const previaFotoPerfilEditor = document.getElementById("previaFotoPerfilEditor");
+const placeholderAvatarEditor = document.getElementById("placeholderAvatarEditor");
 const botaoAlterarAvatar = document.getElementById("botaoAlterarAvatar");
 const modalOpcoesAvatar = document.getElementById("modalOpcoesAvatar");
 
@@ -1149,6 +1158,16 @@ function mostrarFotoPerfil(url) {
     fotoPerfil.fetchPriority = "high";
     fotoPerfil.hidden = false;
     fotoPerfil.src = url;
+
+    if (previaFotoPerfilEditor) {
+        previaFotoPerfilEditor.decoding = "async";
+        previaFotoPerfilEditor.src = url;
+        previaFotoPerfilEditor.hidden = false;
+    }
+
+    if (placeholderAvatarEditor) {
+        placeholderAvatarEditor.hidden = true;
+    }
 
 }
 
@@ -1855,6 +1874,15 @@ if (botaoRemoverFotoAvatar) {
             if (fotoPerfil) {
                 fotoPerfil.removeAttribute("src");
                 fotoPerfil.hidden = true;
+            }
+
+            if (previaFotoPerfilEditor) {
+                previaFotoPerfilEditor.removeAttribute("src");
+                previaFotoPerfilEditor.hidden = true;
+            }
+
+            if (placeholderAvatarEditor) {
+                placeholderAvatarEditor.hidden = false;
             }
 
             if (caminhoAnterior) {
