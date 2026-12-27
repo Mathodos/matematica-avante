@@ -11407,29 +11407,54 @@ body.pagina-perfil .amostra-cor-tema.amarelo-pastel {
 body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 12px;
     width: 100%;
-    min-height: 44px;
-    margin: 0 0 10px;
-    padding: 11px 14px;
-    border: 1px solid var(--perfil-accent-border);
-    border-radius: 10px;
-    background: var(--perfil-accent);
-    color: var(--perfil-button-text, #ffffff);
+    min-height: 58px;
+    margin: 0 0 14px;
+    padding: 9px 14px;
+    border: 1px solid color-mix(in srgb, var(--perfil-accent-strong) 45%, transparent);
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--perfil-accent) 12%, transparent);
+    color: var(--perfil-accent-strong);
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
+    text-align: left;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor:hover {
-    background: var(--perfil-accent-hover);
+    background: color-mix(in srgb, var(--perfil-accent) 20%, transparent);
+    border-color: var(--perfil-accent-strong);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor:active {
+    transform: scale(0.99);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--perfil-accent-strong) 25%, transparent);
 }
 
 body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor svg {
-    width: 17px;
-    height: 17px;
+    box-sizing: content-box;
+    width: 19px;
+    height: 19px;
     flex: 0 0 auto;
+    padding: 9px;
+    border-radius: 10px;
+    background: var(--perfil-accent);
+    color: var(--perfil-button-text, #ffffff);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor::after {
+    content: "›";
+    margin-left: auto;
+    color: var(--perfil-accent-strong);
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
 }
