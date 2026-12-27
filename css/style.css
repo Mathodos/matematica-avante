@@ -11401,3 +11401,35 @@ body.pagina-perfil .amostra-cor-tema.amarelo-pastel {
     color: #3c4043;
     border-color: #dadce0;
 }
+
+
+/* Botão de avatar dentro do editor de perfil. */
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    margin: 2px 0 8px;
+    padding: 11px 14px;
+    border: 1px solid var(--perfil-accent-border);
+    border-radius: 10px;
+    background: var(--perfil-accent);
+    color: var(--perfil-button-text, #ffffff);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor:hover {
+    background: var(--perfil-accent-hover);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+}
