@@ -11472,3 +11472,49 @@ body.modo-escuro.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-edit
 body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .conteudo-modal-perfil .botao-alterar-avatar-editor {
     color: #55420D !important;
 }
+
+/* Botão Alterar avatar: preenchimento integral e conteúdo centralizado. */
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 50px;
+    margin: 0 0 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--perfil-accent);
+    border-radius: 12px;
+    background: var(--perfil-accent);
+    color: var(--perfil-button-text, #ffffff) !important;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor:hover {
+    background: var(--perfil-accent-hover);
+    border-color: var(--perfil-accent-hover);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor:active {
+    transform: scale(0.99);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+}
+
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor::after {
+    content: none;
+}
