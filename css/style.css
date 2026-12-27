@@ -951,6 +951,27 @@ header svg {
     display: block;
 }
 
+/* Ícone padrão do avatar próprio quando não existe foto. */
+body.pagina-perfil .avatar-area .icone-avatar-perfil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--perfil-accent-strong, #f59e0b);
+}
+
+body.pagina-perfil .avatar-area .icone-avatar-perfil svg {
+    width: 55px;
+    height: 55px;
+    stroke-width: 1.7;
+}
+
+body.pagina-perfil .avatar-area .icone-avatar-perfil[hidden],
+body.pagina-perfil .avatar-area #fotoPerfil[hidden] {
+    display: none !important;
+}
+
 .identidade h3 {
     text-align: center;
     font-size: 24px;
