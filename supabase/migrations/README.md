@@ -225,6 +225,6 @@ Configuração temporária de testes: o cooldown entre saudações automáticas 
 
 ## Atualização em 2026-12-27
 
-- `20261227135500` `support_gif_profile_banners`
+- `20261227135730` `support_gif_profile_banners`
 
 O bucket `profile-banners`, as políticas de Storage, a validação do caminho e a RPC de gravação agora aceitam arquivos GIF, mantendo as extensões e formatos já permitidos. GIFs são enviados sem conversão por canvas para preservar todos os quadros da animação.
