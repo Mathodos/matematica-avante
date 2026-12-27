@@ -11518,3 +11518,45 @@ body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor svg {
 body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor::after {
     content: none;
 }
+
+
+/* Prévia circular do avatar no topo do editor de perfil. */
+body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 104px;
+    margin: 2px auto 14px;
+    overflow: hidden;
+    border: 3px solid var(--perfil-accent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--perfil-accent) 12%, transparent);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor img[hidden],
+body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor [hidden] {
+    display: none;
+}
+
+body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--perfil-accent-strong);
+}
+
+body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor svg {
+    width: 42px;
+    height: 42px;
+    stroke-width: 1.7;
+}
