@@ -152,7 +152,7 @@
         <section class="configuracao-banner-perfil" aria-labelledby="tituloBannerPerfil">
             <h3 id="tituloBannerPerfil">Banner do perfil</h3>
             <p>Adicione uma imagem para personalizar a parte superior do seu card.</p>
-            <input type="file" id="uploadBannerPerfil" accept="image/jpeg,image/png,image/webp" hidden>
+            <input type="file" id="uploadBannerPerfil" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
             <div class="acoes-banner-perfil">
                 <button type="button" id="botaoAdicionarBannerPerfil">Escolher imagem</button>
                 <button type="button" id="botaoRemoverBannerPerfil" class="secundario" hidden>Remover banner</button>
@@ -2082,7 +2082,7 @@ if (botaoSair) {
     }
 
     async function prepararBannerParaUpload(arquivo) {
-        if (typeof createImageBitmap !== "function") return arquivo;
+        if (arquivo.type === "image/gif" || typeof createImageBitmap !== "function") return arquivo;
         let imagem;
         try {
             imagem = await createImageBitmap(arquivo);
@@ -2113,8 +2113,8 @@ if (botaoSair) {
             const arquivo = inputBanner.files && inputBanner.files[0];
             inputBanner.value = "";
             if (!arquivo) return;
-            if (!["image/jpeg", "image/png", "image/webp"].includes(arquivo.type)) {
-                mensagemBanner.textContent = "Use uma imagem JPG, PNG ou WEBP.";
+            if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(arquivo.type)) {
+                mensagemBanner.textContent = "Use uma imagem JPG, PNG, WEBP ou GIF.";
                 return;
             }
             if (arquivo.size > 5 * 1024 * 1024) {
@@ -2129,14 +2129,15 @@ if (botaoSair) {
                 const { data: authData, error: authError } = await supabaseClient.auth.getUser();
                 if (authError || !authData?.user) throw authError || new Error("Faça login novamente.");
                 const otimizado = await prepararBannerParaUpload(arquivo);
-                const extensao = otimizado.type === "image/webp" ? "webp" :
+                const extensao = arquivo.type === "image/gif" ? "gif" :
+                    otimizado.type === "image/webp" ? "webp" :
                     otimizado.type === "image/png" ? "png" : "jpeg";
                 novoCaminho = authData.user.id + "/banner-" + crypto.randomUUID() + "." + extensao;
                 const { error: uploadError } = await supabaseClient.storage
                     .from("profile-banners")
                     .upload(novoCaminho, otimizado, {
                         cacheControl: "300",
-                        contentType: otimizado.type || arquivo.type,
+                        contentType: arquivo.type === "image/gif" ? "image/gif" : (otimizado.type || arquivo.type),
                         upsert: false
                     });
                 if (uploadError) throw uploadError;
