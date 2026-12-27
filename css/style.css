@@ -11459,3 +11459,16 @@ body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor::after {
     font-weight: 400;
     line-height: 1;
 }
+
+/* Contraste garantido no texto do botão Alterar avatar. */
+body.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor {
+    color: var(--perfil-accent-strong, #1e3a8a) !important;
+}
+
+body.modo-escuro.pagina-perfil .conteudo-modal-perfil .botao-alterar-avatar-editor {
+    color: #ffffff !important;
+}
+
+body.modo-escuro.pagina-perfil[data-accent-color="yellow-pastel"] .conteudo-modal-perfil .botao-alterar-avatar-editor {
+    color: #55420D !important;
+}
