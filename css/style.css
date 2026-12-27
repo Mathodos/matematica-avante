@@ -11560,3 +11560,12 @@ body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor svg {
     height: 42px;
     stroke-width: 1.7;
 }
+
+
+/* Impede seleção, arraste e menu de toque apenas na prévia do avatar. */
+body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor,
+body.pagina-perfil .conteudo-modal-perfil .previa-avatar-editor img {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
