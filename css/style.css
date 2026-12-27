@@ -11234,6 +11234,22 @@ body.modo-escuro.pagina-perfil .conteudo-modal-perfil {
 }
 
 
+/* Contraste do editor de perfil: tema azul no modo escuro. */
+body.modo-escuro.pagina-perfil[data-accent-color="blue"] .conteudo-modal-perfil label,
+body.modo-escuro.pagina-perfil[data-accent-color="blue"] .conteudo-modal-perfil small {
+    color: #ffffff !important;
+}
+body.modo-escuro.pagina-perfil[data-accent-color="blue"] .conteudo-modal-perfil input,
+body.modo-escuro.pagina-perfil[data-accent-color="blue"] .conteudo-modal-perfil textarea,
+body.modo-escuro.pagina-perfil[data-accent-color="blue"] .conteudo-modal-perfil select {
+    color: #ffffff !important;
+}
+body.modo-escuro.pagina-perfil[data-accent-color="blue"] .conteudo-modal-perfil input::placeholder,
+body.modo-escuro.pagina-perfil[data-accent-color="blue"] .conteudo-modal-perfil textarea::placeholder {
+    color: #e5e7eb !important;
+    opacity: 1;
+}
+
 /* Editor de perfil: campos temáticos com cor saturada e contraste reforçado. */
 body.pagina-perfil {
     --perfil-field-background: color-mix(in srgb, var(--perfil-accent) 58%, var(--perfil-surface-dark) 42%);
