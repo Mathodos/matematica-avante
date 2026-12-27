@@ -980,6 +980,7 @@ if (abaLogin && abaCadastro && formLogin && formCadastro) {
 
         formLogin.hidden = true;
         formCadastro.hidden = false;
+        restaurarFormularioCadastroTradicional();
 
         abaCadastro.classList.add("ativa");
         abaLogin.classList.remove("ativa");
@@ -996,6 +997,10 @@ const mensagemAutenticacao = document.getElementById("mensagemAutenticacao");
 
 const botaoCadastrar = document.getElementById("botaoCadastrar");
 const botaoEntrar = document.getElementById("botaoEntrar");
+const botaoEntrarGoogle = document.getElementById("botaoEntrarGoogle");
+const botaoCadastrarGoogle = document.getElementById("botaoCadastrarGoogle");
+
+let cadastroGoogleEmAndamento = false;
 
 
 // Exibir mensagens de autenticação
@@ -1008,6 +1013,121 @@ function mostrarMensagemAutenticacao(texto) {
 
     }
 
+}
+
+// Abre a autenticação Google preservando a intenção de login ou cadastro.
+async function iniciarAutenticacaoGoogle(fluxo) {
+    if (!supabaseClient) {
+        mostrarMensagemAutenticacao("Não foi possível conectar ao sistema de autenticação.");
+        return;
+    }
+
+    const botao = fluxo === "login" ? botaoEntrarGoogle : botaoCadastrarGoogle;
+    if (botao) botao.disabled = true;
+
+    mostrarMensagemAutenticacao("Conectando ao Google...");
+
+    try {
+        const destino = new URL(window.location.href);
+        destino.searchParams.set("google_flow", fluxo);
+
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: destino.toString(),
+                queryParams: {
+                    prompt: "select_account"
+                }
+            }
+        });
+
+        if (error) throw error;
+    } catch (erro) {
+        console.error("Erro na autenticação Google:", erro);
+        mostrarMensagemAutenticacao(
+            erro.message && erro.message.toLowerCase().includes("provider")
+                ? "O acesso com Google ainda não está habilitado no sistema. Tente novamente mais tarde."
+                : "Não foi possível iniciar o acesso com Google. Tente novamente."
+        );
+        if (botao) botao.disabled = false;
+    }
+}
+
+if (botaoEntrarGoogle) {
+    botaoEntrarGoogle.addEventListener("click", function() {
+        iniciarAutenticacaoGoogle("login");
+    });
+}
+
+if (botaoCadastrarGoogle) {
+    botaoCadastrarGoogle.addEventListener("click", function() {
+        iniciarAutenticacaoGoogle("signup");
+    });
+}
+
+// Prepara o formulário para concluir o cadastro de uma identidade Google nova.
+function prepararCadastroGoogle(usuario) {
+    cadastroGoogleEmAndamento = true;
+
+    const metadados = usuario.user_metadata || {};
+    const nome = metadados.full_name || metadados.name || metadados.display_name ||
+        (usuario.email ? usuario.email.split("@")[0] : "");
+
+    document.getElementById("nomeExibicao").value = String(nome).slice(0, 50);
+    document.getElementById("usernameCadastro").value = "";
+    document.getElementById("emailCadastro").value = usuario.email || "";
+    document.getElementById("emailCadastro").readOnly = true;
+
+    ["senhaCadastro", "confirmarSenha"].forEach(function(id) {
+        const campo = document.getElementById(id);
+        if (campo) {
+            campo.value = "";
+            campo.required = false;
+            campo.hidden = true;
+        }
+    });
+
+    ["labelSenhaCadastro", "labelConfirmarSenhaCadastro"].forEach(function(id) {
+        const label = document.getElementById(id);
+        if (label) label.hidden = true;
+    });
+
+    const titulo = formCadastro.querySelector("h3");
+    const descricao = formCadastro.querySelector("p");
+    if (titulo) titulo.textContent = "Finalize seu cadastro";
+    if (descricao) descricao.textContent = "Confira seu nome e escolha um nome de usuário para a plataforma.";
+
+    if (botaoCadastrar) botaoCadastrar.textContent = "Finalizar cadastro";
+    if (botaoCadastrarGoogle) botaoCadastrarGoogle.hidden = true;
+
+    formLogin.hidden = true;
+    formCadastro.hidden = false;
+    if (abaLogin && abaCadastro) {
+        abaLogin.classList.remove("ativa");
+        abaCadastro.classList.add("ativa");
+    }
+
+    mostrarMensagemAutenticacao("Sua conta Google foi autenticada. Falta escolher seu nome de usuário.");
+}
+
+// Restaura o formulário tradicional ao alternar para um cadastro por e-mail.
+function restaurarFormularioCadastroTradicional() {
+    if (cadastroGoogleEmAndamento) return;
+
+    document.getElementById("emailCadastro").readOnly = false;
+    ["senhaCadastro", "confirmarSenha"].forEach(function(id) {
+        const campo = document.getElementById(id);
+        if (campo) {
+            campo.hidden = false;
+            campo.required = true;
+        }
+    });
+    ["labelSenhaCadastro", "labelConfirmarSenhaCadastro"].forEach(function(id) {
+        const label = document.getElementById(id);
+        if (label) label.hidden = false;
+    });
+    if (botaoCadastrar) botaoCadastrar.textContent = "Criar minha conta";
+    if (botaoCadastrarGoogle) botaoCadastrarGoogle.hidden = false;
 }
 
 // Comunicação com o fluxo seguro de autoexclusão.
@@ -1121,7 +1241,7 @@ async function carregarPerfilEEntrar(usuario) {
 
     const { data, error } = await supabaseClient
         .from("profiles")
-        .select("display_name, tipo_usuario")
+        .select("display_name, tipo_usuario, username")
         .eq("id", usuario.id)
         .single();
 
@@ -1133,6 +1253,18 @@ async function carregarPerfilEEntrar(usuario) {
 
         return false;
 
+    }
+
+    const usernameTemporario = "user_" + usuario.id.replace(/-/g, "").slice(0, 12);
+    const identidadeGoogle = usuario.app_metadata?.provider === "google" ||
+        (Array.isArray(usuario.identities) &&
+            usuario.identities.some(function(identidade) {
+                return identidade.provider === "google";
+            }));
+
+    if (identidadeGoogle && data.username === usernameTemporario) {
+        prepararCadastroGoogle(usuario);
+        return false;
     }
 
     localStorage.setItem("nomeUsuario", data.display_name);
@@ -1230,7 +1362,7 @@ if (formCadastro) {
 
         }
 
-        if (senha.length < 6) {
+        if (!cadastroGoogleEmAndamento && senha.length < 6) {
 
             mostrarMensagemAutenticacao(
                 "A senha precisa ter pelo menos 6 caracteres."
@@ -1240,7 +1372,7 @@ if (formCadastro) {
 
         }
 
-        if (senha !== confirmarSenha) {
+        if (!cadastroGoogleEmAndamento && senha !== confirmarSenha) {
 
             mostrarMensagemAutenticacao(
                 "As senhas não são iguais."
@@ -1259,6 +1391,40 @@ if (formCadastro) {
 
 
         try {
+
+            if (cadastroGoogleEmAndamento) {
+                const { data: sessaoAtual, error: erroSessao } = await supabaseClient.auth.getUser();
+                if (erroSessao || !sessaoAtual.user) {
+                    throw new Error("Sua sessão Google expirou. Entre novamente com Google.");
+                }
+
+                const usuarioGoogle = sessaoAtual.user;
+                const { error: erroPerfil } = await supabaseClient
+                    .from("profiles")
+                    .update({
+                        display_name: nome,
+                        username: username
+                    })
+                    .eq("id", usuarioGoogle.id);
+
+                if (erroPerfil) throw erroPerfil;
+
+                const { error: erroMetadados } = await supabaseClient.auth.updateUser({
+                    data: {
+                        display_name: nome,
+                        username: username
+                    }
+                });
+
+                if (erroMetadados) {
+                    console.warn("O perfil foi atualizado, mas não foi possível sincronizar os metadados:", erroMetadados);
+                }
+
+                cadastroGoogleEmAndamento = false;
+                mostrarMensagemAutenticacao("Cadastro concluído! Entrando na plataforma...");
+                await carregarPerfilEEntrar(usuarioGoogle);
+                return;
+            }
 
             const { data, error } = await supabaseClient.auth.signUp({
 
@@ -1335,8 +1501,11 @@ if (formCadastro) {
 
             console.error("Erro no cadastro:", erro);
 
+            const detalhesErro = String(erro.message || "").toLowerCase();
             mostrarMensagemAutenticacao(
-                erro.message || "Não foi possível criar sua conta."
+                detalhesErro.includes("duplicate key") || detalhesErro.includes("profiles_username")
+                    ? "Esse nome de usuário já está em uso. Escolha outro."
+                    : (erro.message || "Não foi possível criar sua conta.")
             );
 
         } finally {
