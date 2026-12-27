@@ -221,3 +221,10 @@ A RPC pública de seleção foi ajustada para atuar como `SECURITY INVOKER` e ch
 - `20261220124510` `temporarily_reduce_mat_avante_welcome_cooldown_to_two_seconds`
 
 Configuração temporária de testes: o cooldown entre saudações automáticas foi reduzido de duas horas para aproximadamente dois segundos. O atraso de processamento de cada saudação permanece em aproximadamente dois segundos. Mensagens rápidas enquanto houver um envio agendado continuam agrupadas, evitando respostas duplicadas.
+
+
+## Atualização em 2026-12-27
+
+- `20261227135500` `support_gif_profile_banners`
+
+O bucket `profile-banners`, as políticas de Storage, a validação do caminho e a RPC de gravação agora aceitam arquivos GIF, mantendo as extensões e formatos já permitidos. GIFs são enviados sem conversão por canvas para preservar todos os quadros da animação.
