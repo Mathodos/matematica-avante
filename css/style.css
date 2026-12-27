@@ -11321,3 +11321,55 @@ body.pagina-perfil .amostra-cor-tema.amarelo-pastel {
     background: #FAEEBA;
     border-color: #E5D994;
 }
+
+
+/* AUTENTICAÇÃO COM GOOGLE */
+.botao-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 11px 14px;
+    border: 1px solid #dadce0;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #3c4043;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.botao-google svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+}
+
+.botao-google:hover {
+    background: #f8faff;
+    border-color: #b8c2d1;
+    transform: none;
+    box-shadow: none;
+}
+
+.botao-google:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.auth-form input[readonly] {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.modo-escuro .botao-google {
+    background: #ffffff;
+    color: #3c4043;
+    border-color: #dadce0;
+}
