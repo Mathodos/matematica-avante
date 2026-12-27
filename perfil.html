@@ -656,7 +656,7 @@ Sair
         <form id="formEditarPerfil">
 
             <div class="previa-avatar-editor" aria-label="Prévia da foto de perfil atual">
-                <img id="previaFotoPerfilEditor" src="" alt="Prévia da foto de perfil" hidden>
+                <img id="previaFotoPerfilEditor" src="" alt="Prévia da foto de perfil" draggable="false" hidden>
                 <span id="placeholderAvatarEditor" aria-hidden="true">
                     <i data-lucide="user-round"></i>
                 </span>
@@ -1094,6 +1094,12 @@ const uploadFoto = document.getElementById("uploadFoto");
 const fotoPerfil = document.getElementById("fotoPerfil");
 const previaFotoPerfilEditor = document.getElementById("previaFotoPerfilEditor");
 const placeholderAvatarEditor = document.getElementById("placeholderAvatarEditor");
+
+if (previaFotoPerfilEditor) {
+    previaFotoPerfilEditor.addEventListener("contextmenu", function(evento) {
+        evento.preventDefault();
+    });
+}
 const botaoAlterarAvatar = document.getElementById("botaoAlterarAvatar");
 const modalOpcoesAvatar = document.getElementById("modalOpcoesAvatar");
 
